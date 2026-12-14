@@ -36,7 +36,11 @@ export function ContactPreview() {
             <Button href={directionsHref()} variant="secondary" external>{CONTACT_PAGE.directions}</Button>
           </div>
         </div>
-        {CONTACT.emailConfirmed && <p className="mt-6">{HOME.contact.emailPrefix} <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>}
+        {CONTACT.emailConfirmed && (
+          <p className="mt-6">{HOME.contact.emailPrefix}{" "}
+            {CONTACT.inquiryRecipients.map((m, i) => <span key={m}>{i > 0 && " or "}<a href={`mailto:${m}`} className="break-all">{m}</a></span>)}
+          </p>
+        )}
       </div>
     </section>
   );

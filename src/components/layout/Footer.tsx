@@ -29,7 +29,7 @@ export function Footer() {
           <h2 className="!text-base font-semibold !text-white">{NAV.contactHeading}</h2>
           <ul className="mt-2 text-[15px]">
             <li><a className={link} href={telHref()}>{CONTACT.telephoneDisplay}</a></li>
-            {CONTACT.emailConfirmed && <li><a className={`${link} break-all`} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>}
+            {CONTACT.emailConfirmed && CONTACT.inquiryRecipients.map((m) => <li key={m}><a className={`${link} break-all`} href={`mailto:${m}`}>{m}</a></li>)}
             <li className="py-2 text-on-navy-muted">{addressLines().map((l) => <span key={l} className="block">{l}</span>)}</li>
             <li><a className={link} href={directionsHref()} target="_blank" rel="noopener noreferrer">{CONTACT_PAGE.directions}</a></li>
             {CONTACT.facebookUrl && <li><a className={link} href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a></li>}

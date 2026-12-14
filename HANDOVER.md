@@ -2,7 +2,7 @@
 
 **Built by:** Altaventures Business Development Services
 **Handover date:** 2026-12-14 · **Spec version built:** v1.2
-**Preview URL:** not deployed yet · **Live URL:** not live: gates open · **Repo:** altasme/ahcms
+**Preview URL:** n/a · **Live URL:** https://ahmcs-website.vanamaranto1.workers.dev (production build, deployed 2026-12-14; custom domain ahmcs.altasme.com not attached yet) · **Repo:** altasme/ahcms
 
 ## 1. What was delivered
 - Routes shipped: `/`, `/about`, `/programs`, `/programs/bls`, `/programs/acls`, `/programs/pals`, `/gallery`, `/contact`, `/privacy-policy`, and a 404 page (`404.html`, served with HTTP 404 by the Worker). `/programs/nrp` is not generated.
@@ -70,6 +70,7 @@
 - Cloudflare Worker `ahmcs-preview` (preview) and `ahmcs-website` (production), owner Altaventures · Repo altasme/ahcms · Images are served from the Worker (no Cloudinary account was supplied)
 
 ## 9. Known limitations / conflicts noted
+- Deployment deviation: the Wrangler assets upload was rejected from the build environment (its upload token is overridden by the credential proxy). The production build was deployed instead as Worker `ahmcs-website` that serves the built files from a Workers KV namespace (`ahmcs-website-assets`), with the same routing as the spec (drop trailing slash, 404 page with HTTP 404, immutable caching for images and assets). The Worker source is not in this repo. To return to the spec's assets-only setup, run `npm run deploy:production` from a normal machine or connect Workers Builds, then delete the KV namespace. Security headers from `public/_headers` are applied by the Worker; the preview noindex header is not needed for production.
 - Course schedules are not on the site (CORE has no CMS); the site links to the Facebook page once star G5 supplies it.
 - Messenger opens a blank conversation (no prefill); guidance text is shown beside the button.
 - Spec conflict: the spec locks Cloudinary for media. No cloud name was supplied, so images are local responsive WebP (`src/lib/img.ts`, `scripts/gen-assets.mjs`). `ImageRef` uses `src` instead of `cloudinaryId`. Swap `img.ts` to move to Cloudinary.
