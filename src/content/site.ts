@@ -179,7 +179,7 @@ export const MEDIA = {
   hero: img("p04", 2048, 1536, "Participants practicing chest compressions on manikins during a training session"),
   intro: img("p11", 1440, 1080, "Participants and an instructor practicing compressions during a group course"),
   aboutHero: img("p18", 1440, 1080, "A group of training participants and instructors gathered after a session"),
-  institutional: img("p06", 2048, 1537, "Participants holding course materials in a group photo with instructors"),
+  institutional: img("p19", 1600, 1200, "Participants holding course materials in a group photo with instructors"),
 };
 
 // Hero slideshow: consented training photos, landscape only. First slide is the LCP image.
