@@ -24,18 +24,18 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-mat bg-white" style={{ height: "var(--header-h)", transition: "height 200ms" }}>
+    <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_0_rgba(8,26,48,.04)]" style={{ height: "var(--header-h)", transition: "height 200ms" }}>
       <div className="wrap flex h-full items-center justify-between gap-4">
         <Link to="/" aria-label={`${ORG.name}, ${NAV.home}`} className="flex shrink-0 items-center">
-          <Logo height={scrolled ? 48 : 60} />
+          <Logo height={scrolled ? 52 : 64} />
         </Link>
         <nav aria-label={NAV.primaryLabel} className="hidden items-center gap-1 lg:flex">
           {NAV.links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `inline-flex min-h-[44px] items-center px-3 text-[14px] font-bold uppercase tracking-[0.1em] no-underline hover:text-tape ${isActive ? "text-mat underline decoration-tape decoration-[3px] underline-offset-[10px]" : "text-mat"}`}>
+            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `inline-flex min-h-[44px] items-center px-3.5 text-[15px] font-semibold no-underline hover:text-tape ${isActive ? "text-tape" : "text-mat"}`}>
               {l.label}
             </NavLink>
           ))}
-          <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="ml-3 !py-2">{CTA.inquire.label}</Button>
+          <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="ml-4 !min-h-[46px] !px-5 !py-2 !text-[14px]">{CTA.inquire.label}</Button>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">
           <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="!min-h-[44px] !px-4 !py-2">{NAV.inquireShort}</Button>

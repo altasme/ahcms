@@ -182,6 +182,15 @@ export const MEDIA = {
   institutional: img("p10", 2048, 1536, "A large group of participants seated in a hall at an institutional training session"),
 };
 
+// Hero slideshow: consented training photos, landscape only. First slide is the LCP image.
+export const HERO_SLIDES = [
+  { image: img("p04", 2048, 1536, "Participants practicing chest compressions on manikins during a training session"), position: "50% 62%" },
+  { image: img("p07", 2048, 1536, "Training room set up with manikin stations and an instructor addressing participants"), position: "50% 55%" },
+  { image: img("p02", 2048, 1536, "Participants practicing CPR on adult manikins on floor mats during a BLS course"), position: "50% 60%" },
+  { image: img("p10", 2048, 1536, "A large group of participants seated in a hall at an institutional training session"), position: "50% 50%" },
+  { image: img("p08", 2048, 1536, "Two participants practicing chest compressions on a manikin"), position: "50% 55%" },
+];
+
 export const CONTACT = {
   telephoneDisplay: "0917 529 9595", telephoneE164: "+639175299595", // star G5 confirm
   alternativeTelephone: null as null | string,
@@ -248,6 +257,10 @@ export const HOME = {
     title: ["Advancing skills.", "Saving lives."],
     text: "Empowering healthcare professionals with the knowledge, practical skills, and confidence to respond when every second matters.",
     tabsLabel: "Courses we offer",
+    slidesLabel: "Training photos",
+    pause: "Pause slideshow",
+    play: "Play slideshow",
+    goTo: "Show photo",
   },
   pace: {
     title: "Find the pace",

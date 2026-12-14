@@ -93,3 +93,4 @@ At Altaventures' direction the template look was replaced with a "skills lab flo
 - Removed: eyebrow labels, icon-circle card grid, soft rounded cards, ECG motif.
 - Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`. Product context: `PRODUCT.md`.
 - Spec sections 6 (brand system) and the eyebrow and card patterns in 9.2 no longer apply as written. Content, routes, form behavior and launch-integrity rules are unchanged.
+- Home hero is a pausable crossfade slideshow of five consented photos (`HERO_SLIDES` in `site.ts`); static under reduced motion. Header gained a utility bar, and H2 and H3 are sentence case in Public Sans, with the painted display face kept for H1, acronyms and the closing statement.
