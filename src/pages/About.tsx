@@ -49,7 +49,7 @@ export default function About() {
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {instructors.map((i) => (
                 <li key={i.name} className="card p-6">
-                  {i.photo && <Img image={i.photo} sizes="320px" className="mb-4 aspect-square w-full rounded" />}
+                  {i.photo && <Img image={i.photo} sizes="320px" className="mb-4 aspect-square w-full" />}
                   <h3 className="!text-xl">{i.name}</h3><p className="text-muted-strong">{i.designation}</p>
                   {i.qualifications.length > 0 && <p className="mt-2 text-[15px]">{i.qualifications.join(", ")}</p>}
                   {i.specialties.length > 0 && <p className="text-[15px]">{i.specialties.join(", ")}</p>}
@@ -64,7 +64,7 @@ export default function About() {
         <section className="section">
           <div className="wrap">
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {instGallery.map((g) => <li key={g.id}><Img image={g.image} sizes="(min-width:768px) 33vw, 50vw" className="aspect-[4/3] w-full rounded" /></li>)}
+              {instGallery.map((g) => <li key={g.id}><Img image={g.image} sizes="(min-width:768px) 33vw, 50vw" className="aspect-[4/3] w-full" /></li>)}
             </ul>
           </div>
         </section>

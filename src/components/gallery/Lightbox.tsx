@@ -39,7 +39,7 @@ export function Lightbox({ items, index, onIndex, onClose, returnFocus }: {
 
   const item = items[index];
   const neighbors = [items[(index + 1) % n], items[(index - 1 + n) % n]];
-  const btn = "inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20";
+  const btn = "inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white hover:bg-white/20";
   return (
     <div ref={ref} role="dialog" aria-modal="true" aria-label={GALLERY_PAGE.dialog} className="on-navy fixed inset-0 z-[60] flex flex-col bg-navy/95"
       onPointerDown={(e) => { touch.current = { x: e.clientX, y: e.clientY }; }}

@@ -11,12 +11,12 @@ export function EcgLine({ className = "", stroke = "#C00000" }: { className?: st
 // PH-03, PH-04, PH-05 (registered in the spec, section 2.1)
 export function Placeholder({ id, label, icon, className = "", dark }: { id: "PH-03" | "PH-04" | "PH-05"; label?: string; icon?: IconName; className?: string; dark?: boolean }) {
   return (
-    <div data-placeholder={id} className={`relative flex items-center justify-center overflow-hidden ${dark ? "bg-navy" : "ph-ecg bg-blue-soft"} ${className}`} role="img" aria-label={label ? `${label} placeholder` : "Image placeholder"}>
+    <div data-placeholder={id} className={`relative flex items-center justify-center overflow-hidden ${dark ? "bg-mat" : "bg-floor-2"} ${className}`} role="img" aria-label={label ? `${label} placeholder` : "Image placeholder"}>
       <EcgLine className="absolute inset-x-0 top-1/2 h-10 w-full -translate-y-1/2 opacity-40" stroke={dark ? "#fff" : "#C00000"} />
       {id === "PH-04" && label ? (
-        <div className="relative flex flex-col items-center gap-2 text-navy">
-          {icon && <Icon name={icon} size={36} className="text-blue-bright" />}
-          <span className="text-5xl font-bold tracking-tight">{label}</span>
+        <div className="relative flex flex-col items-center gap-2 text-mat">
+          {icon && <Icon name={icon} size={36} className="text-tape" />}
+          <span className="font-display text-7xl font-black tracking-tight">{label}</span>
         </div>
       ) : null}
     </div>

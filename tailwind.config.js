@@ -4,14 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: "#102A43", blue: "#1769AA", "blue-bright": "#2386D1", red: "#C00000",
-        "blue-soft": "#EAF4FB", "gray-light": "#F5F7FA", charcoal: "#263238",
-        muted: "#667085", "muted-strong": "#5E6B7D", "on-navy-muted": "#9AA4B2", line: "#E4E7EC",
+        mat: "#0E2744", "mat-deep": "#081A30", floor: "#ECEFF2", "floor-2": "#DCE2E8", ink: "#0B1B2B",
+        "ink-soft": "#44505F", tape: "#C00000", "on-mat": "#B7C3D3", line: "#C9D1DA",
+        // legacy aliases, kept so untouched components resolve to the new palette
+        navy: "#0E2744", blue: "#0E2744", "blue-bright": "#C00000", red: "#C00000",
+        "blue-soft": "#ECEFF2", "gray-light": "#F6F7F9", charcoal: "#0B1B2B", muted: "#44505F",
+        "muted-strong": "#44505F", "on-navy-muted": "#B7C3D3",
       },
-      fontFamily: { sans: ['"Inter Variable"', '"Inter Fallback"', "system-ui", "sans-serif"] },
-      maxWidth: { content: "1240px" },
-      boxShadow: { card: "0 1px 2px rgba(16,42,67,.06), 0 8px 24px rgba(16,42,67,.06)" },
-      borderRadius: { DEFAULT: "8px" },
+      fontFamily: {
+        sans: ['"Public Sans Variable"', '"Public Sans Fallback"', "system-ui", "sans-serif"],
+        display: ['"Big Shoulders Display Variable"', '"Big Shoulders Fallback"', "Impact", "sans-serif"],
+      },
+      maxWidth: { content: "1320px" },
+      borderRadius: { DEFAULT: "2px" },
     },
   },
   plugins: [],

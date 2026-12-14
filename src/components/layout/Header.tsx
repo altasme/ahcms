@@ -24,14 +24,14 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur" style={{ height: "var(--header-h)", transition: "height 200ms" }}>
+    <header className="sticky top-0 z-40 border-b-2 border-mat bg-white" style={{ height: "var(--header-h)", transition: "height 200ms" }}>
       <div className="wrap flex h-full items-center justify-between gap-4">
         <Link to="/" aria-label={`${ORG.name}, ${NAV.home}`} className="flex shrink-0 items-center">
           <Logo height={scrolled ? 48 : 60} />
         </Link>
         <nav aria-label={NAV.primaryLabel} className="hidden items-center gap-1 lg:flex">
           {NAV.links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `inline-flex min-h-[44px] items-center rounded px-3 text-[15px] font-semibold no-underline hover:text-blue ${isActive ? "text-blue underline decoration-2 underline-offset-8" : "text-navy"}`}>
+            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `inline-flex min-h-[44px] items-center px-3 text-[14px] font-bold uppercase tracking-[0.1em] no-underline hover:text-tape ${isActive ? "text-mat underline decoration-tape decoration-[3px] underline-offset-[10px]" : "text-mat"}`}>
               {l.label}
             </NavLink>
           ))}
@@ -83,7 +83,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       </div>
       <nav aria-label={NAV.primaryLabel} className="flex flex-1 flex-col px-5 py-4">
         {NAV.links.map((l) => (
-          <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `flex min-h-[48px] items-center border-b border-line text-lg font-semibold no-underline ${isActive ? "text-blue" : "text-navy"}`}>{l.label}</NavLink>
+          <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `flex min-h-[48px] items-center border-b border-line font-display text-3xl font-extrabold uppercase no-underline ${isActive ? "text-tape" : "text-mat"}`}>{l.label}</NavLink>
         ))}
       </nav>
       <div className="grid gap-3 border-t border-line p-5">

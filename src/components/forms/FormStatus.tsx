@@ -33,7 +33,7 @@ export function SuccessPanel({ preview, refCode, onAgain, handoff }: { preview?:
 export function ErrorState({ handoff, label }: { handoff: HandoffData; label?: string }) {
   return (
     <div>
-      {label && <p className="eyebrow mb-2">{label}</p>}
+      {label && <p className="label-caps mb-2 text-mat">{label}</p>}
       <p role="alert" className="field-error mb-4 !text-base"><Icon name="alert" size={20} className="mt-1 shrink-0" /><span>{FORM.failure.alert}</span></p>
       <HandoffPanel data={handoff} headingLevel="h3" heading={FORM.handoff.heading} focusHeading={false} />
     </div>

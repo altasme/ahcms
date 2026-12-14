@@ -10,7 +10,7 @@ export function ProgramFacts({ program }: { program: Program }) {
   return (
     <div>
       {rows.length > 0 && (
-        <dl className="divide-y divide-line rounded border border-line">
+        <dl className="divide-y divide-line border-2 border-mat">
           {rows.map((k) => (
             <div key={k} className="grid gap-1 p-4 sm:grid-cols-[14rem_1fr]">
               <dt className="font-semibold text-navy">{PROGRAM_PAGE.factLabels[k]}</dt>

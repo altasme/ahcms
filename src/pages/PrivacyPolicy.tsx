@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
         <div className="wrap max-w-3xl">
           <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Privacy Policy" }]} />
           <h1 className="mt-4 !text-[clamp(2rem,1.3rem+2.6vw,3.25rem)]">Privacy Policy</h1>
-          {LEGAL.privacyStatus === "draft" && <p data-placeholder="PH-08" role="note" className="mt-4 rounded border-2 border-navy bg-blue-soft px-4 py-3 font-semibold text-navy">{LEGAL.draftBanner}</p>}
+          {LEGAL.privacyStatus === "draft" && <p data-placeholder="PH-08" role="note" className="mt-4 border-2 border-navy bg-blue-soft px-4 py-3 font-semibold text-navy">{LEGAL.draftBanner}</p>}
           {sections.map((sec) => (
             <div key={sec.heading} className="mt-8"><h2 className="!text-2xl">{sec.heading}</h2><p className="mt-2">{sec.body}</p></div>
           ))}

@@ -19,10 +19,10 @@ export default function Home() {
       <HeroSection />
       <TrustBar />
       <IntroSection />
-      <section className="section bg-gray-light">
+      <section className="section bg-floor" aria-labelledby="programs-h">
         <div className="wrap">
-          <SectionHeading eyebrow={HOME.programs.eyebrow} title={HOME.programs.title} text={HOME.programs.text} />
-          <div className="mt-10"><ProgramGrid /></div>
+          <SectionHeading id="programs-h" title={HOME.programs.title} text={HOME.programs.text} />
+          <div className="mt-12"><ProgramGrid /></div>
         </div>
       </section>
       <FeatureGrid />

@@ -13,7 +13,7 @@ export default function Programs() {
       <Seo title={s.title} description={s.description} path="/programs" />
       <PageHero title={PROGRAMS_PAGE.title} text={PROGRAMS_PAGE.text} />
       <section className="section"><div className="wrap"><ProgramGrid large /></div></section>
-      <section className="section bg-blue-soft">
+      <section className="section bg-floor">
         <div className="wrap max-w-3xl text-center">
           <h2>{PROGRAMS_PAGE.unsureTitle}</h2>
           <p className="mt-4">{PROGRAMS_PAGE.unsureText}</p>

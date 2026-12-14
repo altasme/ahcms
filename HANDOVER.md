@@ -2,7 +2,7 @@
 
 **Built by:** Altaventures Business Development Services
 **Handover date:** 2026-12-14 · **Spec version built:** v1.2
-**Preview URL:** n/a · **Live URL:** https://ahmcs-website.vanamaranto1.workers.dev (production build, deployed 2026-12-14; custom domain ahmcs.altasme.com not attached yet) · **Repo:** altasme/ahcms
+**Preview URL:** n/a · **Live URL:** https://ahmcs.altasme.com (also https://ahmcs-website.vanamaranto1.workers.dev) (production build, deployed 2026-12-14; custom domain https://ahmcs.altasme.com attached to the same Worker) · **Repo:** altasme/ahcms
 
 ## 1. What was delivered
 - Routes shipped: `/`, `/about`, `/programs`, `/programs/bls`, `/programs/acls`, `/programs/pals`, `/gallery`, `/contact`, `/privacy-policy`, and a 404 page (`404.html`, served with HTTP 404 by the Worker). `/programs/nrp` is not generated.
@@ -85,3 +85,11 @@
 - Send the open items in your checklist (APSA confirmation and disclaimer, inquiry email and Facebook page, photo permissions, registered business name) so the remaining sections can go live.
 - Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send.
 - VISTA: your own domain, and an admin panel to post schedules and update programs yourselves.
+
+## 11. Visual redesign (2026-12-14), supersedes CLAUDE.md section 6
+At Altaventures' direction the template look was replaced with a "skills lab floor" design: navy rubber mats with red floor-tape corners, painted station lettering, full-bleed training photos, and a 110 per minute pace beat in the hero.
+- Fonts: Big Shoulders Display (headings) and Public Sans (body), self-hosted via @fontsource-variable. Inter is removed.
+- Palette: mat navy #0E2744, floor #ECEFF2, tape red #C00000 (matched to the supplied logo). No bright blue, no gradients, 2px corners.
+- Removed: eyebrow labels, icon-circle card grid, soft rounded cards, ECG motif.
+- Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`. Product context: `PRODUCT.md`.
+- Spec sections 6 (brand system) and the eyebrow and card patterns in 9.2 no longer apply as written. Content, routes, form behavior and launch-integrity rules are unchanged.

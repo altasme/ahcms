@@ -1,40 +1,30 @@
 import { CONTACT, CONTACT_PAGE, HOME } from "../../content/site";
 import { CTA } from "../../lib/cta";
 import { addressLines, directionsHref } from "../../lib/contactLinks";
-import { Button } from "../ui/Button";
-import { Icon } from "../ui/Icon";
+import { Icon, type IconName } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 
-export function ContactPreview() {
-  const box = "card flex flex-col gap-3 p-6";
+function Cell({ icon, title, children, action, href, external }: { icon: IconName; title: string; children: React.ReactNode; action: string; href: string; external?: boolean }) {
   return (
-    <section className="section bg-gray-light">
+    <div className="flex flex-col py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+      <h3 className="flex items-center gap-3 !text-2xl"><Icon name={icon} size={26} className="text-tape" />{title}</h3>
+      <div className="mt-3 flex-1 text-[17px] text-ink-soft">{children}</div>
+      <a href={href} className="link-arrow mt-4 text-mat" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{action}<Icon name="arrow" size={20} /></a>
+    </div>
+  );
+}
+
+export function ContactPreview() {
+  return (
+    <section className="section bg-floor" aria-labelledby="contact-h">
       <div className="wrap">
-        <SectionHeading title={HOME.contact.title} />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <div className={box}>
-            <Icon name="phone" className="text-blue-bright" />
-            <h3 className="!text-xl">{HOME.contact.callTitle}</h3>
-            <p className="flex-1 font-semibold text-navy">{CONTACT.telephoneDisplay}</p>
-            <Button href={CTA.call.href()} variant="secondary">{CTA.call.label}</Button>
-          </div>
-          {CONTACT.messengerUrl && (
-            <div className={box}>
-              <Icon name="message" className="text-blue-bright" />
-              <h3 className="!text-xl">{HOME.contact.messageTitle}</h3>
-              <p className="flex-1 text-[15px] text-muted-strong">{CONTACT_PAGE.messengerNote}</p>
-              <Button href={CONTACT.messengerUrl} variant="secondary" external>{CTA.messenger.label}</Button>
-            </div>
-          )}
-          <div className={box}>
-            <Icon name="pin" className="text-blue-bright" />
-            <h3 className="!text-xl">{HOME.contact.visitTitle}</h3>
-            <div className="flex-1 text-[15px]">
-              {addressLines().map((l) => <p key={l}>{l}</p>)}
-              <p className="mt-2 text-muted-strong">{CONTACT.venueNote}</p>
-            </div>
-            <Button href={directionsHref()} variant="secondary" external>{CONTACT_PAGE.directions}</Button>
-          </div>
+        <SectionHeading id="contact-h" title={HOME.contact.title} />
+        <div className="ruled mt-8 grid border-y-2 border-mat md:grid-cols-3 md:divide-x-2 md:divide-line [&>*+*]:md:border-t-0">
+          <Cell icon="phone" title={HOME.contact.callTitle} action={CTA.call.label} href={CTA.call.href()}><p className="font-display text-4xl font-extrabold text-mat">{CONTACT.telephoneDisplay}</p></Cell>
+          {CONTACT.messengerUrl && <Cell icon="message" title={HOME.contact.messageTitle} action={CTA.messenger.label} href={CONTACT.messengerUrl} external><p>{CONTACT_PAGE.messengerNote}</p></Cell>}
+          <Cell icon="pin" title={HOME.contact.visitTitle} action={CONTACT_PAGE.directions} href={directionsHref()} external>
+            {addressLines().map((l) => <p key={l}>{l}</p>)}<p className="mt-2 text-[15px]">{CONTACT.venueNote}</p>
+          </Cell>
         </div>
         {CONTACT.emailConfirmed && (
           <p className="mt-6">{HOME.contact.emailPrefix}{" "}

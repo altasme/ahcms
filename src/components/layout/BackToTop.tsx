@@ -12,7 +12,7 @@ export function BackToTop() {
   if (!show) return null;
   return (
     <button type="button" aria-label={NAV.backToTop} onClick={() => window.scrollTo({ top: 0 })}
-      className="fixed bottom-20 right-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white shadow-card md:bottom-6">
+      className="fixed bottom-20 right-4 z-30 inline-flex h-11 w-11 items-center justify-center bg-mat text-white shadow-card md:bottom-6">
       <Icon name="up" size={22} />
     </button>
   );

@@ -59,7 +59,7 @@ export default function ProgramDetail() {
           <AhaDisclaimer className="text-[14px] text-muted" />
         </div>
       </section>
-      <section className="on-navy section bg-navy text-white">
+      <section className="on-navy section on-mat rubber text-white">
         <div className="wrap text-center">
           <h2 className="!text-white">{PROGRAM_PAGE.ctaTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-white/90">{PROGRAM_PAGE.ctaText}</p>

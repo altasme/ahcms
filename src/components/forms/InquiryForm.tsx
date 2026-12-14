@@ -88,7 +88,7 @@ export function InquiryForm() {
       <h2 id="inquiry-h" ref={heading} tabIndex={-1} className="!text-2xl outline-none">{CONTACT_PAGE.formTitle}</h2>
       <form noValidate onSubmit={handleSubmit(onValid, onInvalid)} className="mt-6 grid gap-5" aria-labelledby="inquiry-h">
         {isSubmitted && errList.length > 0 && (
-          <div ref={summary} tabIndex={-1} role="alert" className="rounded border-2 border-red bg-white p-4 outline-none">
+          <div ref={summary} tabIndex={-1} role="alert" className="border-2 border-red bg-white p-4 outline-none">
             <p className="flex items-center gap-2 font-semibold text-red"><Icon name="alert" size={20} />{FORM.errorSummary}</p>
             <ul className="mt-2 list-disc pl-6">
               {errList.map((k) => <li key={k}><a href={`#${k}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(k)?.focus(); }}>{e(k)}</a></li>)}
