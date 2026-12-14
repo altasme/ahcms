@@ -1,0 +1,452 @@
+// SINGLE SOURCE OF TRUTH for copy, programs, gallery, contact, legal, SEO (spec section 7).
+// No em dashes or en dashes anywhere in this file.
+
+export type ImageRef = {
+  src: string; // base path without size suffix, e.g. "/images/p04"
+  width: number;
+  height: number;
+  alt: string;
+  consentConfirmed: boolean; // star G6: false = placeholder or excluded
+};
+
+const img = (id: string, width: number, height: number, alt: string): ImageRef => ({
+  src: `/images/${id}`, width, height, alt, consentConfirmed: false,
+});
+
+export type InquiryTypeId = "bls" | "acls" | "pals" | "nrp" | "institutional" | "general";
+
+export const ORG = {
+  name: "AHMCS Training Center",
+  legalName: null as null | string, // star G7
+  registration: null as null | string, // star G7
+  acronymMeaning: null as null | string, // star G7
+  logo: { src: "/logo", width: 1210, height: 1107, alt: "AHMCS Training Center logo" } as null | { src: string; width: number; height: number; alt: string },
+  ahaStatus: {
+    confirmed: false, // star G1: the affiliation line renders only when true
+    line: "American Heart Association Training Site, aligned with Amity Public Safety Academy",
+    itcName: "Amity Public Safety Academy",
+    disciplines: [] as string[],
+    sealImage: null as null | ImageRef, // star C1
+  },
+  description:
+    "AHMCS Training Center conducts American Heart Association life support courses for healthcare professionals, hospitals, and organizations in Cavite and nearby areas.",
+  tagline: "Advancing skills. Saving lives.",
+  mission: null as null | string, // star C2
+  vision: null as null | string, // star C2
+};
+
+export type Program = {
+  id: "bls" | "acls" | "pals" | "nrp";
+  slug: string;
+  acronym: string;
+  title: string;
+  officialCourseName: string | null;
+  order: number;
+  published: boolean;
+  programOwner: "aha" | "aap_aha";
+  cardSummary: string;
+  heroIntro: string;
+  overview: string[];
+  learningAreas: string[];
+  facts: {
+    intendedParticipants: string | null;
+    prerequisites: string | null;
+    format: string | null;
+    duration: string | null;
+    assessment: string | null;
+    completionCard: string | null;
+    fee: string | null;
+  };
+  image: ImageRef | null;
+  icon: "heart-pulse" | "activity" | "baby";
+  inquiryType: InquiryTypeId;
+  seo: { title: string; description: string };
+};
+
+const nullFacts = {
+  intendedParticipants: null, prerequisites: null, format: null, duration: null,
+  assessment: null, completionCard: null, fee: null,
+};
+
+export const PROGRAMS: Program[] = [
+  {
+    id: "bls", slug: "bls", acronym: "BLS", title: "Basic Life Support", officialCourseName: null, order: 1,
+    published: true, programOwner: "aha",
+    cardSummary: "Develop essential life-saving skills through training in CPR, AED use, and emergency response techniques.",
+    heroIntro: "Build essential life-saving skills and strengthen your ability to respond during critical emergencies.",
+    overview: ["BLS is the foundation of every resuscitation. This course focuses on high-quality CPR, early AED use, and effective response as a single rescuer and as part of a team."],
+    learningAreas: ["CPR", "AED use", "Emergency response", "Practical skills development"],
+    facts: { ...nullFacts },
+    image: img("p02", 2048, 1536, "Participants practicing chest compressions on adult manikins during a BLS course"),
+    icon: "heart-pulse", inquiryType: "bls",
+    seo: {
+      title: "BLS Training in Cavite (AHA Basic Life Support) | AHMCS",
+      description: "Hands-on AHA Basic Life Support training covering high-quality CPR, AED use, and team response. Inquire about upcoming BLS courses.",
+    },
+  },
+  {
+    id: "acls", slug: "acls", acronym: "ACLS", title: "Advanced Cardiovascular Life Support", officialCourseName: null, order: 2,
+    published: true, programOwner: "aha",
+    cardSummary: "Strengthen the ability to recognize and respond to cardiovascular emergencies through advanced resuscitation training.",
+    heroIntro: "Build on BLS skills to lead and support the response to cardiovascular emergencies.",
+    overview: ["ACLS builds on high-quality BLS. The course covers recognition and management of cardiac arrest and other cardiovascular emergencies, with an emphasis on team dynamics and communication during resuscitation."],
+    learningAreas: ["Advanced cardiovascular emergency response", "Resuscitation", "Teamwork and communication"],
+    facts: { ...nullFacts },
+    image: img("p16", 1440, 1080, "Instructor demonstrating a monitor and defibrillator beside a resuscitation algorithm poster"),
+    icon: "activity", inquiryType: "acls",
+    seo: {
+      title: "ACLS Training Philippines (AHA Advanced Cardiovascular Life Support) | AHMCS",
+      description: "AHA ACLS training for healthcare professionals managing cardiac arrest and cardiovascular emergencies. Inquire about ACLS courses.",
+    },
+  },
+  {
+    id: "pals", slug: "pals", acronym: "PALS", title: "Pediatric Advanced Life Support", officialCourseName: null, order: 3,
+    published: true, programOwner: "aha",
+    cardSummary: "Prepare healthcare professionals to assess and respond to life-threatening emergencies involving infants and children.",
+    heroIntro: "Strengthen your approach to recognizing and managing serious illness and arrest in infants and children.",
+    overview: ["PALS covers a systematic approach to assessing seriously ill or injured children, and the recognition and management of respiratory emergencies, shock, arrhythmias, and cardiopulmonary arrest."],
+    learningAreas: ["Pediatric assessment", "Respiratory emergencies", "Shock", "Arrhythmias", "Cardiopulmonary arrest", "Post-cardiac arrest care", "Team dynamics and communication"],
+    facts: { ...nullFacts },
+    image: img("p13", 1080, 1440, "Participants practicing infant resuscitation skills on manikins at a training table"),
+    icon: "baby", inquiryType: "pals",
+    seo: {
+      title: "PALS Training Philippines (AHA Pediatric Advanced Life Support) | AHMCS",
+      description: "AHA PALS training on pediatric assessment, respiratory emergencies, shock, arrhythmias, and arrest. Inquire about PALS courses.",
+    },
+  },
+  {
+    id: "nrp", slug: "nrp", acronym: "NRP", title: "Neonatal Resuscitation Program", officialCourseName: null, order: 4,
+    published: false, // star G3: flip to true only after authorization is confirmed
+    programOwner: "aap_aha",
+    cardSummary: "Develop essential knowledge and practical skills in newborn resuscitation and neonatal emergency response.",
+    heroIntro: "Prepare to support newborns at birth, from initial steps to advanced resuscitation.",
+    overview: ["The Neonatal Resuscitation Program is an American Academy of Pediatrics program, developed in collaboration with the American Heart Association.", "NRP teaches an evidence-based approach to newborn care at birth and team-based neonatal resuscitation."],
+    learningAreas: ["Initial assessment", "Airway management", "Breathing and ventilation", "Chest compressions", "Medications", "Teamwork and communication"],
+    facts: { ...nullFacts },
+    image: null, icon: "baby", inquiryType: "nrp",
+    seo: {
+      title: "Neonatal Resuscitation Program (NRP) Training | AHMCS",
+      description: "Neonatal resuscitation training for healthcare professionals. Inquire about NRP courses.",
+    },
+  },
+];
+
+export const FEATURES = [
+  { title: "Professional Training", text: "Structured life support courses for healthcare professionals.", icon: "graduation-cap" },
+  { title: "Practical Skills Development", text: "Hands-on practice and skills testing, not just lectures.", icon: "hand-heart" },
+  { title: "Qualified Instructors", text: "Courses are taught by AHA instructors.", icon: "user-check" },
+  { title: "Guideline-Based Education", text: "Course content follows current American Heart Association materials.", icon: "book-open-check" },
+  { title: "Teamwork and Communication", text: "Training in coordinated, team-based emergency response.", icon: "users" },
+  { title: "Institutional Engagement", text: "Group training for hospitals, clinics, and organizations.", icon: "building-2" },
+] as const;
+
+export type Institution = { name: string; permission: boolean; logo: ImageRef | null; caption: string | null };
+export const INSTITUTIONS: Institution[] = []; // star C4
+
+export type Instructor = { name: string; designation: string; qualifications: string[]; specialties: string[]; photo: ImageRef | null; consent: boolean };
+export const INSTRUCTORS: Instructor[] = []; // star C3
+
+export type GalleryCategory = "bls" | "acls" | "pals" | "nrp" | "institutional" | "facilities";
+export type GalleryItem = {
+  id: string; image: ImageRef; altText: string; caption: string | null;
+  category: GalleryCategory; featured: boolean; consentConfirmed: boolean; takenOn: string | null;
+};
+const g = (id: string, w: number, h: number, alt: string, category: GalleryCategory, featured = false): GalleryItem => ({
+  id, image: img(id, w, h, alt), altText: alt, caption: null, category, featured, consentConfirmed: false, takenOn: null,
+});
+// Photos supplied by AHMCS. consentConfirmed stays false until star G6 is confirmed per photo set.
+export const GALLERY: GalleryItem[] = [
+  g("p04", 2048, 1536, "Participants practicing chest compressions on manikins in a training hall", "bls", true),
+  g("p02", 2048, 1536, "Participants practicing CPR on adult manikins on floor mats during a BLS course", "bls"),
+  g("p18", 1440, 1080, "A group of training participants and instructors gathered after a session", "institutional", true),
+  g("p08", 2048, 1536, "Two participants practicing chest compressions on a manikin", "bls"),
+  g("p10", 2048, 1536, "A large group of participants seated in a hall at an institutional training session", "institutional"),
+  g("p01", 2048, 1536, "Instructors guiding a participant through resuscitation skills on a manikin", "bls"),
+  g("p11", 1440, 1080, "Participants and an instructor practicing compressions during a group course", "bls"),
+  g("p06", 2048, 1537, "Participants holding course materials in a group photo with instructors", "institutional"),
+  g("p09", 2048, 1536, "Participants practicing resuscitation skills across a training room", "bls"),
+  g("p00", 1081, 1075, "A large group of participants seated together on the floor of a hall", "institutional"),
+  g("p07", 2048, 1536, "Training room set up with manikin stations and an instructor addressing participants", "bls"),
+  g("p17", 1440, 1080, "Long training room set with tables and manikin mats for a group course", "facilities"),
+  g("p03", 2048, 1536, "Instructor demonstrating airway skills on a manikin to participants", "bls"),
+  g("p12", 1080, 1440, "Participants practicing resuscitation near a Basic Life Support banner", "bls"),
+  g("p14", 1080, 1440, "Instructors and participants working at manikin stations in front of a Basic Life Support banner", "bls"),
+  g("p16", 1440, 1080, "Instructor demonstrating a monitor and defibrillator beside a resuscitation algorithm poster", "acls"),
+  g("p13", 1080, 1440, "Participants practicing infant resuscitation skills on manikins at a training table", "pals"),
+];
+
+export const MEDIA = {
+  hero: img("p04", 2048, 1536, "Participants practicing chest compressions on manikins during a training session"),
+  intro: img("p11", 1440, 1080, "Participants and an instructor practicing compressions during a group course"),
+  aboutHero: img("p18", 1440, 1080, "A group of training participants and instructors gathered after a session"),
+  institutional: img("p10", 2048, 1536, "A large group of participants seated in a hall at an institutional training session"),
+};
+
+export const CONTACT = {
+  telephoneDisplay: "0917 529 9595", telephoneE164: "+639175299595", // star G5 confirm
+  alternativeTelephone: null as null | string,
+  email: "adsayao@ahmcstc.com", // star G5 confirm
+  emailConfirmed: false,
+  alternativeEmail: "ahmcstc@gmail.com",
+  facebookUrl: null as null | string,
+  messengerUrl: null as null | string,
+  scheduleUrl: null as null | string,
+  address: {
+    line1: "Room 432, Medical Arts Center",
+    line2: "De La Salle University Medical Center",
+    locality: "Dasmariñas", region: "Cavite", country: "PH",
+  },
+  mapUrl: null as null | string,
+  venueNote: "Course venues may vary by schedule. We confirm the venue when you inquire.",
+  hours: null as null | string,
+};
+
+export const LEGAL = {
+  ahaDisclaimer: null as null | string, // star G2
+  privacyStatus: "draft" as "draft" | "approved",
+  privacyContact: null as null | string, // star C10
+  privacySections: [
+    { heading: "Who we are", body: "AHMCS Training Center provides life support training. Our office is at Room 432, Medical Arts Center, De La Salle University Medical Center, Dasmariñas, Cavite." },
+    { heading: "What the inquiry form asks for", body: "Your name, email address, contact number, inquiry type, and message. You may also add your organization, preferred training date, and number of participants." },
+    { heading: "Why we ask", body: "To respond to your inquiry and arrange training." },
+    { heading: "How it is handled", body: "This website does not collect or store form entries. The form prepares a message on your device. You send it from your own email app or Messenger, and we receive it there." },
+    { heading: "Patient and health information", body: "Please do not include patient information or personal health details in any message to us." },
+    { heading: "Who can see it", body: "Authorized AHMCS staff." },
+    { heading: "How long we keep it", body: "Inquiry emails and messages are kept only as long as needed to respond and arrange training." },
+    { heading: "Website hosting and analytics", body: "The site is hosted by Cloudflare. We use Cloudflare Web Analytics, which measures visits without cookies." },
+    { heading: "Your rights", body: "Under the Data Privacy Act of 2012 (RA 10173) you have the right to be informed, to access, object, correct, and erase your data, to data portability, and to file a complaint with the National Privacy Commission." },
+    { heading: "Changes to this policy", body: "We will post any changes on this page." },
+  ] as { heading: string; body: string }[],
+  phase2Sections: [
+    { heading: "Automatic delivery", body: "When you send the form, it is delivered to our team by email through Cloudflare and Resend. It is not stored in a website database." },
+    { heading: "Spam checks and confirmation", body: "We run automated checks to block spam, and we send a confirmation email to the address you provide." },
+  ] as { heading: string; body: string }[],
+  draftBanner: "Draft, pending approval by AHMCS Training Center",
+  privacyContactLabel: "Privacy contact",
+};
+
+export const SEO = {
+  siteUrl: "https://ahmcs.altasme.com",
+  defaultOgImage: "/og/default.png",
+  routes: {
+    "/": { title: "AHA BLS, ACLS & PALS Training in Cavite | AHMCS Training Center", description: "American Heart Association life support courses for healthcare professionals and institutions in Cavite. Inquire about BLS, ACLS, and PALS training." },
+    "/about": { title: "About Us | AHMCS Training Center", description: "AHMCS Training Center trains healthcare professionals and teams in life support skills through hands-on, guideline-based courses." },
+    "/about#confirmed": { title: "About Us | AHMCS Training Center, AHA Training Site in Cavite", description: "AHMCS Training Center is an AHA Training Site aligned with Amity Public Safety Academy, training healthcare professionals and teams." },
+    "/programs": { title: "Life Support Training Programs | AHMCS Training Center", description: "Explore BLS, ACLS, and PALS courses for healthcare professionals, offered individually or as group training for institutions." },
+    "/gallery": { title: "Training Gallery | AHMCS Training Center", description: "Photos from AHMCS life support courses and institutional training sessions." },
+    "/contact": { title: "Contact & Training Inquiries | AHMCS Training Center", description: "Inquire about BLS, ACLS, and PALS training or group training for your institution. Call, message, or send an inquiry." },
+    "/privacy-policy": { title: "Privacy Policy | AHMCS Training Center", description: "How AHMCS Training Center handles information sent through this website." },
+  } as Record<string, { title: string; description: string }>,
+  notFound: { title: "Page not found | AHMCS Training Center", description: "The page you are looking for does not exist or has moved." },
+};
+
+// Drafted copy (spec Appendix D). Star G9 approval needed.
+export const HOME = {
+  hero: {
+    eyebrow: "AHA life support training in Cavite",
+    title: ["Advancing skills.", "Saving lives."],
+    text: "Empowering healthcare professionals with the knowledge, practical skills, and confidence to respond when every second matters.",
+  },
+  trustAudience: "Courses for healthcare professionals and institutions",
+  trustAha: "American Heart Association Training Site",
+  trustAligned: "Aligned with Amity Public Safety Academy",
+  intro: {
+    title: "Preparedness begins with the right training.",
+    text: [
+      "In an emergency, people rely on what they have practiced.",
+      "AHMCS Training Center helps healthcare professionals and teams build that practice through life support courses that pair clear instruction with hands-on skills work.",
+    ],
+  },
+  programs: { eyebrow: "Training programs", title: "Professional training. Life-saving skills.", text: "Choose the course that matches your role, or ask us to help you decide." },
+  why: { eyebrow: "Why AHMCS", title: "Train with purpose. Respond with confidence." },
+  institutional: {
+    eyebrow: "Institutional training",
+    title: "Strengthening healthcare teams through professional training.",
+    text: "When a whole team trains together, everyone knows the same steps and the same language. We organize group courses for hospitals, clinics, and organizations.",
+    benefits: ["Group training opportunities", "Healthcare team development", "Practical emergency response training", "Institutional training coordination"],
+    trainedHeading: "Institutions we have trained",
+  },
+  gallery: { eyebrow: "Training gallery", title: "Learning through experience.", button: "View Training Gallery" },
+  cta: { title: "Be ready when every second matters.", text: "Tell us the course you need, when you would like to train, and how many people are joining." },
+  contact: { title: "Talk to us", callTitle: "Call", messageTitle: "Message", visitTitle: "Visit", emailPrefix: "Or email us at" },
+};
+
+export const ABOUT = {
+  title: "Empowering healthcare professionals. Saving lives through education.",
+  text: "Life support training for the people others turn to in an emergency.",
+  whoTitle: "Who we are",
+  whoAffiliation: "AHMCS Training Center is an American Heart Association Training Site aligned with Amity Public Safety Academy.",
+  who: "We conduct AHA life support courses for doctors, nurses, dentists, and other healthcare professionals, and we organize group training for hospitals, clinics, and organizations. Our courses combine guideline-based instruction with hands-on skills practice, so participants leave ready to act in real emergencies.",
+  missionTitle: "Mission",
+  visionTitle: "Vision",
+  philosophyTitle: "How we train",
+  philosophy: [
+    { title: "Evidence-based knowledge", text: "Lessons follow published resuscitation guidance." },
+    { title: "Practical skills", text: "You practice each skill with your own hands." },
+    { title: "Effective communication", text: "Teams rehearse clear calls and clear replies." },
+    { title: "Teamwork", text: "Scenarios are worked through together, with roles assigned." },
+    { title: "Emergency preparedness", text: "Practice is aimed at what you may face on duty." },
+    { title: "Continuous professional development", text: "Skills fade, so training is worth repeating." },
+  ],
+  instructorsTitle: "Instructors",
+};
+
+export const PROGRAMS_PAGE = {
+  title: "Explore our training programs.",
+  text: "Life support courses for healthcare professionals, offered to individuals and to institutional teams.",
+  view: "View Program",
+  audienceLabel: "For",
+  unsureTitle: "Not sure which program is right for you?",
+  unsureText: "Tell us your role and where you work, and we will help you choose.",
+  scheduleText: "We post upcoming course dates on our Facebook page.",
+};
+
+export const PROGRAM_PAGE = {
+  explore: "Explore",
+  overview: "Overview",
+  learn: "What you will learn",
+  details: "Course details",
+  factLabels: {
+    intendedParticipants: "Intended participants", prerequisites: "Prerequisites", format: "Format",
+    duration: "Duration", assessment: "Assessment", fee: "Fee",
+  },
+  askLine: "For duration, requirements, and fees, contact us.",
+  askLink: "Ask about this course",
+  cardTitle: "Course completion card",
+  cardNote: "Cards are issued to participants who successfully complete the course requirements.",
+  verify: "How to verify an AHA eCard",
+  verifyUrl: "https://cpr.heart.org/en/resources/course-card-information",
+  ctaTitle: "Ready to take the next step?",
+  ctaText: "Send us your preferred date and group size, and ask anything about the course.",
+  others: "Other programs",
+  breadcrumbPrograms: "Training Programs",
+};
+
+export const GALLERY_PAGE = {
+  title: "Training gallery",
+  text: "Moments from our courses and institutional training sessions.",
+  filterLabel: "Filter photos",
+  all: "All",
+  categories: {
+    bls: "BLS Training", acls: "ACLS Training", pals: "PALS Training", nrp: "NRP Training",
+    institutional: "Institutional Training", facilities: "Training Facilities",
+  } as Record<GalleryCategory, string>,
+  none: "To learn what a session is like, ask our team.",
+  open: "Open photo", previous: "Previous photo", next: "Next photo", close: "Close", of: "of", dialog: "Photo viewer",
+};
+
+export const CONTACT_PAGE = {
+  title: "Let's get you ready.",
+  text: "Ask about a course, a group session, or a schedule. Choose whichever way is easiest for you.",
+  formTitle: "Send a training inquiry",
+  directTitle: "Reach us directly",
+  messengerNote: "When you message us, tell us the course, your preferred date, and the number of participants.",
+  altEmail: "Alternative email",
+  officeLabel: "Office",
+  directions: "Get directions",
+};
+
+export const NAV = {
+  links: [
+    { label: "Home", to: "/" },
+    { label: "About Us", to: "/about" },
+    { label: "Training Programs", to: "/programs" },
+    { label: "Training Gallery", to: "/gallery" },
+    { label: "Contact Us", to: "/contact" },
+  ],
+  inquireShort: "Inquire",
+  messageShort: "Message",
+  callShort: "Call",
+  menuOpen: "Open menu", menuClose: "Close menu", skip: "Skip to main content", backToTop: "Back to top",
+  home: "Home", primaryLabel: "Primary", breadcrumbLabel: "Breadcrumb",
+  quickLinks: "Quick links", programsHeading: "Training programs", contactHeading: "Contact",
+  rights: "All rights reserved.", privacy: "Privacy Policy", builtBy: "Website by ALTAVENTURES", builtByUrl: "https://altasme.com",
+};
+
+export const NOT_FOUND = { title: "Page not found.", text: "The page you are looking for does not exist or has moved." };
+
+export const PLACEHOLDER = { phoneSoon: "Contact details coming soon" };
+
+export const FORM = {
+  version: "1" as const,
+  headingId: "Send a training inquiry",
+  required: "Required",
+  labels: {
+    inquiryType: "Inquiry type", fullName: "Full name", email: "Email", phone: "Contact number",
+    organization: "Organization / Hospital", participants: "Number of participants",
+    preferredDate: "Preferred training date", message: "Message",
+  },
+  helpers: {
+    phone: "For example, 0917 123 4567.",
+    message: "Please do not include patient information or personal health details.",
+    preferredDate: "Tentative is fine.",
+    institutionalGroup: "Helps us plan group size and venue.",
+  },
+  choose: "Choose one",
+  typeLabels: {
+    bls: "BLS Training", acls: "ACLS Training", pals: "PALS Training", nrp: "NRP Training",
+    institutional: "Institutional / Group Training", general: "General Inquiry",
+  } as Record<InquiryTypeId, string>,
+  consent: "I agree that AHMCS Training Center may use these details to respond to my inquiry, as described in the",
+  consentLink: "Privacy Policy",
+  privacyNotice: "We use your details only to respond to this inquiry. Please do not include patient information. See our",
+  submit: { handoff: "Prepare My Inquiry", preview: "Send Inquiry", live: "Send Inquiry" },
+  handoffNext: "Next, you will choose to send it by email or Messenger.",
+  errorSummary: "Please fix the following before continuing:",
+  errors: {
+    fullName: "Enter your full name (2 to 100 characters).",
+    email: "Enter a valid email address.",
+    phone: "Enter a valid contact number, for example 0917 123 4567.",
+    inquiryType: "Choose an inquiry type.",
+    message: "Enter a message of 10 to 2,000 characters.",
+    organization: "Organization name is too long.",
+    preferredDate: "Choose today or a later date.",
+    participants: "Enter a number from 1 to 500.",
+    consent: "Please agree so we can respond to your inquiry.",
+  },
+  handoff: {
+    heading: "Your inquiry is ready to send",
+    text: "Choose how to send it. We receive your inquiry once you press Send in your email app or Messenger.",
+    sendEmail: "Send by Email",
+    emailAfter: "Your email app should now be open with your inquiry. Press Send there to reach us. If nothing opened, use Copy instead.",
+    copyMessenger: "Copy and Message on Facebook",
+    copiedMessenger: "Copied. Paste it into Messenger and press Send.",
+    copy: "Copy inquiry text",
+    copied: "Copied.",
+    callPrefix: "Or call",
+    edit: "Edit my inquiry",
+    textLabel: "Your inquiry text",
+  },
+  preview: {
+    banner: "Preview only: nothing is sent",
+    heading: "Preview: this is the confirmation visitors will see once automatic sending is switched on. Nothing was sent.",
+  },
+  success: {
+    heading: "Inquiry received",
+    body: "Thank you for contacting AHMCS Training Center! Your inquiry has been received. Our team will get in touch with you regarding your request.",
+    reference: "Reference:",
+    urgent: "For urgent questions, call",
+    again: "Send another inquiry",
+  },
+  failure: {
+    alert: "Your inquiry could not be sent. Please try again, or send it another way:",
+    previewLabel: "Preview of the error state",
+    previewShow: "Show error state preview",
+  },
+  sourceLine: "Sent from the AHMCS website",
+  mailtoContinued: "(continued: please add the rest before sending)",
+};
+
+export const CTA_LABELS = {
+  inquire: "Inquire About Training",
+  programs: "Explore Programs",
+  institutional: "Ask About Institutional Training",
+  program: "Inquire About This Program",
+  contactTeam: "Contact Our Team",
+  learnMore: "Learn More About AHMCS",
+  call: "Call Now",
+  email: "Email Us",
+  messenger: "Message on Facebook",
+  schedules: "See Upcoming Schedules on Facebook",
+  viewGallery: "View Training Gallery",
+};
