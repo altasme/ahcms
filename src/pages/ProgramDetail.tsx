@@ -10,6 +10,8 @@ import { PageHero } from "../components/sections/PageHero";
 import { Button } from "../components/ui/Button";
 import { Placeholder } from "../components/ui/Placeholder";
 import { Img } from "../components/ui/Img";
+import { ProgramMark } from "../components/motion/ProgramMark";
+import { MonitorPanel } from "../components/motion/MonitorPanel";
 import { LearningAreas } from "../components/programs/LearningAreas";
 import { ProgramFacts } from "../components/programs/ProgramFacts";
 import { CompletionCardInfo } from "../components/programs/CompletionCardInfo";
@@ -44,19 +46,25 @@ export default function ProgramDetail() {
         <Button to={CTA.program(p.id).route} dataTrack="inquiry_cta" dataProgram={p.id}>{CTA.program(p.id).label}</Button>
       </PageHero>
       <section className="section">
-        <div className="wrap max-w-3xl">
-          <h2>{PROGRAM_PAGE.overview}</h2>
-          {p.overview.map((t) => <p key={t} className="mt-4">{t}</p>)}
+        <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7" data-reveal-stagger>
+            <h2 data-reveal="up">{PROGRAM_PAGE.overview}</h2>
+            {p.overview.map((t, i) => <p key={t} data-reveal="up" className={i === 0 ? "lead mt-6 !text-ink" : "mt-4 text-ink-soft"}>{t}</p>)}
+          </div>
+          <div data-reveal="clip" className="lg:col-span-5"><ProgramMark acronym={p.acronym} className="aspect-[4/3] w-full" /></div>
         </div>
       </section>
       <section className="section bg-gray-light">
         <div className="wrap"><h2>{PROGRAM_PAGE.learn}</h2><div className="mt-6"><LearningAreas items={p.learningAreas} /></div></div>
       </section>
       <section className="section">
-        <div className="wrap grid max-w-4xl gap-8">
-          <div><h2>{PROGRAM_PAGE.details}</h2><div className="mt-6"><ProgramFacts program={p} /></div></div>
-          <CompletionCardInfo program={p} />
-          <AhaDisclaimer className="text-[14px] text-muted" />
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-8 lg:col-span-7">
+            <div data-reveal="up"><h2>{PROGRAM_PAGE.details}</h2><div className="mt-6"><ProgramFacts program={p} /></div></div>
+            <CompletionCardInfo program={p} />
+            <AhaDisclaimer className="text-[14px] text-muted" />
+          </div>
+          <div data-reveal="clip" className="hidden lg:col-span-5 lg:block"><MonitorPanel className="aspect-[4/3] w-full" /></div>
         </div>
       </section>
       <section className="on-navy section on-mat rubber text-white">

@@ -5,6 +5,7 @@ import { PageHero } from "../components/sections/PageHero";
 import { InstitutionalTrainingSection } from "../components/sections/InstitutionalTrainingSection";
 import { CTASection } from "../components/sections/CTASection";
 import { Img } from "../components/ui/Img";
+import { CompressionDiagram } from "../components/motion/CompressionDiagram";
 
 export default function About() {
   const s = ORG.ahaStatus.confirmed ? SEO.routes["/about#confirmed"] : SEO.routes["/about"];
@@ -16,12 +17,15 @@ export default function About() {
       <Seo title={s.title} description={s.description} path="/about" />
       <PageHero title={ABOUT.title} text={ABOUT.text} image={hero} showPlaceholder={!hero} />
       <section className="section">
-        <div className="wrap max-w-3xl">
-          <h2>{ABOUT.whoTitle}</h2>
-          <p className="mt-4">
-            {ORG.ahaStatus.confirmed && <>{ABOUT.whoAffiliation} </>}{ABOUT.who}
-            {ORG.acronymMeaning && <> {ORG.acronymMeaning}</>}
-          </p>
+        <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7" data-reveal-stagger>
+            <h2 data-reveal="up">{ABOUT.whoTitle}</h2>
+            <p data-reveal="up" className="lead mt-6 !text-ink">
+              {ORG.ahaStatus.confirmed && <>{ABOUT.whoAffiliation} </>}{ABOUT.who}
+              {ORG.acronymMeaning && <> {ORG.acronymMeaning}</>}
+            </p>
+          </div>
+          <div data-reveal="clip" className="lg:col-span-5"><CompressionDiagram className="aspect-[4/3] w-full" /></div>
         </div>
       </section>
       {(ORG.mission || ORG.vision) && (
@@ -35,9 +39,9 @@ export default function About() {
       <section className="section">
         <div className="wrap">
           <h2>{ABOUT.philosophyTitle}</h2>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-reveal-stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ABOUT.philosophy.map((p) => (
-              <li key={p.title} className="card p-6"><h3 className="!text-xl">{p.title}</h3><p className="mt-2 text-[15px] text-muted-strong">{p.text}</p></li>
+              <li key={p.title} data-reveal="up" className="card lift p-6"><h3 className="!text-xl">{p.title}</h3><p className="mt-2 text-[15px] text-muted-strong">{p.text}</p></li>
             ))}
           </ul>
         </div>
@@ -63,7 +67,7 @@ export default function About() {
       {instGallery.length > 0 && (
         <section className="section">
           <div className="wrap">
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {instGallery.map((g) => <li key={g.id}><Img image={g.image} sizes="(min-width:768px) 33vw, 50vw" className="aspect-[4/3] w-full" /></li>)}
             </ul>
           </div>

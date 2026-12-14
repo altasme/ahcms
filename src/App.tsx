@@ -7,10 +7,12 @@ import { Footer } from "./components/layout/Footer";
 import { MobileActionBar } from "./components/layout/MobileActionBar";
 import { BackToTop } from "./components/layout/BackToTop";
 import { installClickTracking } from "./lib/analytics";
+import { useReveal } from "./lib/useReveal";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
   useEffect(() => { installClickTracking(); }, []);
+  useReveal();
   useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));

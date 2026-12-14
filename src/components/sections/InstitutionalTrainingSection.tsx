@@ -11,15 +11,15 @@ export function InstitutionalTrainingSection({ compact }: { compact?: boolean })
   const institutions = getInstitutions();
   return (
     <section className="on-mat rubber relative isolate overflow-hidden" aria-labelledby="inst-h">
-      {photo && <div className="absolute inset-0 -z-10 lg:left-[38%]"><Img image={photo} sizes="62vw" className="h-full w-full" /></div>}
+      {photo && <div className="parallax absolute inset-0 -z-10 overflow-hidden lg:left-[38%]"><Img image={photo} sizes="62vw" className="h-full w-full" /></div>}
       <div className="wrap relative grid lg:grid-cols-12">
         <div className="mat-corners rubber lg:col-span-6 my-0 py-16 pr-0 lg:py-24 lg:pr-14 xl:pr-20">
           <h2 id="inst-h">{HOME.institutional.title}</h2>
           <p className="lead mt-5">{HOME.institutional.text}</p>
           {!compact && (
-            <ul className="mt-8 border-t border-white/25">
+            <ul data-reveal-stagger className="mt-8 border-t border-white/25">
               {HOME.institutional.benefits.map((b) => (
-                <li key={b} className="flex items-center gap-4 border-b border-white/25 py-4 text-lg font-semibold">
+                <li key={b} data-reveal="left" className="flex items-center gap-4 border-b border-white/25 py-4 text-lg font-semibold">
                   <span className="grid h-7 w-7 shrink-0 place-items-center bg-tape"><Icon name="check" size={18} /></span>{b}
                 </li>
               ))}

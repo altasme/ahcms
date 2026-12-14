@@ -9,6 +9,7 @@ import { InstitutionalTrainingSection } from "../components/sections/Institution
 import { GalleryPreview } from "../components/sections/GalleryPreview";
 import { CTASection } from "../components/sections/CTASection";
 import { ContactPreview } from "../components/sections/ContactPreview";
+import { Marquee } from "../components/motion/Marquee";
 import { SectionHeading } from "../components/ui/SectionHeading";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
           <div className="mt-12"><ProgramGrid /></div>
         </div>
       </section>
+      <Marquee />
       <FeatureGrid />
       <InstitutionalTrainingSection />
       <GalleryPreview />

@@ -15,8 +15,8 @@ export function HeroSection() {
         <HeroSlides />
         <div className="wrap relative py-20 pb-28 lg:py-24 lg:pb-32">
           <div className="max-w-3xl">
-            <h1 className="rise">
-              {HOME.hero.title.map((t, i) => <span key={t} className={`block rise-${i + 1}`}>{t}</span>)}
+            <h1>
+              {HOME.hero.title.map((t, i) => <span key={t} className="line-mask"><span className="line-up" style={{ animationDelay: `${150 + i * 170}ms` }}>{t}</span></span>)}
             </h1>
             <p className="rise rise-3 mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{HOME.hero.text}</p>
             <div className="rise rise-4 mt-8 flex flex-col gap-3 sm:flex-row">

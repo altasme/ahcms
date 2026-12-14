@@ -4,6 +4,7 @@ import { CTA } from "../lib/cta";
 import { PageHero } from "../components/sections/PageHero";
 import { ProgramGrid } from "../components/sections/ProgramGrid";
 import { Button } from "../components/ui/Button";
+import { EcgTrace } from "../components/motion/EcgTrace";
 import { CTASection } from "../components/sections/CTASection";
 
 export default function Programs() {
@@ -13,8 +14,9 @@ export default function Programs() {
       <Seo title={s.title} description={s.description} path="/programs" />
       <PageHero title={PROGRAMS_PAGE.title} text={PROGRAMS_PAGE.text} />
       <section className="section"><div className="wrap"><ProgramGrid large /></div></section>
-      <section className="section bg-floor">
-        <div className="wrap max-w-3xl text-center">
+      <section className="section relative isolate overflow-hidden bg-floor">
+        <EcgTrace tone="light" className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-40 w-full -translate-y-1/2" />
+        <div data-reveal="up" className="wrap max-w-3xl text-center">
           <h2>{PROGRAMS_PAGE.unsureTitle}</h2>
           <p className="mt-4">{PROGRAMS_PAGE.unsureText}</p>
           <div className="mt-6"><Button to={CTA.contactGeneral.route} dataTrack="inquiry_cta">{CTA.contactGeneral.label}</Button></div>

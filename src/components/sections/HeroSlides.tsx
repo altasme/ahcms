@@ -32,7 +32,7 @@ export function HeroSlides() {
   if (!slides.length) return null;
   return (
     <>
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
+      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         {slides.map((s, n) => (
           <div key={s.image.src} className="hero-slide absolute inset-0" data-active={n === i} style={{ opacity: n === i ? 1 : 0, ["--pos" as string]: s.position }}>
             <Img image={s.image} alt="" sizes="100vw" eager={n === 0} className="hero-slide-img h-full w-full" />

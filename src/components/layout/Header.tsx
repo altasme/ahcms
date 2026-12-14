@@ -44,6 +44,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      <div className="scroll-progress pointer-events-none absolute inset-x-0 bottom-[-1px] h-[3px] bg-tape" aria-hidden="true" />
       {open && <MobileMenu onClose={() => setOpen(false)} />}
     </header>
   );

@@ -7,6 +7,7 @@ import { PageHero } from "../components/sections/PageHero";
 import { InquiryForm } from "../components/forms/InquiryForm";
 import { Button } from "../components/ui/Button";
 import { Icon } from "../components/ui/Icon";
+import { MonitorPanel } from "../components/motion/MonitorPanel";
 
 function Direct() {
   return (
@@ -42,7 +43,7 @@ export function Component() {
       <PageHero title={CONTACT_PAGE.title} text={CONTACT_PAGE.text} />
       <section className="section">
         <div className="wrap grid gap-10 lg:grid-cols-12">
-          <div className="order-1 lg:order-2 lg:col-span-5"><div className="lg:sticky lg:top-24"><Direct /></div></div>
+          <div className="order-1 lg:order-2 lg:col-span-5"><div className="lg:sticky lg:top-28"><Direct /><MonitorPanel className="mt-10 hidden aspect-[16/9] w-full lg:block" /></div></div>
           <div id="inquiry-wrap" className="order-2 lg:order-1 lg:col-span-7">
             <InquiryForm />
           </div>

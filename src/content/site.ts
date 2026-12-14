@@ -262,6 +262,7 @@ export const HOME = {
     play: "Play slideshow",
     goTo: "Show photo",
   },
+  marquee: ["BLS", "ACLS", "PALS", "Group training", "Hands-on skills", "Dasmariñas, Cavite"],
   pace: {
     title: "Find the pace",
     text: "Chest compressions go at 100 to 120 a minute. This is 110.",
