@@ -123,7 +123,7 @@ main:focus { outline: none; }
 @supports (animation-timeline: scroll()) {
   .scroll-progress { transform-origin: left; transform: scaleX(0); animation: progress linear both; animation-timeline: scroll(root); }
   @keyframes progress { to { transform: scaleX(1); } }
-  .parallax img { animation: parallax linear both; animation-timeline: view(); animation-range: cover; transform: scale(1.14); }
-  @keyframes parallax { from { transform: translateY(-5%) scale(1.14); } to { transform: translateY(5%) scale(1.14); } }
+  .parallax img { animation: parallax linear both; animation-timeline: view(); animation-range: cover; transform: scale(1.08); }
+  @keyframes parallax { from { transform: translateY(-3%) scale(1.08); } to { transform: translateY(3%) scale(1.08); } }
 }
 @media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } .parallax img { animation: none !important; transform: none !important; } }

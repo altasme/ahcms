@@ -1,5 +1,5 @@
 import { HOME, MEDIA } from "../../content/site";
-import { getGallery, getInstitutions, usableImage } from "../../content/getContent";
+import { getInstitutions, usableImage } from "../../content/getContent";
 import { CTA } from "../../lib/cta";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
@@ -7,14 +7,14 @@ import { Img } from "../ui/Img";
 
 // Full-bleed floor photograph with a navy mat panel laid over it.
 export function InstitutionalTrainingSection({ compact }: { compact?: boolean }) {
-  const photo = getGallery().find((g) => g.category === "institutional")?.image ?? usableImage(MEDIA.institutional);
+  const photo = usableImage(MEDIA.institutional);
   const institutions = getInstitutions();
   return (
     <section className="on-mat rubber relative isolate overflow-hidden" aria-labelledby="inst-h">
-      {photo && <div className="parallax absolute inset-0 -z-10 overflow-hidden lg:left-[38%]"><Img image={photo} sizes="62vw" className="h-full w-full" /></div>}
+      {photo && <div className="parallax absolute inset-0 -z-10 overflow-hidden lg:left-[42%]"><Img image={photo} sizes="64vw" className="h-full w-full [object-position:50%_38%]" /></div>}
       <div className="wrap relative grid lg:grid-cols-12">
-        <div className="mat-corners rubber lg:col-span-6 my-0 py-16 pr-0 lg:py-24 lg:pr-14 xl:pr-20">
-          <h2 id="inst-h">{HOME.institutional.title}</h2>
+        <div className="mat-corners rubber lg:col-span-6 my-0 py-14 pr-0 lg:py-16 lg:pr-14">
+          <h2 id="inst-h" className="!text-[clamp(1.75rem,1.2rem+1.7vw,2.75rem)]">{HOME.institutional.title}</h2>
           <p className="lead mt-5">{HOME.institutional.text}</p>
           {!compact && (
             <ul data-reveal-stagger className="mt-8 border-t border-white/25">
