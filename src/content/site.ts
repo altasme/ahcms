@@ -186,8 +186,9 @@ export const CONTACT = {
   telephoneDisplay: "0917 529 9595", telephoneE164: "+639175299595", // star G5 confirm
   alternativeTelephone: null as null | string,
   email: "adsayao@ahmcstc.com", // star G5 confirm
-  emailConfirmed: false, // inbox still to be chosen: Send by Email stays disabled until true
+  emailConfirmed: true, // both inboxes confirmed by the client
   alternativeEmail: "ahmcstc@gmail.com",
+  inquiryRecipients: ["adsayao@ahmcstc.com", "ahmcstc@gmail.com"], // prefilled mailto goes to both
   facebookUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
   messengerUrl: "https://m.me/AHMCSErvices" as null | string,
   scheduleUrl: "https://www.facebook.com/AHMCSErvices" as null | string,

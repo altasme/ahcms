@@ -51,14 +51,14 @@
 - [ ] G2 AHA fee disclaimer: waived by the client direction (2026-12-14). `LEGAL.ahaDisclaimer` is null, so nothing renders. AHA asks for it on promotional material for fee-charging courses; that remains AHMCS's decision.
 - [ ] G3 NRP: unpublished
 - [x] G4 logo received; palette re-measured (red adjusted)
-- [~] G5 Facebook page and Messenger set (AHMCSErvices); phone 0917 529 9595 kept. The email inbox is not chosen yet, so Send by Email is disabled (PH-11). Set `CONTACT.emailConfirmed = true` with the chosen address.
+- [x] G5 Facebook page and Messenger set (AHMCSErvices); phone 0917 529 9595 kept. Prefilled email goes to both adsayao@ahmcstc.com and ahmcstc@gmail.com (`CONTACT.inquiryRecipients`).
 - [x] G6 photo consent confirmed by the client (2026-12-14); all 17 photos are live
 - [x] G7 business name set to "AHMCS Training Center" (shown in the footer). Registration type and the meaning of AHMCS are still blank.
 - [ ] G9 program copy approved
 - [x] Privacy contact written by the builder (office phone and Facebook message); policy marked approved at Altaventures' direction. AHMCS should read it once.
 - [x] Banned-vocabulary sweep and dash audit run by `check-content` on every build
 - [x] No "received" or "sent" success wording in handoff mode (checked 2026-12-14)
-- Remaining placeholders: PH-04 (no program photo for NRP only, unpublished), PH-07, PH-11 (email only). PH-02 and PH-09 omitted.
+- Remaining placeholders: PH-04 (no program photo for NRP only, unpublished), PH-07. PH-02 and PH-09 omitted.
 - Open content blockers: C1 to C5, C8, C9, C11 to C13 stay hidden or omitted per spec.
 
 ## 7. Analytics

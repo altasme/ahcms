@@ -9,7 +9,7 @@ export function handoff(data: InquiryInput): SubmitResult {
   const { subject, bodyText } = formatInquiry(data);
   return {
     kind: "handoff",
-    mailto: CONTACT.emailConfirmed ? buildMailto(CONTACT.email, subject, bodyText) : null,
+    mailto: CONTACT.emailConfirmed ? buildMailto(CONTACT.inquiryRecipients.join(","), subject, bodyText) : null,
     messengerText: `${subject}\n\n${bodyText}`,
     messengerUrl: CONTACT.messengerUrl,
   };
