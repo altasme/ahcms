@@ -10,6 +10,7 @@
 **v1.1 · 2026-12-13**: Direction from Altaventures: Phase 1 is front end only, backend-ready. Inquiry endpoint moved from Phase 1 to reserved Phase 2A; three-mode form system (`handoff`, `preview`, `live`) added; Turnstile and Resend deferred; analytics, privacy, milestones, definition of done, and handover updated. Logged C-31 to C-34. _(Bump + changelog line on every revision.)_
 **v1.2 · 2026-12-14**: Revised after the Phase 1 build. Hosting moved to Cloudflare Workers; drafted copy added as Appendix D so this file is self-contained; AHA gating, contact confirmation, honeypot, Phase 2A effort, build guard and acceptance tests corrected. Logged C-35 onward.
 **v1.3 · 2026-12-14**: Visual system (section 6 palette, type, radius, eyebrow and card patterns) superseded by the skills lab floor redesign, logged in HANDOVER.md section 11. All other sections unchanged.
+**v1.4 · 2026-12-14**: Direct second-person copy rewrite, utility bar above the navigation removed, 16:9 hero slideshow, regenerated share image, head performance polish, handover refreshed (HANDOVER.md sections 0 to 11).
 
 ---
 

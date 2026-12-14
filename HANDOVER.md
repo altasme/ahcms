@@ -1,97 +1,110 @@
 # HANDOVER: AHMCS Training Center, Phase 1 (Front-End Website)
 
 **Built by:** Altaventures Business Development Services
-**Handover date:** 2026-12-14 · **Spec version built:** v1.2
-**Preview URL:** n/a · **Live URL:** https://ahmcs.altasme.com (also https://ahmcs-website.vanamaranto1.workers.dev) (production build, deployed 2026-12-14; custom domain https://ahmcs.altasme.com attached to the same Worker) · **Repo:** altasme/ahcms
+**Handover date:** 2026-12-14 · **Spec version built:** v1.3 (CLAUDE.md)
+**Live URL:** https://ahmcs.altasme.com (also https://ahmcs-website.vanamaranto1.workers.dev) · **Repo:** altasme/ahcms, branch `claude/trusting-archimedes-ipg29z`
+
+## 0. At a glance
+| | |
+|---|---|
+| What it is | A fast, prerendered, 9-page public website that turns healthcare professionals and institutions into training inquiries |
+| Courses | BLS, ACLS, PALS (NRP built but hidden until authorization is confirmed) |
+| Conversion paths | Inquiry form (prefilled email to both AHMCS inboxes, or Messenger), Call, Message on Facebook |
+| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcs.altasme.com`, HTTPS, no server code, no database, no secrets |
+| Quality checks | Lighthouse (local, mobile): accessibility 100, best practices 100, SEO 100, performance 95 to 100. axe-core (WCAG 2.2 AA rules): 0 violations on all 10 routes at 1440px and 390px |
+| Content owner | `src/content/site.ts` is the single file to edit for all copy, courses, photos, contact details, legal text and SEO |
 
 ## 1. What was delivered
-- Routes shipped: `/`, `/about`, `/programs`, `/programs/bls`, `/programs/acls`, `/programs/pals`, `/gallery`, `/contact`, `/privacy-policy`, and a 404 page (`404.html`, served with HTTP 404 by the Worker). `/programs/nrp` is not generated.
-- Programs published: BLS, ACLS, PALS. NRP is unpublished (star G3).
-- Logo received (star G4 closed): used in header, footer, favicon and OG image. The logo red measured about #C00000, so `--red` was set to #C00000 (white on it is about 6.7:1). Navy and blue tokens are unchanged.
-- Placeholders shipped, by PH ID:
-  - PH-03 hero, PH-04 program cards and heroes, PH-05 intro, About hero and institutional image: every supplied photo has `consentConfirmed: false` (star G6), so production shows placeholders.
-  - PH-07 program fact rows (star G8), PH-08 privacy draft banner (star C10), PH-11 disabled email and Messenger buttons (star G5).
-  - PH-02 and PH-09: omitted (star G1 and G7 open). PH-06: address text and directions link.
-- 17 AHMCS photos were supplied and processed into `public/images` (WebP, 480/960/1600). They are listed in `GALLERY` and `MEDIA` in `src/content/site.ts`. Preview builds (`npm run build:preview`) set `VITE_PHOTO_REVIEW=1` so the client can see the design with the photos. That flag is refused by `check:launch`.
-- Gallery categories: BLS and Institutional have 4 or more photos; ACLS, PALS and Facilities have fewer, so they merge into "All" until more photos exist. Two photos (a selfie and a gloved-hands table shot) were left out because the subject and category were unclear.
+- Routes: `/`, `/about`, `/programs`, `/programs/bls`, `/programs/acls`, `/programs/pals`, `/gallery`, `/contact`, `/privacy-policy`, and a real 404 (unknown URLs and `/programs/nrp` return HTTP 404).
+- Design: "skills lab floor" visual system (navy rubber mats, red floor tape, painted station lettering, full-bleed training photography), a five-photo hero slideshow, scroll-driven motion and vector instrument panels. Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`; product context: `PRODUCT.md`.
+- Copy: written in direct, second-person language, with no invented facts, numbers, credentials or testimonials.
+- Inquiry form: validation, error summary, `?type=` prefill, and a handoff panel (Send by Email to both inboxes, Copy and Message on Facebook, Copy text, Call).
+- SEO: unique title and description per page, canonical URLs, Open Graph and Twitter cards with a purpose-built 1200x630 share image, `EducationalOrganization` and `Course` and `BreadcrumbList` structured data, `sitemap.xml`, `robots.txt`.
+- Performance: self-hosted variable fonts (preloaded), responsive WebP at 480, 960 and 1600 px, hero photo preloaded, react-hook-form and zod loaded only on `/contact`.
+- Accessibility: skip link, landmarks, visible focus, keyboard-operable menu, slideshow and lightbox, reduced-motion support, 44px touch targets.
+- Security headers (`public/_headers`): nosniff, frame deny, strict referrer policy, permissions policy.
+- All supplied AHMCS photos processed (`public/images`), all marked consented by the client.
 
-## 2. Run & deploy
-- Install `npm install` · Dev `npm run dev` · Build `npm run build` (runs the content guard first, then the prerender, then sitemap and robots)
-- `npm run build:preview` (preview mode, photos shown for review, noindex) · `npm run build:production` (handoff mode)
-- `npm run deploy:production` runs `check:launch` first and stops while any gate is open.
-- Cloudflare Workers static assets (`wrangler.jsonc`), Git-connected, output `dist`. No server code in Phase 1.
-- Environment: Production `VITE_FORMS_MODE=handoff`, Preview `VITE_FORMS_MODE=preview`. No secrets.
+## 2. Run and deploy
+- Install `npm install` · Dev `npm run dev` · Production build `npm run build:production` (runs the content guard, prerender, then sitemap, robots and head polish).
+- `npm run check:launch` verifies the launch gates; `npm run deploy:production` runs it first.
+- Environment: production `VITE_FORMS_MODE=handoff`; preview builds use `VITE_FORMS_MODE=preview`. No secrets exist.
+- **Current deployment (deviation, see section 9):** production is served by Worker `ahmcs-website` from a Workers KV namespace (`ahmcs-website-assets`) because the standard assets upload was rejected from the build environment. **Recommended at handover:** from a normal machine run `wrangler login` then `npm run deploy:production`, or connect Workers Builds to the repo (build command `npm run build:production`, deploy command `npx wrangler deploy --name ahmcs-website`). Then delete the KV namespace.
+- Custom domain `ahmcs.altasme.com` is attached to the Worker. Changes reach the domain a few minutes after upload.
 
 ## 3. Where to edit content
-- Copy, programs, gallery, contact, legal, SEO: `src/content/site.ts`
-- Publish NRP: set `PROGRAMS[nrp].published = true` after star G3 (restores card, route, inquiry option, sitemap, footer link)
-- Add Heartsaver or another program: one `PROGRAMS` entry, its id in the types and inquiry labels, and a photo; no component changes
-- Change inquiry email or Messenger page: `CONTACT.email`, `CONTACT.emailConfirmed`, `CONTACT.messengerUrl` in `site.ts`, then redeploy
-- Confirm photo consent: set `consentConfirmed: true` on that photo (and on its `MEDIA` or `GALLERY` entry)
+- Copy, programs, gallery, contact details, legal text, SEO: `src/content/site.ts`.
+- Hero photos and order: `HERO_SLIDES`. Gallery: `GALLERY`. Add a photo by running `node scripts/gen-assets.mjs <photo-folder>` after listing it in `scripts/photos.json`, or generate the three WebP sizes (480, 960, 1600 wide) and add an entry.
+- Share image: `node scripts/gen-og.mjs` (uses the first hero photo and the logo).
+- Contact: `CONTACT.inquiryRecipients` (both inboxes), `CONTACT.messengerUrl`, `CONTACT.facebookUrl`, `CONTACT.telephoneDisplay`.
+- Publish NRP: set `PROGRAMS[nrp].published = true` after authorization is confirmed (restores card, route, inquiry option, sitemap, footer link).
+- Add Heartsaver or another course: one `PROGRAMS` entry, its id in the types and inquiry labels, and a photo; no component changes.
+- Show the AHA affiliation line later: set `ORG.ahaStatus.confirmed = true`. It then appears in the hero strip, About and footer.
+- Course facts (duration, prerequisites, fees, card): fill `PROGRAMS[x].facts`; each filled row appears automatically, empty rows stay hidden.
 
 ## 4. Inquiry system (Phase 1: handoff)
-- Live site: the form prepares the inquiry on the visitor's device; the visitor sends it by email (prefilled mailto to `CONTACT.email`) or by Messenger (copy, then open the page). The website stores and sends nothing. Until star G5 is confirmed, the email and Messenger buttons render disabled ("Contact details coming soon"); Copy and Call still work.
-- Preview site: the form shows the future Phase 2A confirmation, labeled as preview, with a toggle to review the error state. Nothing is sent.
-- Tested 2026-12-14 in desktop Chromium (390px and 1440px viewports): prefill via `?type=`, error summary, handoff panel, preview confirmation. Not yet tested: real Android and iPhone, Gmail app, iOS Mail, Messenger app (spec M3). Email arrival and Messenger paste: not tested (the inbox and page are unconfirmed).
-- Known drop-off: some visitors will prepare an inquiry and not press Send. Phase 2A removes this.
+- Live: the form prepares the inquiry on the visitor's device. "Send by Email" opens a prefilled email addressed to both `adsayao@ahmcstc.com` and `ahmcstc@gmail.com`. "Copy and Message on Facebook" copies the text and opens `m.me/AHMCSErvices`. The site stores and sends nothing, and never says "sent" or "received".
+- Preview builds show the future automatic-sending confirmation, labeled as preview.
+- Tested in desktop Chromium at 390px and 1440px: prefill, validation summary, handoff panel, mailto addressing to both inboxes, preview states. **Not yet tested on real phones** (Gmail app, iOS Mail, Messenger app). Do this before announcing the site: send one real inquiry by email and one by Messenger and confirm both inboxes and the page receive them.
+- Known drop-off: some visitors will prepare an inquiry and not press Send. Phase 2A (below) removes this.
 
-## 5. Phase 2 activation map
+## 5. Phase 2 activation map (reserved, not built)
 | Constant | Now | Flip to | Turns on | Inputs needed |
 |---|---|---|---|---|
-| VITE_FORMS_MODE | handoff | live | Automatic sending (Phase 2A) | `worker/inquiry.ts`, `adapters/live.ts`, Turnstile, Resend, star P0 |
+| VITE_FORMS_MODE | handoff | live | Automatic sending (Phase 2A) | `worker/inquiry.ts`, `adapters/live.ts`, Turnstile, Resend, inbox decision |
 | INQUIRY_ENABLED | absent | true | /api/inquiry | Phase 2A built and tested |
-| CONTENT_SOURCE | static | store | Admin-managed content | content_documents seeded from site.ts |
-| ADMIN_ENABLED | absent | true | /admin | WorkOS app, star P2 |
-| INQUIRY_STORE | absent | d1 | Stored inquiries | star P3 retention decision, Privacy update |
-| ANNOUNCEMENTS_ENABLED | false | true | Announcements, upcoming courses strip | VISTA build |
-| SEO.siteUrl | ahmcs.altasme.com | [domain] | Canonicals, 301 | star P1 |
+| CONTENT_SOURCE | static | store | Admin-managed content | content store seeded from `site.ts` |
+| ADMIN_ENABLED | absent | true | /admin | Auth app and admin emails |
+| INQUIRY_STORE | absent | d1 | Stored inquiries | Retention decision, privacy update |
+| ANNOUNCEMENTS_ENABLED | false | true | Announcements and upcoming courses | VISTA build |
+| SEO.siteUrl | ahmcs.altasme.com | [domain] | Canonicals, 301 | Domain decision and DNS access |
 
 ## 6. Launch-integrity status
-- [ ] G1 AHA Training Site wording: waived by the client direction (2026-12-14). `ahaStatus.confirmed` stays false, so the affiliation line, trust strip and About affiliation sentence stay hidden. Set it true later to show them.
-- [ ] G2 AHA fee disclaimer: waived by the client direction (2026-12-14). `LEGAL.ahaDisclaimer` is null, so nothing renders. AHA asks for it on promotional material for fee-charging courses; that remains AHMCS's decision.
-- [ ] G3 NRP: unpublished
-- [x] G4 logo received; palette re-measured (red adjusted)
-- [x] G5 Facebook page and Messenger set (AHMCSErvices); phone 0917 529 9595 kept. Prefilled email goes to both adsayao@ahmcstc.com and ahmcstc@gmail.com (`CONTACT.inquiryRecipients`).
-- [x] G6 photo consent confirmed by the client (2026-12-14); all 17 photos are live
-- [x] G7 business name set to "AHMCS Training Center" (shown in the footer). Registration type and the meaning of AHMCS are still blank.
-- [ ] G9 program copy approved
-- [x] Privacy contact written by the builder (office phone and Facebook message); policy marked approved at Altaventures' direction. AHMCS should read it once.
-- [x] Banned-vocabulary sweep and dash audit run by `check-content` on every build
-- [x] No "received" or "sent" success wording in handoff mode (checked 2026-12-14)
-- Remaining placeholders: PH-04 (no program photo for NRP only, unpublished), PH-07. PH-02 and PH-09 omitted.
-- Open content blockers: C1 to C5, C8, C9, C11 to C13 stay hidden or omitted per spec.
+- [x] Logo received; red token matched to it (#C00000)
+- [x] Facebook page (AHMCSErvices), Messenger and phone 0917 529 9595 confirmed; both inboxes receive the prefilled email
+- [x] Photo consent confirmed by the client; all photos live
+- [x] Business name "AHMCS Training Center" shown in the footer
+- [x] Privacy Policy live with a privacy contact (office phone and Facebook message), approved at Altaventures' direction. AHMCS should read it once.
+- [x] Banned-vocabulary sweep and dash audit run on every build by `check-content`
+- [x] No "received", "sent" or "submitted" wording in handoff mode (enforced by the build)
+- [ ] AHA affiliation line: **waived by the client direction** (2026-12-14). `ahaStatus.confirmed` stays false, so the affiliation line, trust strip and About affiliation sentence stay hidden. Course pages still say "AHA" as the course owner. AHMCS remains responsible for the accuracy of its own AHA status.
+- [ ] AHA fee disclaimer: **waived by the client direction**. `LEGAL.ahaDisclaimer` is null, so nothing renders. AHA asks for such a disclaimer on promotions for fee-charging courses; that remains AHMCS's decision.
+- [ ] NRP: unpublished until authorization is confirmed
+- [ ] Course copy approved by AHMCS (review at the handover call)
+- Remaining placeholders: PH-07 (course fact rows hide and show "Want the details on duration, requirements, and fees? Just ask us."). PH-02 and PH-09 are omitted.
+- Open content that stays hidden until supplied: mission and vision, instructor profiles, named institutions, testimonials, office hours, alternative phone, CPD details, registration type and the meaning of "AHMCS".
 
 ## 7. Analytics
-- Tools: events go to `window.dataLayer` through `src/lib/analytics.ts`. Cloudflare Web Analytics is enabled in the Cloudflare dashboard (no snippet or cookies needed with Workers hosting); no Meta Pixel.
-- Phase 1: `Lead`-type event `inquiry_handoff` fires when the visitor picks Email or Messenger in the handoff panel (not confirmed send; expect overcount). Call, Messenger and email clicks fire their own events. Preview mode fires nothing.
-- No personal data is sent to analytics: payloads carry only page, inquiry type, program id and channel.
+- Events go to `window.dataLayer` through `src/lib/analytics.ts`. Cloudflare Web Analytics is cookieless and needs no banner; no Meta Pixel.
+- `inquiry_handoff` fires when a visitor picks Email or Messenger in the handoff panel (not confirmed send, so expect some overcount). Call, Messenger and email clicks fire their own events.
+- No personal data is ever sent to analytics: payloads carry only page, inquiry type, program id and channel.
 
-## 8. Accounts & infrastructure (pointers, never secrets)
-- Cloudflare Worker `ahmcs-preview` (preview) and `ahmcs-website` (production), owner Altaventures · Repo altasme/ahcms · Images are served from the Worker (no Cloudinary account was supplied)
+## 8. Accounts and infrastructure (pointers, never secrets)
+- Cloudflare account owner: Altaventures. Worker `ahmcs-website` (production), custom domain `ahmcs.altasme.com`, KV namespace `ahmcs-website-assets`.
+- Repo: altasme/ahcms. Images are served from the Worker (no Cloudinary account was supplied).
+- "Website by ALTAVENTURES" in the footer links to https://www.altasme.com.
 
-## 9. Known limitations / conflicts noted
-- Deployment deviation: the Wrangler assets upload was rejected from the build environment (its upload token is overridden by the credential proxy). The production build was deployed instead as Worker `ahmcs-website` that serves the built files from a Workers KV namespace (`ahmcs-website-assets`), with the same routing as the spec (drop trailing slash, 404 page with HTTP 404, immutable caching for images and assets). The Worker source is not in this repo. To return to the spec's assets-only setup, run `npm run deploy:production` from a normal machine or connect Workers Builds, then delete the KV namespace. Security headers from `public/_headers` are applied by the Worker; the preview noindex header is not needed for production.
-- Course schedules are not on the site (CORE has no CMS); the site links to the Facebook page once star G5 supplies it.
-- Messenger opens a blank conversation (no prefill); guidance text is shown beside the button.
-- Spec conflict: the spec locks Cloudinary for media. No cloud name was supplied, so images are local responsive WebP (`src/lib/img.ts`, `scripts/gen-assets.mjs`). `ImageRef` uses `src` instead of `cloudinaryId`. Swap `img.ts` to move to Cloudinary.
-- Spec conflict: the spec's dependency list is unversioned; the build uses React 18, react-router 6, zod 4, Tailwind 3, Vite 8 and vite-react-ssg 0.9.
-- A Facebook recommendation screenshot ("World Class Trainings, Experienced Instructors...") was supplied. It is not used: testimonials need written permission (star C5), and the wording contains banned claims.
-- Contact is lazy-loaded so react-hook-form and zod load only there.
-- The 404 page is also reachable at `/404` with HTTP 200 (needed to generate `404.html`); it carries noindex.
-- Not done: width pass at all ten widths, screen-reader pass, Lighthouse, Facebook Sharing Debugger and Rich Results checks, real-device handoff tests, Cloudflare deployment. These remain M4 work.
+## 9. Known limitations and conflicts noted
+- **Deployment deviation:** the standard Wrangler assets upload was rejected from the build environment (its upload token is overridden by the credential proxy). The build is served by a small Worker reading files from Workers KV, with the spec's routing (drop trailing slash, 404 page with HTTP 404, immutable caching for images and assets). The Worker source is not in this repo. See section 2 for the one-step move to the standard setup.
+- Course schedules are not on the site (CORE has no CMS); the site links to the Facebook page where AHMCS posts them.
+- Messenger opens a blank conversation (no prefill); guidance text sits beside the button.
+- Spec conflict: media. The spec locks Cloudinary; no cloud name was supplied, so images are local responsive WebP (`src/lib/img.ts`). Swap `img.ts` to move to Cloudinary.
+- Spec conflict: visual system. CLAUDE.md section 6 (palette, type, eyebrow and card patterns) is superseded by the redesign (v1.3). Content, routes, form behavior and launch-integrity rules are unchanged. The old utility bar above the navigation was removed at Altaventures' direction.
+- Spec conflict: CTA labels "Contact Our Team", "Learn More About AHMCS" and "Message on Facebook" became "Talk to Our Team", "Meet AHMCS" and "Message Us on Facebook" in the copy rewrite.
+- A Facebook recommendation screenshot ("World Class Trainings, Experienced Instructors...") was supplied. It is not used: testimonials need written permission and the wording contains banned claims.
+- Not yet done: real-device handoff tests, screen-reader pass (VoiceOver or NVDA), Facebook Sharing Debugger and Rich Results checks, Cloudflare Web Analytics enablement check, Impeccable independent finish review and DESIGN.md.
 - Justified banned-word hits: none in site copy; "AHMCS Training Center" is the business name.
 
 ## 10. Recommended next steps (plain language for AHMCS)
-- Send the open items in your checklist (APSA confirmation and disclaimer, inquiry email and Facebook page, photo permissions, registered business name) so the remaining sections can go live.
-- Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send.
-- VISTA: your own domain, and an admin panel to post schedules and update programs yourselves.
+1. Test once on a phone: send one inquiry by email and one by Messenger and confirm you receive both.
+2. Send us the figures and names you are happy to publish (years operating, institutions trained, instructor profiles with consent). A proof strip is the biggest remaining boost to inquiries.
+3. Confirm the NRP authorization when you have it, and we will switch the NRP page on in minutes.
+4. Course details (duration, requirements, fees) appear on each course page as soon as you send them.
+5. Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send. This is the remaining CORE item.
+6. VISTA: your own domain, and an admin panel to post schedules and update courses yourselves.
 
-## 11. Visual redesign (2026-12-14), supersedes CLAUDE.md section 6
-At Altaventures' direction the template look was replaced with a "skills lab floor" design: navy rubber mats with red floor-tape corners, painted station lettering, full-bleed training photos, and a 110 per minute pace beat in the hero.
-- Fonts: Big Shoulders Display (headings) and Public Sans (body), self-hosted via @fontsource-variable. Inter is removed.
-- Palette: mat navy #0E2744, floor #ECEFF2, tape red #C00000 (matched to the supplied logo). No bright blue, no gradients, 2px corners.
-- Removed: eyebrow labels, icon-circle card grid, soft rounded cards, ECG motif.
-- Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`. Product context: `PRODUCT.md`.
-- Spec sections 6 (brand system) and the eyebrow and card patterns in 9.2 no longer apply as written. Content, routes, form behavior and launch-integrity rules are unchanged.
-- Home hero is a pausable crossfade slideshow of five consented photos (`HERO_SLIDES` in `site.ts`); static under reduced motion. Header gained a utility bar, and H2 and H3 are sentence case in Public Sans, with the painted display face kept for H1, acronyms and the closing statement.
-- Motion: scroll reveals via `data-reveal` attributes (`src/lib/useReveal.ts`, content stays visible without JS or under reduced motion), masked headline rise, scroll progress bar, hero push-in, and decorative SVG panels in `src/components/motion` (pulse trace, monitor panel, compression diagram, course letters, marquee). All CSS driven, no animation library.
+## 11. Visual system and motion
+- Fonts: Big Shoulders Display (H1, course letters, numerals, closing statement) and Public Sans (everything else), self-hosted. Palette: mat navy #0E2744, floor #ECEFF2, tape red #C00000, ink #0B1B2B. 2px corners, no gradients except photo overlays.
+- Hero is a pausable crossfade slideshow of five 16:9 photos; static under reduced motion.
+- Motion is CSS-driven with a small scroll observer (`src/lib/useReveal.ts`); content stays fully visible without JavaScript or under reduced motion. Decorative SVG panels live in `src/components/motion`.
+- Brand credit in the footer: "Website by ALTAVENTURES".

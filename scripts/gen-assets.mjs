@@ -20,11 +20,7 @@ for (const p of PHOTOS) {
 }
 fs.writeFileSync("scripts/photo-meta.json", JSON.stringify(meta, null, 2));
 
-// OG image 1200x630: logo on white panel over navy, with tagline
-fs.mkdirSync("public/og", { recursive: true });
-const logo = await sharp("public/logo.png").resize({ height: 420 }).toBuffer();
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#102A43"/><rect x="40" y="40" width="1120" height="550" rx="16" fill="#fff"/><text x="620" y="300" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="56" fill="#102A43">Advancing skills.</text><text x="620" y="370" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="56" fill="#C00000">Saving lives.</text><text x="620" y="430" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#5E6B7D">Life support training in Cavite</text></svg>`;
-await sharp(Buffer.from(svg)).composite([{ input: logo, left: 150, top: 105 }]).png().toFile("public/og/default.png");
+// OG image is built by scripts/gen-og.mjs
 // favicon
 await sharp("public/logo.png").resize(64, 64, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toFile("public/favicon.png");
 console.log("done");
