@@ -28,7 +28,7 @@ export function ContactPreview() {
         </div>
         {CONTACT.emailConfirmed && (
           <p className="mt-6">{HOME.contact.emailPrefix}{" "}
-            {CONTACT.inquiryRecipients.map((m, i) => <span key={m}>{i > 0 && " or "}<a href={`mailto:${m}`} className="break-all">{m}</a></span>)}
+            {CONTACT.inquiryRecipients.map((m, i) => <span key={m}>{i > 0 && " or "}<a href={`mailto:${m}`} className="inline-block whitespace-nowrap py-2">{m}</a></span>)}
           </p>
         )}
       </div>

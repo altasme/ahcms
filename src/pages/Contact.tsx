@@ -23,7 +23,7 @@ function Direct() {
       {CONTACT.emailConfirmed
         ? <Button href={CTA.email.href()} variant="secondary"><Icon name="mail" size={20} />{CTA.email.label}</Button>
         : <button type="button" disabled data-placeholder="PH-11" className="btn btn-secondary">{PLACEHOLDER.phoneSoon}</button>}
-      {CONTACT.alternativeEmail && CONTACT.emailConfirmed && <p className="text-[15px]">{CONTACT_PAGE.altEmail}: <a href={`mailto:${CONTACT.alternativeEmail}`} className="break-all">{CONTACT.alternativeEmail}</a></p>}
+      {CONTACT.alternativeEmail && CONTACT.emailConfirmed && <p className="text-[15px]">{CONTACT_PAGE.altEmail}: <a href={`mailto:${CONTACT.alternativeEmail}`} className="inline-block break-all py-2">{CONTACT.alternativeEmail}</a></p>}
       <div className="mt-4 text-[15px]">
         <p className="font-semibold text-navy">{CONTACT_PAGE.officeLabel}</p>
         {addressLines().map((l) => <p key={l}>{l}</p>)}

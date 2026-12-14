@@ -21,9 +21,9 @@ export function MobileActionBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white p-2 md:hidden" role="region" aria-label="Quick contact">
       <div className={`grid gap-2 ${n === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-        <Button href={telHref()} variant="secondary" className="!px-2 !text-[13px]"><Icon name="phone" size={18} />{NAV.callShort}</Button>
-        {CONTACT.messengerUrl && <Button href={CONTACT.messengerUrl} variant="secondary" external className="!px-2 !text-[13px]"><Icon name="message" size={18} />{NAV.messageShort}</Button>}
-        <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="!px-2 !text-[13px]">{NAV.inquireShort}</Button>
+        <Button href={telHref()} variant="secondary" className="!px-2 !text-[14px]"><Icon name="phone" size={18} />{NAV.callShort}</Button>
+        {CONTACT.messengerUrl && <Button href={CONTACT.messengerUrl} variant="secondary" external className="!px-2 !text-[14px]"><Icon name="message" size={18} />{NAV.messageShort}</Button>}
+        <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="!px-2 !text-[14px]">{NAV.inquireShort}</Button>
       </div>
     </div>
   );

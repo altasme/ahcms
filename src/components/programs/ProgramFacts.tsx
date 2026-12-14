@@ -21,7 +21,7 @@ export function ProgramFacts({ program }: { program: Program }) {
       )}
       {rows.length < KEYS.length && (
         <p data-placeholder="PH-07" className={rows.length ? "mt-4" : ""}>
-          {PROGRAM_PAGE.askLine} <Link to={CTA.program(program.id).route} className="font-semibold">{PROGRAM_PAGE.askLink}</Link>
+          {PROGRAM_PAGE.askLine} <Link to={CTA.program(program.id).route} className="inline-block py-2 font-semibold">{PROGRAM_PAGE.askLink}</Link>
         </p>
       )}
     </div>

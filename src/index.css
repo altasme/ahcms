@@ -42,7 +42,7 @@ main:focus { outline: none; }
 .mat-corners::after { bottom: 10px; right: 10px; border-bottom: 4px solid var(--tape); border-right: 4px solid var(--tape); }
 .rubber { background-color: var(--mat); background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1.2px); background-size: 9px 9px; }
 
-.btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded px-7 py-3 text-[15px] font-bold uppercase tracking-[0.06em] no-underline transition-[background-color,transform,color] duration-150; }
+.btn { @apply inline-flex min-h-[52px] items-center text-center justify-center gap-2 rounded px-7 py-3 text-[15px] font-bold uppercase tracking-[0.06em] no-underline transition-[background-color,transform,color] duration-150; }
 .btn-primary { @apply bg-tape text-white hover:bg-[#9d0000]; }
 .btn-secondary { @apply border-2 border-mat bg-transparent text-mat hover:bg-mat hover:text-white; }
 .btn-secondary-navy { @apply border-2 border-white bg-transparent text-white hover:bg-white hover:text-mat; }

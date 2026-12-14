@@ -11,9 +11,9 @@ export function HeroSection() {
   const programs = getPrograms();
   return (
     <>
-      <section className="on-mat rubber relative isolate flex min-h-[min(78svh,740px)] items-center">
+      <section className="on-mat rubber relative isolate flex items-center max-lg:pt-[min(66vw,420px)] lg:min-h-[min(78svh,740px)]">
         <HeroSlides />
-        <div className="wrap relative py-20 pb-28 lg:py-24 lg:pb-32">
+        <div className="wrap relative pb-28 pt-9 lg:py-24 lg:pb-32">
           <div className="max-w-3xl">
             <h1>
               {HOME.hero.title.map((t, i) => <span key={t} className="line-mask"><span className="line-up" style={{ animationDelay: `${150 + i * 170}ms` }}>{t}</span></span>)}
@@ -35,12 +35,12 @@ export function HeroSection() {
         <ul className="wrap grid grid-cols-3 gap-0 px-0 sm:px-8 lg:px-12">
           {programs.map((p) => (
             <li key={p.id} className="border-t-4 border-tape bg-white shadow-mat [&:not(:first-child)]:border-l [&:not(:first-child)]:border-l-line">
-              <Link to={`/programs/${p.slug}`} className="lift group flex min-h-[96px] flex-col justify-center gap-1 px-4 py-4 no-underline sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:min-h-[112px]">
-                <span className="flex flex-col sm:flex-row sm:items-center sm:gap-4">
+              <Link to={`/programs/${p.slug}`} className="lift group flex min-h-[96px] flex-col justify-center gap-1 px-4 py-4 no-underline sm:px-8 lg:min-h-[112px] lg:flex-row lg:items-center lg:justify-between">
+                <span className="flex flex-col lg:flex-row lg:items-center lg:gap-4">
                   <span className="display text-4xl text-mat sm:text-5xl">{p.acronym}</span>
-                  <span className="hidden text-[15px] font-semibold text-ink-soft sm:block">{p.title}</span>
+                  <span className="hidden text-[15px] font-semibold leading-snug text-ink-soft sm:block">{p.title}</span>
                 </span>
-                <Icon name="arrow" size={22} className="hidden text-tape transition-transform group-hover:translate-x-1 sm:block" />
+                <Icon name="arrow" size={22} className="hidden text-tape transition-transform group-hover:translate-x-1 lg:block" />
               </Link>
             </li>
           ))}
