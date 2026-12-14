@@ -47,18 +47,19 @@
 | SEO.siteUrl | ahmcs.altasme.com | [domain] | Canonicals, 301 | star P1 |
 
 ## 6. Launch-integrity status
-- [ ] G1 AHA Training Site status confirmed by APSA. Until then the affiliation line, trust strip and About affiliation sentence are hidden.
-- [ ] G2 AHA course-fee disclaimer text from APSA (footer and program pages)
+- [ ] G1 AHA Training Site wording: waived by the client direction (2026-12-14). `ahaStatus.confirmed` stays false, so the affiliation line, trust strip and About affiliation sentence stay hidden. Set it true later to show them.
+- [ ] G2 AHA fee disclaimer: waived by the client direction (2026-12-14). `LEGAL.ahaDisclaimer` is null, so nothing renders. AHA asks for it on promotional material for fee-charging courses; that remains AHMCS's decision.
 - [ ] G3 NRP: unpublished
 - [x] G4 logo received; palette re-measured (red adjusted)
-- [ ] G5 inbox, phone, Facebook page confirmed
-- [ ] G6 photo consent confirmed per photo set
-- [ ] G7 registered name in footer and Privacy
+- [~] G5 Facebook page and Messenger set (AHMCSErvices); phone 0917 529 9595 kept. The email inbox is not chosen yet, so Send by Email is disabled (PH-11). Set `CONTACT.emailConfirmed = true` with the chosen address.
+- [x] G6 photo consent confirmed by the client (2026-12-14); all 17 photos are live
+- [x] G7 business name set to "AHMCS Training Center" (shown in the footer). Registration type and the meaning of AHMCS are still blank.
 - [ ] G9 program copy approved
-- [x] Banned-vocabulary sweep and dash audit run by `check-content` on every build (2026-12-14)
-- [x] No "received" or "sent" success wording in handoff mode (checked in the built contact page and after a prepared inquiry, 2026-12-14)
-- Remaining placeholders: PH-03, PH-04, PH-05, PH-07, PH-08, PH-11 (PH-02 and PH-09 omitted)
-- Open content blockers: C1 to C14 all open, each with the spec behavior (hidden section or omission). `npm run check:launch` lists the open hard gates.
+- [x] Privacy contact written by the builder (office phone and Facebook message); policy marked approved at Altaventures' direction. AHMCS should read it once.
+- [x] Banned-vocabulary sweep and dash audit run by `check-content` on every build
+- [x] No "received" or "sent" success wording in handoff mode (checked 2026-12-14)
+- Remaining placeholders: PH-04 (no program photo for NRP only, unpublished), PH-07, PH-11 (email only). PH-02 and PH-09 omitted.
+- Open content blockers: C1 to C5, C8, C9, C11 to C13 stay hidden or omitted per spec.
 
 ## 7. Analytics
 - Tools: events go to `window.dataLayer` through `src/lib/analytics.ts`. Cloudflare Web Analytics is enabled in the Cloudflare dashboard (no snippet or cookies needed with Workers hosting); no Meta Pixel.

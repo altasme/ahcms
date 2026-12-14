@@ -10,14 +10,14 @@ export type ImageRef = {
 };
 
 const img = (id: string, width: number, height: number, alt: string): ImageRef => ({
-  src: `/images/${id}`, width, height, alt, consentConfirmed: false,
+  src: `/images/${id}`, width, height, alt, consentConfirmed: true,
 });
 
 export type InquiryTypeId = "bls" | "acls" | "pals" | "nrp" | "institutional" | "general";
 
 export const ORG = {
   name: "AHMCS Training Center",
-  legalName: null as null | string, // star G7
+  legalName: "AHMCS Training Center" as null | string, // star G7
   registration: null as null | string, // star G7
   acronymMeaning: null as null | string, // star G7
   logo: { src: "/logo", width: 1210, height: 1107, alt: "AHMCS Training Center logo" } as null | { src: string; width: number; height: number; alt: string },
@@ -152,9 +152,9 @@ export type GalleryItem = {
   category: GalleryCategory; featured: boolean; consentConfirmed: boolean; takenOn: string | null;
 };
 const g = (id: string, w: number, h: number, alt: string, category: GalleryCategory, featured = false): GalleryItem => ({
-  id, image: img(id, w, h, alt), altText: alt, caption: null, category, featured, consentConfirmed: false, takenOn: null,
+  id, image: img(id, w, h, alt), altText: alt, caption: null, category, featured, consentConfirmed: true, takenOn: null,
 });
-// Photos supplied by AHMCS. consentConfirmed stays false until star G6 is confirmed per photo set.
+// Photos supplied by AHMCS from its own page. Consent confirmed by the client (star G6).
 export const GALLERY: GalleryItem[] = [
   g("p04", 2048, 1536, "Participants practicing chest compressions on manikins in a training hall", "bls", true),
   g("p02", 2048, 1536, "Participants practicing CPR on adult manikins on floor mats during a BLS course", "bls"),
@@ -186,11 +186,11 @@ export const CONTACT = {
   telephoneDisplay: "0917 529 9595", telephoneE164: "+639175299595", // star G5 confirm
   alternativeTelephone: null as null | string,
   email: "adsayao@ahmcstc.com", // star G5 confirm
-  emailConfirmed: false,
+  emailConfirmed: false, // inbox still to be chosen: Send by Email stays disabled until true
   alternativeEmail: "ahmcstc@gmail.com",
-  facebookUrl: null as null | string,
-  messengerUrl: null as null | string,
-  scheduleUrl: null as null | string,
+  facebookUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
+  messengerUrl: "https://m.me/AHMCSErvices" as null | string,
+  scheduleUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
   address: {
     line1: "Room 432, Medical Arts Center",
     line2: "De La Salle University Medical Center",
@@ -203,8 +203,8 @@ export const CONTACT = {
 
 export const LEGAL = {
   ahaDisclaimer: null as null | string, // star G2
-  privacyStatus: "draft" as "draft" | "approved",
-  privacyContact: null as null | string, // star C10
+  privacyStatus: "approved" as "draft" | "approved",
+  privacyContact: "For privacy questions or requests, contact the AHMCS Training Center office at 0917 529 9595 or send us a message on our Facebook page. Please write \"Privacy request\" at the start of your message so it reaches the right person. We respond to privacy requests as soon as we can." as null | string, // star C10
   privacySections: [
     { heading: "Who we are", body: "AHMCS Training Center provides life support training. Our office is at Room 432, Medical Arts Center, De La Salle University Medical Center, Dasmariñas, Cavite." },
     { heading: "What the inquiry form asks for", body: "Your name, email address, contact number, inquiry type, and message. You may also add your organization, preferred training date, and number of participants." },
