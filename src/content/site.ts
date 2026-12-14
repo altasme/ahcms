@@ -184,7 +184,7 @@ export const MEDIA = {
 
 // Hero slideshow: consented training photos, landscape only. First slide is the LCP image.
 export const HERO_SLIDES = [
-  { image: img("p10", 2048, 1536, "A large group of participants seated in a hall at an institutional training session"), position: "50% 50%" },
+  { image: img("p24", 1600, 900, "A large group of participants seated in a hall at an institutional training session"), position: "50% 50%" },
   { image: img("p20", 1672, 941, "Participants practicing chest compressions on manikins during a training session in a hall"), position: "50% 68%" },
   { image: img("p21", 1672, 941, "Two instructors demonstrating airway skills beside Basic Life Support and Advanced Cardiovascular Life Support banners"), position: "50% 62%" },
   { image: img("p22", 1672, 941, "Participants and instructors holding course papers in a group photo"), position: "50% 48%" },
