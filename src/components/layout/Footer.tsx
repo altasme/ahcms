@@ -37,6 +37,7 @@ export function Footer() {
             <li className="py-2 text-on-mat">{addressLines().map((l) => <span key={l} className="block">{l}</span>)}</li>
             <li><a className={link} href={directionsHref()} target="_blank" rel="noopener noreferrer">{CONTACT_PAGE.directions}</a></li>
             {CONTACT.facebookUrl && <li><a className={link} href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
+            {CONTACT.regionalPages.length > 0 && <li><Link to="/contact#regions-h" className={link}>{CONTACT_PAGE.regionalTitle}</Link></li>}
           </ul>
         </div>
       </div>

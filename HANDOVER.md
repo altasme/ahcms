@@ -123,3 +123,6 @@ Source: `AHMCS_Training_Center_Profile.pptx` plus the client's course descriptio
 - Second number **0933 081 2970**, also on Viber and WhatsApp (links in the footer, Contact page and home contact strip). Viber and WhatsApp clicks count as `messenger_click`.
 - Deck material deliberately not used: the welcome message (names a person, instructor consent star C3), core values, "state-of-the-art", "partnerships" and "gold standard" claims, and the first-aid course (not in the client's list). Ask before adding any of them.
 
+## 14. Regional Facebook pages
+Cavite, Central Luzon, Northern Luzon, Cebu and Baguio pages are listed in `CONTACT.regionalPages` (`site.ts`) and shown as "Find your regional page" on Contact, with a footer link. The Central Luzon and Baguio links the client sent are identical, so confirm the Baguio link.
+

@@ -219,6 +219,14 @@ export const CONTACT = {
   alternativeEmail: "ahmcstc@gmail.com",
   inquiryRecipients: ["adsayao@ahmcstc.com", "ahmcstc@gmail.com"], // prefilled mailto goes to both
   facebookUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
+  // Regional Facebook pages, client supplied. Central Luzon and Baguio arrived with the same link: confirm Baguio.
+  regionalPages: [
+    { name: "Cavite", url: "https://www.facebook.com/share/1Ebrzzsyg1/" },
+    { name: "Central Luzon", url: "https://www.facebook.com/share/1AEecx8dbD/" },
+    { name: "Northern Luzon", url: "https://www.facebook.com/share/1CzFhVqBv1/" },
+    { name: "Cebu", url: "https://www.facebook.com/share/1D7GPUVNGF/" },
+    { name: "Baguio", url: "https://www.facebook.com/share/1AEecx8dbD/" },
+  ] as { name: string; url: string }[],
   messengerUrl: "https://m.me/AHMCSErvices" as null | string,
   scheduleUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
   address: {
@@ -396,6 +404,9 @@ export const CONTACT_PAGE = {
   directTitle: "Prefer to talk? Reach us directly",
   messengerNote: "When you message us, tell us the course, your preferred date, and the number of participants.",
   altEmail: "Alternative email",
+  regionalTitle: "Find your regional page",
+  regionalText: "AHMCS Training Center has a Facebook page for each region. Message the one nearest you.",
+  regionalLink: "Open Facebook page",
   altNumber: "Second number",
   viberWhatsapp: "Viber / WhatsApp",
   officeLabel: "Office",
