@@ -26,8 +26,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_0_rgba(8,26,48,.04)]" style={{ height: "var(--header-h)", transition: "height 200ms" }}>
       <div className="wrap flex h-full items-center justify-between gap-4">
-        <Link to="/" aria-label={`${ORG.name}, ${NAV.home}`} className="flex shrink-0 items-center">
-          <Logo height={scrolled ? 52 : 64} />
+        <Link to="/" aria-label={`${ORG.name}, ${NAV.home}`} className="flex min-w-0 items-center gap-3 no-underline">
+          <Logo height={scrolled ? 52 : 64} className="shrink-0 max-[400px]:!h-11 max-[400px]:!w-auto" />
+          <span aria-hidden="true" className="whitespace-nowrap font-sans text-[13px] min-[400px]:text-[15px] font-bold leading-[1.15] tracking-tight text-mat sm:text-[17px] xl:text-[19px]">
+            <span className="block">{ORG.name.split(" ")[0]}</span>
+            <span className="block">{ORG.name.split(" ").slice(1).join(" ")}</span>
+          </span>
         </Link>
         <nav aria-label={NAV.primaryLabel} className="hidden items-center gap-1 lg:flex">
           {NAV.links.map((l) => (
@@ -38,7 +42,7 @@ export function Header() {
           <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="ml-4 !min-h-[46px] !px-5 !py-2 !text-[14px]">{CTA.inquire.label}</Button>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">
-          <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="!min-h-[44px] !px-4 !py-2">{NAV.inquireShort}</Button>
+          <Button to={CTA.inquire.route} dataTrack="inquiry_cta" className="max-[359px]:hidden !min-h-[44px] !px-4 !py-2">{NAV.inquireShort}</Button>
           <button type="button" aria-label={NAV.menuOpen} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded text-navy">
             <Icon name="menu" size={28} />
           </button>
