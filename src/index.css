@@ -127,3 +127,9 @@ main:focus { outline: none; }
   @keyframes parallax { from { transform: translateY(-3%) scale(1.08); } to { transform: translateY(3%) scale(1.08); } }
 }
 @media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } .parallax img { animation: none !important; transform: none !important; } }
+
+/* Footer credit: underline draws in, arrow nudges on hover and focus */
+.credit-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; padding-bottom: 2px; }
+.credit-link:hover span, .credit-link:focus-visible span { background-size: 100% 1px; }
+.credit-arrow { transition: transform .25s ease; }
+.credit-link:hover .credit-arrow, .credit-link:focus-visible .credit-arrow { transform: translate(2px,-2px); }

@@ -109,3 +109,9 @@
 - Hero is a pausable crossfade slideshow of five 16:9 photos; static under reduced motion.
 - Motion is CSS-driven with a small scroll observer (`src/lib/useReveal.ts`); content stays fully visible without JavaScript or under reduced motion. Decorative SVG panels live in `src/components/motion`.
 - Brand credit in the footer: "Website by ALTAVENTURES".
+
+## 12. Final handover notes (2026-12-15)
+- Footer credit reads "Website by Altaventures" and links to https://www.altasme.com (opens in a new tab). Text is `NAV.builtBy` and `NAV.builtByUrl` in `src/content/site.ts`. The underline draws in and the arrow nudges on hover and keyboard focus.
+- Header shows "AHMCS Training Center" beside the logo. Below 360px wide the header "Inquire" button is hidden so the name fits; the menu and bottom action bar still carry the inquiry route.
+- Program "What you will learn" lists now reveal item by item like the other sections.
+

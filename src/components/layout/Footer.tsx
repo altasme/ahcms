@@ -4,6 +4,7 @@ import { getPrograms } from "../../content/getContent";
 import { addressLines, directionsHref, telHref } from "../../lib/contactLinks";
 import { CONTACT_PAGE } from "../../content/site";
 import { Logo } from "../ui/Logo";
+import { Icon } from "../ui/Icon";
 import { AhaDisclaimer } from "../programs/AhaDisclaimer";
 
 export function Footer() {
@@ -44,7 +45,7 @@ export function Footer() {
           {ORG.legalName && <p>{ORG.legalName}{ORG.registration ? `, ${ORG.registration}` : ""}</p>}
           <p className="flex flex-wrap gap-x-5">
             <Link to="/privacy-policy" className="inline-flex min-h-[44px] items-center text-white">{NAV.privacy}</Link>
-            <a href={NAV.builtByUrl} className="inline-flex min-h-[44px] items-center text-white" target="_blank" rel="noopener noreferrer">{NAV.builtBy}</a>
+            <a href={NAV.builtByUrl} className="credit-link inline-flex min-h-[44px] items-center gap-1.5 text-white" target="_blank" rel="noopener noreferrer"><span>{NAV.builtBy}</span><Icon name="arrow-up-right" size={16} className="credit-arrow" /></a>
           </p>
         </div>
       </div>

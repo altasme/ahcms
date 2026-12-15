@@ -395,7 +395,7 @@ export const NAV = {
   menuOpen: "Open menu", menuClose: "Close menu", skip: "Skip to main content", backToTop: "Back to top",
   home: "Home", primaryLabel: "Primary", breadcrumbLabel: "Breadcrumb",
   quickLinks: "Quick links", programsHeading: "Training programs", contactHeading: "Contact",
-  rights: "All rights reserved.", privacy: "Privacy Policy", builtBy: "Website by ALTAVENTURES", builtByUrl: "https://www.altasme.com",
+  rights: "All rights reserved.", privacy: "Privacy Policy", builtBy: "Website by Altaventures", builtByUrl: "https://www.altasme.com",
 };
 
 export const NOT_FOUND = { title: "Page not found.", text: "The page you are looking for does not exist or has moved." };

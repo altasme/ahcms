@@ -1,10 +1,10 @@
-import { Activity, AlertCircle, Baby, BookOpenCheck, Building2, Check, ChevronLeft, ChevronRight, ChevronUp, Copy, GraduationCap, HandHeart, HeartPulse, Mail, MapPin, Menu, MessageCircle, Phone, UserCheck, Users, X, ArrowRight, type LucideProps } from "lucide-react";
+import { Activity, AlertCircle, Baby, BookOpenCheck, Building2, Check, ChevronLeft, ChevronRight, ChevronUp, Copy, GraduationCap, HandHeart, HeartPulse, Mail, MapPin, Menu, MessageCircle, Phone, UserCheck, Users, X, ArrowRight, ArrowUpRight, type LucideProps } from "lucide-react";
 
 const MAP = {
   "heart-pulse": HeartPulse, activity: Activity, baby: Baby, "graduation-cap": GraduationCap, "hand-heart": HandHeart,
   "user-check": UserCheck, "book-open-check": BookOpenCheck, users: Users, "building-2": Building2, check: Check,
   phone: Phone, message: MessageCircle, mail: Mail, pin: MapPin, menu: Menu, x: X, up: ChevronUp, left: ChevronLeft,
-  right: ChevronRight, alert: AlertCircle, copy: Copy, arrow: ArrowRight,
+  right: ChevronRight, alert: AlertCircle, copy: Copy, arrow: ArrowRight, "arrow-up-right": ArrowUpRight,
 } as const;
 export type IconName = keyof typeof MAP;
 
