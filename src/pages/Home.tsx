@@ -9,6 +9,7 @@ import { InstitutionalTrainingSection } from "../components/sections/Institution
 import { GalleryPreview } from "../components/sections/GalleryPreview";
 import { CTASection } from "../components/sections/CTASection";
 import { ContactPreview } from "../components/sections/ContactPreview";
+import { ProofStrip } from "../components/sections/ProofStrip";
 import { Marquee } from "../components/motion/Marquee";
 import { SectionHeading } from "../components/ui/SectionHeading";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <HeroSection />
       <TrustBar />
       <IntroSection />
+      <ProofStrip />
       <section className="section bg-floor" aria-labelledby="programs-h">
         <div className="wrap">
           <SectionHeading id="programs-h" title={HOME.programs.title} text={HOME.programs.text} />

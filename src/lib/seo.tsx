@@ -7,6 +7,7 @@ export function orgJsonLd() {
     "@context": "https://schema.org", "@type": "EducationalOrganization",
     name: ORG.name, url: SEO.siteUrl, telephone: CONTACT.telephoneE164,
     ...(CONTACT.emailConfirmed ? { email: CONTACT.email } : {}),
+    ...(ORG.founded ? { foundingDate: ORG.founded } : {}),
     ...(ORG.legalName ? { legalName: ORG.legalName } : {}),
     ...(ORG.logo ? { logo: `${SEO.siteUrl}/logo.png` } : {}),
     ...(CONTACT.facebookUrl ? { sameAs: [CONTACT.facebookUrl] } : {}),

@@ -31,6 +31,7 @@ export const ORG = {
   description:
     "AHMCS Training Center conducts American Heart Association life support courses for healthcare professionals, hospitals, and organizations in Cavite and nearby areas.",
   tagline: "Advancing skills. Saving lives.",
+  founded: "2011-10", // supplied by the client 2026-12-15
   mission: null as null | string, // star C2
   vision: null as null | string, // star C2
 };
@@ -239,7 +240,7 @@ export const SEO = {
   siteUrl: "https://ahmcs.altasme.com",
   defaultOgImage: "/og/default.png",
   routes: {
-    "/": { title: "AHA BLS, ACLS & PALS Training in Cavite | AHMCS Training Center", description: "Hands-on American Heart Association life support courses for healthcare professionals and teams in Cavite. Send an inquiry for BLS, ACLS, or PALS training." },
+    "/": { title: "AHA BLS, ACLS & PALS Training in Cavite | AHMCS Training Center", description: "Hands-on AHA life support courses in Cavite, training healthcare professionals since 2011. Send an inquiry for BLS, ACLS, or PALS training." },
     "/about": { title: "About Us | AHMCS Training Center", description: "AHMCS Training Center teaches life support skills to healthcare professionals and teams in Cavite, with hands-on, guideline-based courses." },
     "/about#confirmed": { title: "About Us | AHMCS Training Center, AHA Training Site in Cavite", description: "AHMCS Training Center is an AHA Training Site aligned with Amity Public Safety Academy, training healthcare professionals and teams." },
     "/programs": { title: "Life Support Training Programs | AHMCS Training Center", description: "Find the right BLS, ACLS, or PALS course for your role. Train on your own, or bring your whole team for group training." },
@@ -251,6 +252,16 @@ export const SEO = {
 };
 
 // Drafted copy (spec Appendix D). Star G9 approval needed.
+// Track record figures supplied by the client on 2026-12-15. Keep them exactly as supplied.
+export const PROOF = {
+  title: "Our track record",
+  items: [
+    { value: 2011, suffix: "", label: "Established in October", sr: "Established October 2011", count: false },
+    { value: 5000, suffix: "+", label: "Students trained", sr: "More than 5,000 students trained", count: true },
+    { value: 300, suffix: "+", label: "Trainings conducted all over the Philippines", sr: "More than 300 trainings conducted all over the Philippines", count: true },
+  ],
+};
+
 export const HOME = {
   hero: {
     eyebrow: "AHA life support training in Cavite",
@@ -299,7 +310,7 @@ export const ABOUT = {
   text: "AHMCS Training Center teaches life support skills to healthcare professionals and teams in Cavite, with hands-on practice you will remember.",
   whoTitle: "Who we are",
   whoAffiliation: "AHMCS Training Center is an American Heart Association Training Site aligned with Amity Public Safety Academy.",
-  who: "We conduct AHA life support courses for doctors, nurses, dentists, and other healthcare professionals, and we organize group training for hospitals, clinics, and organizations. You learn from guideline-based instruction, then you practice with your own hands until the steps feel natural, so you are ready to act in a real emergency.",
+  who: "Established in October 2011, AHMCS Training Center has trained more than 5,000 students through more than 300 trainings held all over the Philippines. We conduct AHA life support courses for doctors, nurses, dentists, and other healthcare professionals, and we organize group training for hospitals, clinics, and organizations. You learn from guideline-based instruction, then you practice with your own hands until the steps feel natural, so you are ready to act in a real emergency.",
   missionTitle: "Mission",
   visionTitle: "Vision",
   philosophyTitle: "How we train",

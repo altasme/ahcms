@@ -17,7 +17,7 @@
 ## 1. What was delivered
 - Routes: `/`, `/about`, `/programs`, `/programs/bls`, `/programs/acls`, `/programs/pals`, `/gallery`, `/contact`, `/privacy-policy`, and a real 404 (unknown URLs and `/programs/nrp` return HTTP 404).
 - Design: "skills lab floor" visual system (navy rubber mats, red floor tape, painted station lettering, full-bleed training photography), a five-photo hero slideshow, scroll-driven motion and vector instrument panels. Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`; product context: `PRODUCT.md`.
-- Copy: written in direct, second-person language, with no invented facts, numbers, credentials or testimonials.
+- Copy: written in direct, second-person language, with no invented facts, credentials or testimonials. The only numbers on the site are the track record figures supplied by the client on 2026-12-15: established October 2011, more than 5,000 students trained, more than 300 trainings conducted all over the Philippines. They appear in a proof strip on Home and About, in the About text, in the home page search description ("since 2011") and as `foundingDate` in the structured data. Edit them in `PROOF` and `ORG.founded` in `site.ts`.
 - Inquiry form: validation, error summary, `?type=` prefill, and a handoff panel (Send by Email to both inboxes, Copy and Message on Facebook, Copy text, Call).
 - SEO: unique title and description per page, canonical URLs, Open Graph and Twitter cards with a purpose-built 1200x630 share image, `EducationalOrganization` and `Course` and `BreadcrumbList` structured data, `sitemap.xml`, `robots.txt`.
 - Performance: self-hosted variable fonts (preloaded), responsive WebP at 480, 960 and 1600 px, hero photo preloaded, react-hook-form and zod loaded only on `/contact`.
@@ -72,6 +72,7 @@
 - [ ] NRP: unpublished until authorization is confirmed
 - [ ] Course copy approved by AHMCS (review at the handover call)
 - Remaining placeholders: PH-07 (course fact rows hide and show "Want the details on duration, requirements, and fees? Just ask us."). PH-02 and PH-09 are omitted.
+- The track record figures (2011, 5,000+, 300+) are stated by the client and are not independently verifiable by us; AHMCS is responsible for keeping them accurate and should update them in `PROOF` as the numbers grow.
 - Open content that stays hidden until supplied: mission and vision, instructor profiles, named institutions, testimonials, office hours, alternative phone, CPD details, registration type and the meaning of "AHMCS".
 
 ## 7. Analytics
@@ -97,7 +98,7 @@
 
 ## 10. Recommended next steps (plain language for AHMCS)
 1. Test once on a phone: send one inquiry by email and one by Messenger and confirm you receive both.
-2. Send us the figures and names you are happy to publish (years operating, institutions trained, instructor profiles with consent). A proof strip is the biggest remaining boost to inquiries.
+2. Send us the names you are happy to publish (institutions you have trained, instructor profiles with consent). Your track record figures are already on the site; named institutions would add the next layer of proof.
 3. Confirm the NRP authorization when you have it, and we will switch the NRP page on in minutes.
 4. Course details (duration, requirements, fees) appear on each course page as soon as you send them.
 5. Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send. This is the remaining CORE item.

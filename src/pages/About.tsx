@@ -5,6 +5,7 @@ import { PageHero } from "../components/sections/PageHero";
 import { InstitutionalTrainingSection } from "../components/sections/InstitutionalTrainingSection";
 import { CTASection } from "../components/sections/CTASection";
 import { Img } from "../components/ui/Img";
+import { ProofStrip } from "../components/sections/ProofStrip";
 import { CompressionDiagram } from "../components/motion/CompressionDiagram";
 
 export default function About() {
@@ -28,6 +29,7 @@ export default function About() {
           <div data-reveal="clip" className="lg:col-span-5"><CompressionDiagram className="aspect-[4/3] w-full" /></div>
         </div>
       </section>
+      <ProofStrip />
       {(ORG.mission || ORG.vision) && (
         <section className="section bg-gray-light">
           <div className="wrap grid gap-6 md:grid-cols-2">
