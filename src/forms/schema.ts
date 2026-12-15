@@ -15,7 +15,7 @@ const today = () => {
 };
 
 export const inquirySchema = z.object({
-  inquiryType: z.enum(["bls", "acls", "pals", "nrp", "institutional", "general"], { message: FORM.errors.inquiryType }),
+  inquiryType: z.enum(["bls", "acls", "pals", "heartsaver", "nrp", "institutional", "general"], { message: FORM.errors.inquiryType }),
   fullName: z.string().trim().min(2, FORM.errors.fullName).max(100, FORM.errors.fullName),
   email: z.string().trim().email(FORM.errors.email).max(254, FORM.errors.email),
   phone: z.string().trim().refine(phoneOk, FORM.errors.phone),

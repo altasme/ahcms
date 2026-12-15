@@ -13,7 +13,7 @@ const img = (id: string, width: number, height: number, alt: string): ImageRef =
   src: `/images/${id}`, width, height, alt, consentConfirmed: true,
 });
 
-export type InquiryTypeId = "bls" | "acls" | "pals" | "nrp" | "institutional" | "general";
+export type InquiryTypeId = "bls" | "acls" | "pals" | "heartsaver" | "nrp" | "institutional" | "general";
 
 export const ORG = {
   name: "AHMCS Training Center",
@@ -32,14 +32,15 @@ export const ORG = {
     "AHMCS Training Center conducts American Heart Association life support courses for healthcare professionals, hospitals, and organizations in Cavite and nearby areas.",
   tagline: "Advancing skills. Saving lives.",
   founded: "2011-10", // supplied by the client 2026-12-15
-  mission: null as null | string, // star C2
-  vision: null as null | string, // star C2
+  mission: "To provide exceptional, hands-on CPR training that empowers students with the knowledge, skills, and practical experience necessary to excel as competent and compassionate healthcare professionals, contributing to the advancement of patient care and the health of our community." as null | string, // star C2, client supplied
+  vision: "To be a vital resource for our community, providing accessible and affordable CPR training that empowers individuals to pursue fulfilling healthcare careers and improve their skills in resuscitation." as null | string, // star C2, client supplied
 };
 
 export type Program = {
-  id: "bls" | "acls" | "pals" | "nrp";
+  id: "bls" | "acls" | "pals" | "heartsaver" | "nrp";
   slug: string;
   acronym: string;
+  shortName?: string;              // breadcrumb label when the acronym alone is unclear
   title: string;
   officialCourseName: string | null;
   order: number;
@@ -75,7 +76,7 @@ export const PROGRAMS: Program[] = [
     published: true, programOwner: "aha",
     cardSummary: "Learn to deliver high-quality CPR, use an AED, and act fast, on your own or as part of a team.",
     heroIntro: "The first minutes of a cardiac arrest matter. In BLS you practice the skills that keep blood moving until advanced help arrives.",
-    overview: ["BLS is where every resuscitation starts. You will practice high-quality CPR, early AED use, and effective response, both as a single rescuer and as part of a team.", "You will not just watch. You perform each skill yourself, with an instructor guiding you."],
+    overview: ["The American Heart Association's Basic Life Support course trains participants to promptly recognize several life-threatening emergencies, give high-quality chest compressions, deliver appropriate ventilations, and provide early use of an AED.", "You will not just watch. You perform each skill yourself, with an instructor guiding you."],
     learningAreas: ["CPR", "AED use", "Emergency response", "Practical skills development"],
     facts: { ...nullFacts },
     image: img("p02", 2048, 1536, "Participants practicing chest compressions on adult manikins during a BLS course"),
@@ -90,7 +91,7 @@ export const PROGRAMS: Program[] = [
     published: true, programOwner: "aha",
     cardSummary: "Sharpen how you recognize and manage cardiac arrest and other cardiovascular emergencies, and how you work with your team.",
     heroIntro: "ACLS builds on your BLS skills so you can lead or support the response when a cardiovascular emergency gets serious.",
-    overview: ["ACLS builds on high-quality BLS. You will work through the recognition and management of cardiac arrest and other cardiovascular emergencies.", "The focus is the team: who does what, and how you communicate it while a resuscitation is happening."],
+    overview: ["The ACLS course builds on the foundation of lifesaving BLS skills, with emphasis on high-quality CPR. ACLS students should be able to demonstrate proficiency in providing BLS care, including prioritizing chest compressions and integrating use of an AED, recognize and manage respiratory arrest, and recognize and manage cardiac arrest until termination of resuscitation or transfer of care, including post-cardiac arrest care.", "The focus is the team: who does what, and how you communicate it while a resuscitation is happening."],
     learningAreas: ["Advanced cardiovascular emergency response", "Resuscitation", "Teamwork and communication"],
     facts: { ...nullFacts },
     image: img("p16", 1440, 1080, "Instructor demonstrating a monitor and defibrillator beside a resuscitation algorithm poster"),
@@ -107,7 +108,7 @@ export const PROGRAMS: Program[] = [
     heroIntro: "Children are not small adults. PALS gives you a systematic way to spot trouble early and act on it.",
     overview: ["PALS teaches a systematic approach to assessing seriously ill or injured children. You will practice recognizing and managing respiratory emergencies, shock, arrhythmias, and cardiopulmonary arrest.", "You train as a team, so each member knows their role when it counts."],
     learningAreas: ["Pediatric assessment", "Respiratory emergencies", "Shock", "Arrhythmias", "Cardiopulmonary arrest", "Post-cardiac arrest care", "Team dynamics and communication"],
-    facts: { ...nullFacts },
+    facts: { ...nullFacts, intendedParticipants: "Healthcare providers who respond to emergencies in infants and children, and personnel in emergency response, emergency medicine, intensive care, and critical care units." },
     image: img("p13", 1080, 1440, "Participants practicing infant resuscitation skills on manikins at a training table"),
     icon: "baby", inquiryType: "pals",
     seo: {
@@ -116,7 +117,22 @@ export const PROGRAMS: Program[] = [
     },
   },
   {
-    id: "nrp", slug: "nrp", acronym: "NRP", title: "Neonatal Resuscitation Program", officialCourseName: null, order: 4,
+    id: "heartsaver", slug: "heartsaver", acronym: "CPR", shortName: "Heartsaver CPR", title: "Heartsaver CPR", officialCourseName: null, order: 4,
+    published: true, programOwner: "aha",
+    cardSummary: "No medical background needed. Learn CPR and get the course completion card your job or regulations may require.",
+    heroIntro: "Anyone can be the first to act in an emergency. Heartsaver CPR gets you ready, whatever your job and wherever you are.",
+    overview: ["The Heartsaver CPR course is for anyone with little or no medical training who needs a course completion card for their job, regulatory (for example, OSHS), or other requirements, or anyone who wants to be prepared for an emergency in any setting.", "You will not just watch. You practice each skill yourself, with an instructor guiding you."],
+    learningAreas: ["CPR", "Emergency preparedness", "Practical skills development"],
+    facts: { ...nullFacts, intendedParticipants: "Anyone with little or no medical training, in any workplace or setting." },
+    image: img("p20", 1672, 941, "Participants practicing chest compressions on manikins during a training session in a hall"),
+    icon: "heart-pulse", inquiryType: "heartsaver",
+    seo: {
+      title: "Heartsaver CPR Course in Cavite (AHA) | AHMCS Training Center",
+      description: "AHA Heartsaver CPR for anyone, no medical background needed. Get ready for emergencies and a course completion card for work. Send an inquiry.",
+    },
+  },
+  {
+    id: "nrp", slug: "nrp", acronym: "NRP", title: "Neonatal Resuscitation Program", officialCourseName: null, order: 5,
     published: false, // star G3: flip to true only after authorization is confirmed
     programOwner: "aap_aha",
     cardSummary: "Build the knowledge and hands-on skills to support newborns at birth and respond to neonatal emergencies.",
@@ -194,7 +210,10 @@ export const HERO_SLIDES = [
 
 export const CONTACT = {
   telephoneDisplay: "0917 529 9595", telephoneE164: "+639175299595", // star G5 confirm
-  alternativeTelephone: null as null | string,
+  alternativeTelephone: "0933 081 2970" as null | string, // client supplied; also on Viber and WhatsApp
+  alternativeTelephoneE164: "+639330812970",
+  viberUrl: "viber://chat?number=%2B639330812970" as null | string,
+  whatsappUrl: "https://wa.me/639330812970" as null | string,
   email: "adsayao@ahmcstc.com", // star G5 confirm
   emailConfirmed: true, // both inboxes confirmed by the client
   alternativeEmail: "ahmcstc@gmail.com",
@@ -240,12 +259,12 @@ export const SEO = {
   siteUrl: "https://ahmcs.altasme.com",
   defaultOgImage: "/og/default.png",
   routes: {
-    "/": { title: "AHA BLS, ACLS & PALS Training in Cavite | AHMCS Training Center", description: "Hands-on AHA life support courses in Cavite, training healthcare professionals since 2011. Send an inquiry for BLS, ACLS, or PALS training." },
+    "/": { title: "AHA BLS, ACLS, PALS & Heartsaver CPR Training in Cavite | AHMCS Training Center", description: "Hands-on AHA life support courses in Cavite, training healthcare professionals since 2011. Send an inquiry for BLS, ACLS, PALS, or Heartsaver CPR training." },
     "/about": { title: "About Us | AHMCS Training Center", description: "AHMCS Training Center teaches life support skills to healthcare professionals and teams in Cavite, with hands-on, guideline-based courses." },
     "/about#confirmed": { title: "About Us | AHMCS Training Center, AHA Training Site in Cavite", description: "AHMCS Training Center is an AHA Training Site aligned with Amity Public Safety Academy, training healthcare professionals and teams." },
-    "/programs": { title: "Life Support Training Programs | AHMCS Training Center", description: "Find the right BLS, ACLS, or PALS course for your role. Train on your own, or bring your whole team for group training." },
+    "/programs": { title: "Life Support Training Programs | AHMCS Training Center", description: "Find the right BLS, ACLS, PALS, or Heartsaver CPR course for your role. Train on your own, or bring your whole team for group training." },
     "/gallery": { title: "Training Gallery | AHMCS Training Center", description: "See how AHMCS trains: photos from our life support courses and institutional training sessions." },
-    "/contact": { title: "Contact & Training Inquiries | AHMCS Training Center", description: "Ask about BLS, ACLS, or PALS training, or group training for your institution. Call, message us, or send an inquiry." },
+    "/contact": { title: "Contact & Training Inquiries | AHMCS Training Center", description: "Ask about BLS, ACLS, PALS, or Heartsaver CPR training, or group training for your institution. Call, message us, or send an inquiry." },
     "/privacy-policy": { title: "Privacy Policy | AHMCS Training Center", description: "How AHMCS Training Center handles information sent through this website." },
   } as Record<string, { title: string; description: string }>,
   notFound: { title: "Page not found | AHMCS Training Center", description: "The page you are looking for does not exist or has moved." },
@@ -273,7 +292,7 @@ export const HOME = {
     play: "Play slideshow",
     goTo: "Show photo",
   },
-  marquee: ["BLS", "ACLS", "PALS", "Group training", "Hands-on skills", "Dasmariñas, Cavite"],
+  marquee: ["BLS", "ACLS", "PALS", "Heartsaver CPR", "Group training", "Hands-on skills", "Dasmariñas, Cavite"],
   pace: {
     title: "Find the pace",
     text: "Compressions run at 100 to 120 a minute. Feel what 110 is like.",
@@ -377,6 +396,8 @@ export const CONTACT_PAGE = {
   directTitle: "Prefer to talk? Reach us directly",
   messengerNote: "When you message us, tell us the course, your preferred date, and the number of participants.",
   altEmail: "Alternative email",
+  altNumber: "Second number",
+  viberWhatsapp: "Viber / WhatsApp",
   officeLabel: "Office",
   directions: "Get directions",
 };
@@ -419,7 +440,7 @@ export const FORM = {
   },
   choose: "Choose one",
   typeLabels: {
-    bls: "BLS Training", acls: "ACLS Training", pals: "PALS Training", nrp: "NRP Training",
+    bls: "BLS Training", acls: "ACLS Training", pals: "PALS Training", heartsaver: "Heartsaver CPR Training", nrp: "NRP Training",
     institutional: "Institutional / Group Training", general: "General Inquiry",
   } as Record<InquiryTypeId, string>,
   consent: "I agree that AHMCS Training Center may use these details to respond to my inquiry, as described in the",
@@ -482,6 +503,8 @@ export const CTA_LABELS = {
   call: "Call Now",
   email: "Email Us",
   messenger: "Message Us on Facebook",
+  viber: "Viber",
+  whatsapp: "WhatsApp",
   schedules: "See Upcoming Schedules on Facebook",
   viewGallery: "View Training Gallery",
 };

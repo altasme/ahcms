@@ -26,7 +26,7 @@ export default function ProgramDetail() {
   if (!p) return <NotFound />;
   const image = programImage(p);
   const path = `/programs/${p.slug}`;
-  const crumbs = [{ name: "Home", path: "/" }, { name: PROGRAM_PAGE.breadcrumbPrograms, path: "/programs" }, { name: p.acronym, path }];
+  const crumbs = [{ name: "Home", path: "/" }, { name: PROGRAM_PAGE.breadcrumbPrograms, path: "/programs" }, { name: p.shortName ?? p.acronym, path }];
   const course = {
     "@context": "https://schema.org", "@type": "Course", name: p.title, description: p.seo.description,
     provider: { "@type": "EducationalOrganization", name: ORG.name, url: SEO.siteUrl },
@@ -36,7 +36,7 @@ export default function ProgramDetail() {
     <>
       <Seo title={p.seo.title} description={p.seo.description} path={path} jsonLd={[course, breadcrumbJsonLd(crumbs)]} />
       <PageHero
-        before={<Breadcrumbs items={[{ name: "Home", to: "/" }, { name: PROGRAM_PAGE.breadcrumbPrograms, to: "/programs" }, { name: p.acronym }]} />}
+        before={<Breadcrumbs items={[{ name: "Home", to: "/" }, { name: PROGRAM_PAGE.breadcrumbPrograms, to: "/programs" }, { name: p.shortName ?? p.acronym }]} />}
         eyebrow={p.acronym} title={p.title} text={p.heroIntro}
         image={image}
         showPlaceholder={!image}
@@ -49,7 +49,7 @@ export default function ProgramDetail() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7" data-reveal-stagger>
             <h2 data-reveal="up">{PROGRAM_PAGE.overview}</h2>
-            {p.overview.map((t, i) => <p key={t} data-reveal="up" className={i === 0 ? "lead mt-6 !text-ink" : "mt-4 text-ink-soft"}>{t}</p>)}
+            {p.overview.map((t, i) => <p key={t} data-reveal="up" className={i === 0 ? (t.length > 260 ? "mt-6 text-lg text-ink" : "lead mt-6 !text-ink") : "mt-4 text-ink-soft"}>{t}</p>)}
           </div>
           <div data-reveal="clip" className="lg:col-span-5"><ProgramMark acronym={p.acronym} className="aspect-[4/3] w-full" /></div>
         </div>

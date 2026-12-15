@@ -1,6 +1,6 @@
 import { CONTACT, CONTACT_PAGE, HOME } from "../../content/site";
 import { CTA } from "../../lib/cta";
-import { addressLines, directionsHref } from "../../lib/contactLinks";
+import { addressLines, altTelHref, directionsHref } from "../../lib/contactLinks";
 import { Icon, type IconName } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -20,7 +20,16 @@ export function ContactPreview() {
       <div className="wrap">
         <SectionHeading id="contact-h" title={HOME.contact.title} />
         <div data-reveal-stagger className="ruled mt-8 grid border-y-2 border-mat md:grid-cols-3 md:divide-x-2 md:divide-line [&>*+*]:md:border-t-0">
-          <Cell icon="phone" title={HOME.contact.callTitle} action={CTA.call.label} href={CTA.call.href()}><p className="font-display text-4xl font-extrabold text-mat">{CONTACT.telephoneDisplay}</p></Cell>
+          <Cell icon="phone" title={HOME.contact.callTitle} action={CTA.call.label} href={CTA.call.href()}><p className="font-display text-4xl font-extrabold text-mat">{CONTACT.telephoneDisplay}</p>
+            {CONTACT.alternativeTelephone && (
+              <p className="mt-2 text-[15px]">
+                <a href={altTelHref()} className="font-display text-2xl font-extrabold text-mat no-underline">{CONTACT.alternativeTelephone}</a>
+                <span className="block">{CONTACT_PAGE.viberWhatsapp}:{" "}
+                  {CONTACT.viberUrl && <a href={CONTACT.viberUrl} className="inline-block py-2 font-semibold">Viber</a>}{" · "}
+                  {CONTACT.whatsappUrl && <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-semibold">WhatsApp</a>}
+                </span>
+              </p>
+            )}</Cell>
           {CONTACT.messengerUrl && <Cell icon="message" title={HOME.contact.messageTitle} action={CTA.messenger.label} href={CONTACT.messengerUrl} external><p>{CONTACT_PAGE.messengerNote}</p></Cell>}
           <Cell icon="pin" title={HOME.contact.visitTitle} action={CONTACT_PAGE.directions} href={directionsHref()} external>
             {addressLines().map((l) => <p key={l}>{l}</p>)}<p className="mt-2 text-[15px]">{CONTACT.venueNote}</p>

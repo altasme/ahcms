@@ -2,7 +2,7 @@ import { CONTACT, CONTACT_PAGE, PLACEHOLDER, SEO } from "../content/site";
 import { FORMS_MODE } from "../forms/config";
 import { Seo } from "../lib/seo";
 import { CTA } from "../lib/cta";
-import { addressLines, directionsHref } from "../lib/contactLinks";
+import { addressLines, altTelHref, directionsHref } from "../lib/contactLinks";
 import { PageHero } from "../components/sections/PageHero";
 import { InquiryForm } from "../components/forms/InquiryForm";
 import { Button } from "../components/ui/Button";
@@ -14,10 +14,19 @@ function Direct() {
     <div className="grid gap-3">
       <h2 className="!text-2xl">{CONTACT_PAGE.directTitle}</h2>
       <Button href={CTA.call.href()} variant="secondary"><Icon name="phone" size={20} />{CTA.call.label}: {CONTACT.telephoneDisplay}</Button>
-      {CONTACT.messengerUrl && (
+            {CONTACT.messengerUrl && (
         <>
           <Button href={CONTACT.messengerUrl} variant="secondary" external><Icon name="message" size={20} />{CTA.messenger.label}</Button>
           <p className="text-[15px] text-muted-strong">{CONTACT_PAGE.messengerNote}</p>
+        </>
+      )}
+      {CONTACT.viberUrl && CONTACT.whatsappUrl && (
+        <>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Button href={CONTACT.viberUrl} variant="secondary"><Icon name="message" size={20} />{CTA.viber.label}</Button>
+            <Button href={CONTACT.whatsappUrl} variant="secondary" external><Icon name="message" size={20} />{CTA.whatsapp.label}</Button>
+          </div>
+          {CONTACT.alternativeTelephone && <p className="text-[15px] text-muted-strong">{CONTACT_PAGE.viberWhatsapp}: {CONTACT.alternativeTelephone}</p>}
         </>
       )}
       {CONTACT.emailConfirmed

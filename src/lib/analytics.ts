@@ -22,7 +22,7 @@ export function installClickTracking() {
     const href = a.getAttribute("href") ?? "";
     if (href.startsWith("tel:")) track("call_click");
     else if (href.startsWith("mailto:")) track("email_click");
-    else if (href.includes("m.me/")) track("messenger_click");
+    else if (href.includes("m.me/") || href.startsWith("viber:") || href.includes("wa.me/")) track("messenger_click");
     else if (a.dataset.track === "schedule") track("schedule_click");
     else if (a.dataset.track === "inquiry_cta") track("inquiry_cta_click", { programId: a.dataset.program });
   });

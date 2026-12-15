@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { NAV, ORG, CONTACT } from "../../content/site";
 import { getPrograms } from "../../content/getContent";
-import { addressLines, directionsHref, telHref } from "../../lib/contactLinks";
+import { addressLines, altTelHref, directionsHref, telHref } from "../../lib/contactLinks";
 import { CONTACT_PAGE } from "../../content/site";
 import { Logo } from "../ui/Logo";
 import { Icon } from "../ui/Icon";
@@ -31,6 +31,8 @@ export function Footer() {
           <h2 className="!text-xl !text-white">{NAV.contactHeading}</h2>
           <ul className="mt-2 text-[15px]">
             <li><a className={link} href={telHref()}>{CONTACT.telephoneDisplay}</a></li>
+            {CONTACT.alternativeTelephone && <li><a className={link} href={altTelHref()}>{CONTACT.alternativeTelephone}</a></li>}
+            {CONTACT.viberUrl && CONTACT.whatsappUrl && <li className="text-on-mat">{CONTACT_PAGE.viberWhatsapp}: <a className="inline-block py-2 font-semibold text-white" href={CONTACT.viberUrl}>Viber</a>{" · "}<a className="inline-block py-2 font-semibold text-white" href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
             {CONTACT.emailConfirmed && CONTACT.inquiryRecipients.map((m) => <li key={m}><a className={`${link} break-all`} href={`mailto:${m}`}>{m}</a></li>)}
             <li className="py-2 text-on-mat">{addressLines().map((l) => <span key={l} className="block">{l}</span>)}</li>
             <li><a className={link} href={directionsHref()} target="_blank" rel="noopener noreferrer">{CONTACT_PAGE.directions}</a></li>

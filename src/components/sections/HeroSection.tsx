@@ -32,11 +32,11 @@ export function HeroSection() {
         </div>
       </section>
       <nav aria-label={HOME.hero.tabsLabel} className="relative z-10 -mt-14 lg:-mt-16">
-        <ul className="wrap grid grid-cols-3 gap-0 px-0 sm:px-8 lg:px-12">
+        <ul className={`wrap grid gap-0 px-0 sm:px-8 lg:px-12 ${programs.length >= 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-3"}`}>
           {programs.map((p) => (
-            <li key={p.id} className="border-t-4 border-tape bg-white shadow-mat [&:not(:first-child)]:border-l [&:not(:first-child)]:border-l-line">
-              <Link to={`/programs/${p.slug}`} className="lift group flex min-h-[96px] flex-col justify-center gap-1 px-4 py-4 no-underline sm:px-8 lg:min-h-[112px] lg:flex-row lg:items-center lg:justify-between">
-                <span className="flex flex-col lg:flex-row lg:items-center lg:gap-4">
+            <li key={p.id} className="border-t-4 border-tape bg-white shadow-mat [&:nth-child(even)]:border-l [&:nth-child(even)]:border-l-line lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-l-line">
+              <Link to={`/programs/${p.slug}`} className="lift group flex min-h-[96px] flex-col justify-center gap-1 px-4 py-4 no-underline sm:px-8 lg:min-h-[120px] lg:flex-row lg:items-center lg:justify-between">
+                <span className="flex flex-col lg:gap-1">
                   <span className="display text-4xl text-mat sm:text-5xl">{p.acronym}</span>
                   <span className="hidden text-[15px] font-semibold leading-snug text-ink-soft sm:block">{p.title}</span>
                 </span>

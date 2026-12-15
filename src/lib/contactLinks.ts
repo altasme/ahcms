@@ -1,6 +1,7 @@
 import { CONTACT } from "../content/site";
 
 export const telHref = () => `tel:${CONTACT.telephoneE164}`;
+export const altTelHref = () => `tel:${CONTACT.alternativeTelephoneE164}`;
 export const mailtoBase = () => `mailto:${CONTACT.email}`;
 export function directionsHref() {
   if (CONTACT.mapUrl) return CONTACT.mapUrl;

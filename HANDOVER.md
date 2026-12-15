@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | What it is | A fast, prerendered, 9-page public website that turns healthcare professionals and institutions into training inquiries |
-| Courses | BLS, ACLS, PALS (NRP built but hidden until authorization is confirmed) |
+| Courses | BLS, ACLS, PALS, Heartsaver CPR (NRP built but hidden until authorization is confirmed) |
 | Conversion paths | Inquiry form (prefilled email to both AHMCS inboxes, or Messenger), Call, Message on Facebook |
 | Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcs.altasme.com`, HTTPS, no server code, no database, no secrets |
 | Quality checks | Lighthouse (local, mobile): accessibility 100, best practices 100, SEO 100, performance 95 to 100. axe-core (WCAG 2.2 AA rules): 0 violations on all 10 routes at 1440px and 390px |
@@ -114,4 +114,12 @@
 - Footer credit reads "Website by Altaventures" and links to https://www.altasme.com (opens in a new tab). Text is `NAV.builtBy` and `NAV.builtByUrl` in `src/content/site.ts`. The underline draws in and the arrow nudges on hover and keyboard focus.
 - Header shows "AHMCS Training Center" beside the logo. Below 360px wide the header "Inquire" button is hidden so the name fits; the menu and bottom action bar still carry the inquiry route.
 - Program "What you will learn" lists now reveal item by item like the other sections.
+
+## 13. Client profile deck update (2026-12-15)
+Source: `AHMCS_Training_Center_Profile.pptx` plus the client's course descriptions.
+- BLS, ACLS and PALS pages now carry the client's course descriptions. The BLS text arrived cut off after "provide early use", so it was completed as "early use of an AED". PALS "who it is for" shows as Intended participants.
+- **Heartsaver CPR** is a fourth published program (`/programs/heartsaver`, inquiry type "Heartsaver CPR Training"). Its acronym tile reads "CPR". The client wrote "OSHAS"; the site says "OSHS", the Philippine standard, so confirm with the client. Photo reused from the existing BLS-style session set. This extends the frozen inquiry type list (schema enum, spec 7.3), which the spec anticipated for a fifth program (star C8).
+- Mission and vision from the deck are live on About (star C2 closed). Wording is the client's, with grammar fixes only.
+- Second number **0933 081 2970**, also on Viber and WhatsApp (links in the footer, Contact page and home contact strip). Viber and WhatsApp clicks count as `messenger_click`.
+- Deck material deliberately not used: the welcome message (names a person, instructor consent star C3), core values, "state-of-the-art", "partnerships" and "gold standard" claims, and the first-aid course (not in the client's list). Ask before adding any of them.
 

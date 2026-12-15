@@ -14,5 +14,7 @@ export const CTA = {
   call: { label: CTA_LABELS.call, href: () => telHref() },
   email: { label: CTA_LABELS.email, href: () => `mailto:${CONTACT.inquiryRecipients.join(",")}?subject=${encodeURIComponent("Training inquiry")}` },
   messenger: { label: CTA_LABELS.messenger, href: () => CONTACT.messengerUrl },
+  viber: { label: CTA_LABELS.viber, href: () => CONTACT.viberUrl },
+  whatsapp: { label: CTA_LABELS.whatsapp, href: () => CONTACT.whatsappUrl },
   schedules: { label: CTA_LABELS.schedules, href: () => CONTACT.scheduleUrl },
 };

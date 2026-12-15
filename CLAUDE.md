@@ -12,6 +12,7 @@
 **v1.3 · 2026-12-14**: Visual system (section 6 palette, type, radius, eyebrow and card patterns) superseded by the skills lab floor redesign, logged in HANDOVER.md section 11. All other sections unchanged.
 **v1.4 · 2026-12-14**: Direct second-person copy rewrite, utility bar above the navigation removed, 16:9 hero slideshow, regenerated share image, head performance polish, handover refreshed (HANDOVER.md sections 0 to 11).
 **v1.5 · 2026-12-15**: Client-supplied track record figures (established October 2011, more than 5,000 students, more than 300 trainings) added as a proof strip on Home and About, About text, search description and `foundingDate`. Section 12 rule 7 is satisfied by client supply.
+**v1.6 · 2026-12-15**: Heartsaver CPR published as a fourth program (inquiry type `heartsaver` added to the schema enum, anticipated by star C8), client course descriptions for BLS, ACLS and PALS, mission and vision supplied (star C2), second number with Viber and WhatsApp.
 
 ---
 
