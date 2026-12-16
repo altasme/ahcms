@@ -2,7 +2,7 @@
 
 **Built by:** Altaventures Business Development Services
 **Handover date:** 2026-12-14 · **Spec version built:** v1.3 (CLAUDE.md)
-**Live URL:** https://ahmcs.altasme.com (also https://ahmcs-website.vanamaranto1.workers.dev) · **Repo:** altasme/ahcms, branch `claude/trusting-archimedes-ipg29z`
+**Live URL:** https://ahmcstrainingcenter.com (also https://ahmcs-website.vanamaranto1.workers.dev) · **Repo:** altasme/ahcms, branch `claude/trusting-archimedes-ipg29z`
 
 ## 0. At a glance
 | | |
@@ -10,7 +10,7 @@
 | What it is | A fast, prerendered, 9-page public website that turns healthcare professionals and institutions into training inquiries |
 | Courses | BLS, ACLS, PALS, Heartsaver CPR (NRP built but hidden until authorization is confirmed) |
 | Conversion paths | Inquiry form (prefilled email to both AHMCS inboxes, or Messenger), Call, Message on Facebook |
-| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcs.altasme.com`, HTTPS, no server code, no database, no secrets |
+| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcstrainingcenter.com` (www and the old subdomain forward to it), HTTPS, no server code, no database, no secrets |
 | Quality checks | Lighthouse (local, mobile): accessibility 100, best practices 100, SEO 100, performance 95 to 100. axe-core (WCAG 2.2 AA rules): 0 violations on all 10 routes at 1440px and 390px |
 | Content owner | `src/content/site.ts` is the single file to edit for all copy, courses, photos, contact details, legal text and SEO |
 
@@ -30,7 +30,7 @@
 - `npm run check:launch` verifies the launch gates; `npm run deploy:production` runs it first.
 - Environment: production `VITE_FORMS_MODE=handoff`; preview builds use `VITE_FORMS_MODE=preview`. No secrets exist.
 - **Current deployment (deviation, see section 9):** production is served by Worker `ahmcs-website` from a Workers KV namespace (`ahmcs-website-assets`) because the standard assets upload was rejected from the build environment. **Recommended at handover:** from a normal machine run `wrangler login` then `npm run deploy:production`, or connect Workers Builds to the repo (build command `npm run build:production`, deploy command `npx wrangler deploy --name ahmcs-website`). Then delete the KV namespace.
-- Custom domain `ahmcs.altasme.com` is attached to the Worker. Changes reach the domain a few minutes after upload.
+- Custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com` are attached to the Worker; `ahmcs.altasme.com` stays attached only to forward to the main domain. Changes reach the domain a few minutes after upload.
 
 ## 3. Where to edit content
 - Copy, programs, gallery, contact details, legal text, SEO: `src/content/site.ts`.
@@ -57,7 +57,7 @@
 | ADMIN_ENABLED | absent | true | /admin | Auth app and admin emails |
 | INQUIRY_STORE | absent | d1 | Stored inquiries | Retention decision, privacy update |
 | ANNOUNCEMENTS_ENABLED | false | true | Announcements and upcoming courses | VISTA build |
-| SEO.siteUrl | ahmcs.altasme.com | [domain] | Canonicals, 301 | Domain decision and DNS access |
+| SEO.siteUrl | ahmcstrainingcenter.com (done) | n/a | Canonicals, sitemap, 301 from www and the old subdomain | n/a |
 
 ## 6. Launch-integrity status
 - [x] Logo received; red token matched to it (#C00000)
@@ -81,7 +81,7 @@
 - No personal data is ever sent to analytics: payloads carry only page, inquiry type, program id and channel.
 
 ## 8. Accounts and infrastructure (pointers, never secrets)
-- Cloudflare account owner: Altaventures. Worker `ahmcs-website` (production), custom domain `ahmcs.altasme.com`, KV namespace `ahmcs-website-assets`.
+- Cloudflare account owner: Altaventures. Worker `ahmcs-website` (production), custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com`, KV namespace `ahmcs-website-assets`.
 - Repo: altasme/ahcms. Images are served from the Worker (no Cloudinary account was supplied).
 - "Website by ALTAVENTURES" in the footer links to https://www.altasme.com.
 
@@ -158,7 +158,7 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - Not editable here by design: the legal text, form labels and error messages, navigation labels, and the header and footer wording.
 
 **Sign in and security**
-- URL: `https://ahmcs.altasme.com/admin`. First owner username: `admin`. The initial password was given to Altaventures at handover and must be changed on first sign in (Team & account).
+- URL: `https://ahmcstrainingcenter.com/admin`. First owner username: `admin`. The initial password was given to Altaventures at handover and must be changed on first sign in (Team & account).
 - Passwords are stored as PBKDF2 hashes in KV. The session is a signed, HttpOnly, SameSite=Strict cookie that lasts 12 hours. Login is rate limited (8 tries per IP, 15 minutes). Every change request must come from the same origin. Content is checked on the server (known sections only, no script links, image paths limited to the site).
 - Worker secrets: `SESSION_SECRET`, `ADMIN_USER`, `ADMIN_BOOTSTRAP_PASSWORD`. They live only in Cloudflare. The bootstrap password only creates the first user when no users exist. If every password is lost: delete the `users` key in the KV namespace, then redeploy with `INIT_SECRETS=1` and a new bootstrap password.
 
@@ -178,4 +178,10 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - New team members are flagged automatically. The owner can also press **Reset password** next to any member on Team & account, which sets a new temporary password and flags the account again. A "Pending first sign in" tag shows until they have changed it.
 - Rules for the new password: at least 10 characters, different from the temporary one, and not containing the username.
 - The `admin` account was flagged on 2026-12-16, so its next sign in with the temporary password goes through this screen.
+
+## 19. Main domain
+- The public address is now `https://ahmcstrainingcenter.com`. `SEO.siteUrl` was changed, so canonicals, the sitemap, `robots.txt`, structured data and the share image links all use it.
+- `www.ahmcstrainingcenter.com` and `ahmcs.altasme.com` answer with a 301 to the same path on the main domain (`CANONICAL_REDIRECT_HOSTS` in `worker/index.js`). The `workers.dev` address is not redirected.
+- The inquiry email addresses (`@ahmcstc.com` and Gmail) are untouched, and no DNS or mail records on the new zone were changed.
+- After the move, re-scrape the home page in Facebook's Sharing Debugger and add the new domain in Google Search Console.
 

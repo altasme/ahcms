@@ -314,7 +314,7 @@ export const LEGAL = {
 };
 
 export const SEO = {
-  siteUrl: "https://ahmcs.altasme.com",
+  siteUrl: "https://ahmcstrainingcenter.com",
   defaultOgImage: "/og/default.png",
   routes: {
     "/": { title: "AHA BLS, ACLS, PALS & Heartsaver CPR Training in Cavite | AHMCS Training Center", description: "Hands-on AHA life support courses in Cavite, training healthcare professionals since 2011. Send an inquiry for BLS, ACLS, PALS, or Heartsaver CPR training." },

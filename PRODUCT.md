@@ -16,7 +16,7 @@ Public website of AHMCS Training Center, which conducts American Heart Associati
 Confirmed by the client: group and institutional training brought to a team, and hands-on practice at small manikin stations led by instructors. Not confirmed, so not to be claimed: rankings, years, numbers, partners, accreditation wording beyond what the spec allows.
 
 ## Operating Context
-Phase 1 is a front-end-only prerendered site (React, Vite, Tailwind, vite-react-ssg) hosted on Cloudflare Workers at ahmcs.altasme.com. Inquiries are handed off to email (both AHMCS inboxes) or Messenger; nothing is stored or posted. All copy and data live in src/content/site.ts; form rules in src/forms/schema.ts. CLAUDE.md is the binding build spec.
+Phase 1 is a front-end-only prerendered site (React, Vite, Tailwind, vite-react-ssg) hosted on Cloudflare Workers at ahmcstrainingcenter.com. Inquiries are handed off to email (both AHMCS inboxes) or Messenger; nothing is stored or posted. All copy and data live in src/content/site.ts; form rules in src/forms/schema.ts. CLAUDE.md is the binding build spec.
 
 ## Capabilities and Constraints
 - Routes: home, about, programs, one page per published program, gallery with lightbox, contact with inquiry form, privacy, 404.
