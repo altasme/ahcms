@@ -3,7 +3,7 @@ import { ROUTES } from "./routes.gen";
 import type { AdminMailUser } from "./adapter";
 import type { MailEnv } from "@altasme/webmail-kit";
 
-export type MailEnvFull = MailEnv & { SESSION_SECRET?: string; MAIL_CREDENTIALS_KEY?: string; MAIL_FALLBACK_FORWARD?: string };
+export type MailEnvFull = MailEnv & { SESSION_SECRET?: string; MAIL_CREDENTIALS_KEY?: string; MAIL_PASSWORD?: string; MAIL_FALLBACK_FORWARD?: string };
 type Ctx = { request: Request; env: MailEnvFull; params: Record<string, string>; data: { staffUser: AdminMailUser }; waitUntil: (p: Promise<unknown>) => void; next: () => Promise<Response> };
 type Handler = (ctx: Ctx) => Response | Promise<Response>;
 export type RouteModule = Partial<Record<"onRequest" | "onRequestGet" | "onRequestPost" | "onRequestPut" | "onRequestPatch" | "onRequestDelete", Handler>>;

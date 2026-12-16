@@ -9,6 +9,20 @@ import type { AdminMailUser } from "./adapter";
 export type { MailEnvFull };
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
+// The mailbox login is a fixed Worker secret (MAIL_PASSWORD). It is copied, encrypted, into D1 the first time it is seen
+// (and again if the secret changes), so nobody has to enter it and it is never shown anywhere.
+async function seedCredential(env: MailEnvFull): Promise<void> {
+  const pw = env.MAIL_PASSWORD;
+  if (!pw || !env.DB || !env.MAIL_CREDENTIALS_KEY) return;
+  const fp = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)))).slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const row = await env.DB.prepare(`SELECT external_ref FROM mail_account_credentials WHERE account_id = ?`).bind(ACCOUNT_ID).first<{ external_ref: string | null }>();
+  if (row && row.external_ref === fp) return;
+  const acct = await env.DB.prepare(`SELECT email_address FROM mail_accounts WHERE id = ?`).bind(ACCOUNT_ID).first<{ email_address: string }>();
+  if (!acct) return;
+  await (await accountCredentialStatement(env, { accountId: ACCOUNT_ID, username: acct.email_address, password: pw, smtpHost: "smtp.purelymail.com", smtpPort: 465, smtpSecurity: "tls", imapHost: "imap.purelymail.com", imapPort: 993, issuedBy: "worker-secret", externalRef: fp })).run();
+  await env.DB.prepare(`DELETE FROM mail_sync_state WHERE account_id = ?`).bind(ACCOUNT_ID).run();
+}
+
 export interface AdminSessionUser { username: string; role: string }
 
 // Mirrors the admin KV user into D1 (the webmail kit expects a users table) and gives owners the mailbox.
@@ -26,6 +40,7 @@ async function ensureUser(env: MailEnvFull, u: AdminSessionUser): Promise<AdminM
 
 export async function handleMailApi(req: Request, env: MailEnvFull, url: URL, session: AdminSessionUser, waitUntil: (p: Promise<unknown>) => void): Promise<Response> {
   if (!env.DB || !env.MAIL_ATTACHMENTS) return json(503, { error: "Webmail is not set up on this site yet." });
+  await seedCredential(env);
   const user = await ensureUser(env, session);
   const sub = url.pathname.slice("/api/admin/mail".length);
 
@@ -65,6 +80,7 @@ export async function handleMailApi(req: Request, env: MailEnvFull, url: URL, se
 
 export async function runMailCron(env: MailEnvFull): Promise<void> {
   if (!env.DB) return;
+  await seedCredential(env).catch((e) => console.error("mail seed failed", e instanceof Error ? e.message : e));
   try { const r = await syncMailbox(env, false); if (r.fetched || r.error) console.log("mail sync", JSON.stringify({ fetched: r.fetched, stored: r.stored, error: r.error })); } catch (e) { console.error("mail sync failed", e instanceof Error ? e.message : e); }
   try { const r = await processDueSendJobs(env, cloudflareSmtpTransport); if (r.reaped || r.attempted || r.purged) console.log("mail cron", JSON.stringify(r)); } catch (e) { console.error("mail send cron failed", e instanceof Error ? e.message : e); }
 }

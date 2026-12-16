@@ -45,6 +45,7 @@ if (process.env.INIT_SECRETS === "1") {
   }
 } else meta.keep_bindings = ["secret_text"];
 // One time only: MAIL_KEY_INIT=1 creates the key that encrypts the mailbox login. Never run it again (it would orphan the stored login).
+if (process.env.MAIL_PASSWORD) bindings.push({ type: "secret_text", name: "MAIL_PASSWORD", text: process.env.MAIL_PASSWORD });
 if (process.env.MAIL_KEY_INIT === "1") {
   bindings.push({ type: "secret_text", name: "MAIL_CREDENTIALS_KEY", text: (await import("node:crypto")).randomBytes(32).toString("base64") });
 }
