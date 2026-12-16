@@ -10,7 +10,7 @@ import { useReveal } from "./lib/useReveal";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
-  useEffect(() => { installClickTracking(); }, []);
+  useEffect(() => { installClickTracking(); document.getElementById("ahmcs-hold")?.remove(); }, []);
   useReveal();
   useEffect(() => {
     if (hash) {

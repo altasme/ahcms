@@ -12,7 +12,7 @@ if (preview) fs.appendFileSync("dist/_headers", "\n/*\n  X-Robots-Tag: noindex\n
 // Head polish: charset first (Lighthouse wants it in the first 1024 bytes), font preloads on every page,
 // and the first hero photo preloaded on the home page so the largest paint starts early.
 function walkHtml(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === "assets" || e.name === "images" ? [] : walkHtml(`${dir}/${e.name}`)) : e.name.endsWith(".html") ? [`${dir}/${e.name}`] : []));
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === "assets" || e.name === "images" || e.name === "admin" ? [] : walkHtml(`${dir}/${e.name}`)) : e.name.endsWith(".html") ? [`${dir}/${e.name}`] : []));
 }
 const fonts = fs.readdirSync("dist/assets").filter((f) => /^(big-shoulders-display|public-sans)-latin-wght-normal-.*\.woff2$/.test(f));
 for (const f of walkHtml("dist")) {

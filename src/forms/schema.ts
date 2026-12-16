@@ -1,6 +1,7 @@
 // Frozen field contract (spec 7.3). Imported unchanged by the Phase 2A endpoint.
 import { z } from "zod";
 import { FORM } from "../content/site";
+import { INQUIRY_TYPES } from "./options";
 
 const phoneClean = (v: string) => v.replace(/[\s\-()]/g, "");
 const phoneOk = (v: string) => {
@@ -15,7 +16,8 @@ const today = () => {
 };
 
 export const inquirySchema = z.object({
-  inquiryType: z.enum(["bls", "acls", "pals", "heartsaver", "nrp", "institutional", "general"], { message: FORM.errors.inquiryType }),
+  // Checked against the live list so programs added in the admin are valid (spec revision, logged in HANDOVER).
+  inquiryType: z.string({ message: FORM.errors.inquiryType }).refine((v) => (INQUIRY_TYPES as string[]).includes(v), FORM.errors.inquiryType),
   fullName: z.string().trim().min(2, FORM.errors.fullName).max(100, FORM.errors.fullName),
   email: z.string().trim().email(FORM.errors.email).max(254, FORM.errors.email),
   phone: z.string().trim().refine(phoneOk, FORM.errors.phone),

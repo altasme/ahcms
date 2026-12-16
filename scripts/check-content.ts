@@ -40,13 +40,13 @@ function files(dir: string): string[] {
     return e.isDirectory() ? files(f) : [f];
   });
 }
-for (const f of [...files("src"), ...files("scripts").filter((x) => /\.(ts|mjs|json)$/.test(x)), ...["HANDOVER.md"].filter(fs.existsSync)]) {
+for (const f of [...files("src"), ...files("admin/src"), ...files("worker"), ...files("scripts").filter((x) => /\.(ts|mjs|json|js)$/.test(x)), ...["HANDOVER.md"].filter(fs.existsSync)]) {
   const t = fs.readFileSync(f, "utf8");
   if (DASH.test(t)) err(`em or en dash in ${f}`);
 }
 
-// Phase 1 boundaries
-for (const forbidden of ["functions", "worker", "admin", "src/forms/adapters/live.ts"]) if (fs.existsSync(forbidden)) err(`Phase 2 path exists: ${forbidden}`);
+// Phase boundaries. worker/ and admin/ are allowed since v1.7 (admin built at Altaventures direction); the inquiry endpoint stays out.
+for (const forbidden of ["functions", "src/forms/adapters/live.ts"]) if (fs.existsSync(forbidden)) err(`Phase 2 path exists: ${forbidden}`);
 
 if (errors.length) {
   console.error("check-content failed:\n" + errors.map((e) => " - " + e).join("\n"));

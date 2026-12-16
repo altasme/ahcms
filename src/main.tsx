@@ -1,6 +1,7 @@
 import { ViteReactSSG } from "vite-react-ssg";
 import type { RouteRecord } from "vite-react-ssg";
 import "./index.css";
+import { applyContentPatch } from "./content/apply";
 import { Layout } from "./App";
 import { getPrograms } from "./content/getContent";
 import Home from "./pages/Home";
@@ -29,5 +30,12 @@ export const routes: RouteRecord[] = [
     ],
   },
 ];
+
+// Published admin edits arrive as window.__AHMCS__ (injected by the Worker). Apply them before the first render,
+// and render fresh instead of hydrating, because the prerendered HTML holds the original text.
+if (typeof window !== "undefined" && (window as any).__AHMCS__) {
+  applyContentPatch((window as any).__AHMCS__);
+  document.querySelector("[data-server-rendered]")?.removeAttribute("data-server-rendered");
+}
 
 export const createRoot = ViteReactSSG({ routes });

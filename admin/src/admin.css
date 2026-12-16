@@ -1,0 +1,33 @@
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/public-sans";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --mat: #0E2744; --mat-deep: #081A30; --tape: #C00000; }
+html, body, #root { height: 100%; }
+body { @apply bg-[#F3F5F8] font-sans text-ink antialiased; font-size: 15px; line-height: 1.5; }
+::selection { background: var(--tape); color: #fff; }
+:focus-visible { outline: 3px solid #1F5FBF; outline-offset: 2px; border-radius: 4px; }
+a { text-decoration: none; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-tape text-white shadow-sm hover:bg-[#a30000] active:translate-y-px; }
+  .btn-navy { @apply bg-mat text-white hover:bg-mat-deep; }
+  .btn-ghost { @apply border border-line bg-white text-mat hover:border-mat hover:bg-[#F3F5F8]; }
+  .btn-quiet { @apply text-ink-soft hover:bg-black/5 hover:text-mat; }
+  .btn-danger { @apply border border-[#E5B4B4] bg-white text-[#9B1C1C] hover:bg-[#FDF2F2]; }
+  .btn-sm { @apply min-h-[32px] px-3 text-[13px]; }
+  .card { @apply rounded-xl border border-[#DDE3EA] bg-white shadow-[0_1px_2px_rgba(14,39,68,.05)]; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .input { @apply w-full rounded-lg border border-[#C4CDD8] bg-white px-3 py-2 text-[15px] text-ink placeholder:text-[#8793A3] hover:border-[#9AA7B6] focus:border-mat focus:outline-none focus:ring-2 focus:ring-[#1F5FBF]/30; }
+  .label { @apply mb-1 block text-[13px] font-semibold text-mat; }
+  .help { @apply mt-1 text-[12.5px] leading-snug text-ink-soft; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .h-page { @apply font-display text-[34px] font-extrabold uppercase leading-none tracking-wide text-mat; }
+  .stripe { height: 4px; background: repeating-linear-gradient(90deg, var(--tape) 0 22px, transparent 22px 30px); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in .2s ease-out; }

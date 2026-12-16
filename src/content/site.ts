@@ -13,7 +13,7 @@ const img = (id: string, width: number, height: number, alt: string): ImageRef =
   src: `/images/${id}`, width, height, alt, consentConfirmed: true,
 });
 
-export type InquiryTypeId = "bls" | "acls" | "pals" | "heartsaver" | "nrp" | "institutional" | "general";
+export type InquiryTypeId = "bls" | "acls" | "pals" | "heartsaver" | "nrp" | "institutional" | "general" | (string & {});
 
 export const ORG = {
   name: "AHMCS Training Center",
@@ -37,7 +37,7 @@ export const ORG = {
 };
 
 export type Program = {
-  id: "bls" | "acls" | "pals" | "heartsaver" | "nrp";
+  id: string;
   slug: string;
   acronym: string;
   shortName?: string;              // breadcrumb label when the acronym alone is unclear

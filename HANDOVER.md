@@ -132,3 +132,44 @@ Each program page now lists its learning areas as numbered rows with a one-line 
 ## 16. Gallery page
 The gallery now opens with a two-row photo filmstrip, a photo count and the founding year, then a filterable masonry grid (filter chips show counts, tiles show course label and position on hover, lightbox unchanged) and a Facebook follow strip. Five 16:9 session photos from the hero slideshow and eleven more supplied photos (p25 to p35) were added (33 photos in total). Photos are in `GALLERY` in `site.ts`.
 
+## 17. Admin panel (`/admin`)
+Built on request from Altaventures. This pulls the content-editing part of Phase 2B forward (logged as spec v1.7). The inquiry endpoint is still not built.
+
+**What it does**
+- Website: home headlines and sections, the six reasons, slideshow photos and crop focus, section photos, track record figures, About text with mission and vision, gallery (add, describe, categorize, feature, remove), page headings, search listings.
+- Training programs: add, edit, reorder, hide or delete programs, with text, course details, photos and search listing. New programs get their own page and inquiry option.
+- Contact details: phones (with Viber and WhatsApp), emails, inquiry recipients, Facebook and Messenger links, address, hours.
+- Branches: add, rename, relink and reorder.
+- Media library: upload photos (resized in the browser to 480, 960 and 1600 px WebP) and reuse any site photo.
+- History: every publish is saved (last 30) with one-click restore and a reset to the original content. An activity log records sign-ins, publishes and changes.
+- Team and account: change your password, add or remove team members (owner or editor).
+- One click: **Save & publish** at the top. Validation lists anything to fix first. After publishing, an Undo link appears.
+
+**How publishing works**
+- The public pages stay prerendered. Admin edits are stored as a small patch (only what differs from `src/content/site.ts`) in Workers KV.
+- The Worker injects the published patch into every page as `window.__AHMCS__`. `src/main.tsx` applies it before the first render and renders fresh instead of hydrating, so there is no mismatch. A short hold style hides the unstyled original text for a moment; it is removed on mount or after 4 seconds.
+- Edits show on the live site within seconds. Workers KV can take up to about a minute to reach every location.
+- Programs added in the admin have no prerendered file. The Worker serves a program shell for their address and the app routes by slug.
+- If the patch is empty (reset to original) the site is served exactly as built.
+
+**Known limits (be honest with the client)**
+- The HTML head (page title, description, Open Graph tags, JSON-LD) and the first paint are prerendered from `site.ts`. Admin edits to those do not reach search engine snapshots or Facebook link previews until the site is rebuilt from `site.ts`. Download the live content from History (JSON), and copy the values into `site.ts` when a developer next rebuilds.
+- Uploaded images are stored in KV (25 MB per file limit, we keep each under 4 MB). Delete is blocked while an image is in use on the live site.
+- Not editable here by design: the legal text, form labels and error messages, navigation labels, and the header and footer wording.
+
+**Sign in and security**
+- URL: `https://ahmcs.altasme.com/admin`. First owner username: `admin`. The initial password was given to Altaventures at handover and must be changed on first sign in (Team & account).
+- Passwords are stored as PBKDF2 hashes in KV. The session is a signed, HttpOnly, SameSite=Strict cookie that lasts 12 hours. Login is rate limited (8 tries per IP, 15 minutes). Every change request must come from the same origin. Content is checked on the server (known sections only, no script links, image paths limited to the site).
+- Worker secrets: `SESSION_SECRET`, `ADMIN_USER`, `ADMIN_BOOTSTRAP_PASSWORD`. They live only in Cloudflare. The bootstrap password only creates the first user when no users exist. If every password is lost: delete the `users` key in the KV namespace, then redeploy with `INIT_SECRETS=1` and a new bootstrap password.
+
+**Files**
+- `worker/index.js`: the Worker (static files from KV, admin API, content injection). Plain JavaScript, no build step.
+- `admin/` and `vite.admin.config.ts`: the admin app, built into `dist/admin` by `npm run build`.
+- `src/content/patch.ts` and `src/content/apply.ts`: patch merge and diff, and the public-side apply.
+- `scripts/deploy-kv.mjs`: deploys `dist/` and the Worker. Later deploys keep the stored secrets. `npm run build:production && npm run deploy:kv`.
+
+**Spec changes made for this**
+- `check-content.ts` now allows `worker/` and `admin/` and scans them for dashes. `functions/` and `adapters/live.ts` stay forbidden.
+- `inquiryType` in `src/forms/schema.ts` is validated against the live program list instead of a fixed enum.
+- `Program.id` and `InquiryTypeId` are plain strings so new programs can be added.
+

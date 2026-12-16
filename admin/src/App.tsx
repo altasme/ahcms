@@ -1,0 +1,53 @@
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { api, setUnauthorizedHandler, type User } from "./api";
+import { StoreProvider } from "./store";
+import { PickerProvider } from "./media";
+import { Shell } from "./Shell";
+import { Login } from "./pages/Login";
+import { Dashboard } from "./pages/Dashboard";
+import { WebsitePage } from "./pages/Website";
+import { ProgramsPage, ProgramEditor } from "./pages/Programs";
+import { ContactPage } from "./pages/Contact";
+import { BranchesPage } from "./pages/Branches";
+import { MediaPage } from "./pages/MediaPage";
+import { HistoryPage } from "./pages/History";
+import { TeamPage } from "./pages/Team";
+import { Spinner, Modal } from "./ui";
+
+export function App() {
+  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [expired, setExpired] = useState(false);
+  useEffect(() => {
+    setUnauthorizedHandler(() => setExpired(true));
+    api.me().then((r) => setUser(r.user ?? null)).catch(() => setUser(null));
+  }, []);
+
+  if (user === undefined) return <div className="grid h-full place-items-center bg-mat text-white"><Spinner className="h-8 w-8" /></div>;
+  if (!user) return <Login onDone={setUser} />;
+
+  return (
+    <StoreProvider>
+      <PickerProvider>
+        <Shell user={user} onSignOut={async () => { await api.logout().catch(() => {}); setUser(null); }}>
+          <Routes>
+            <Route index element={<Dashboard user={user} />} />
+            <Route path="website" element={<WebsitePage />} />
+            <Route path="programs" element={<ProgramsPage />} />
+            <Route path="programs/:id" element={<ProgramEditor />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="branches" element={<BranchesPage />} />
+            <Route path="media" element={<MediaPage />} />
+            <Route path="history" element={<HistoryPage />} />
+            <Route path="team" element={<TeamPage user={user} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Shell>
+        <Modal open={expired} onClose={() => {}} title="Your session expired">
+          <p className="mb-4 text-sm text-ink-soft">For your security you were signed out. Your edits are still on this page: sign in again and press Save &amp; publish.</p>
+          <Login inline onDone={(u) => { setUser(u); setExpired(false); }} />
+        </Modal>
+      </PickerProvider>
+    </StoreProvider>
+  );
+}
