@@ -188,7 +188,7 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 ## 20. Webmail (admin, /admin/mail)
 - **What it is:** a full webmail inside the admin: folders (Inbox, Starred, Sent, Drafts, Archive, Junk, Trash), threading, search, labels, bulk actions, attachments, signatures, rich composer with autosave, reply, reply all, forward, and tracked sending with retries. Built on the public `@altasme/webmail-kit` (pinned commit in `package.json`), the same kit ClientKeeper runs.
 - **Mailbox:** `adsayao@ahmcstrainingcenter.com`, hosted at Purelymail. New mail is read by a read-only IMAP poll of the Inbox (nothing is marked read or changed on the server) every minute by a Worker cron, and the Refresh button pulls on demand. Sending goes out over `smtp.purelymail.com`. Mail sent from other apps and folders other than the Inbox are not pulled in.
-- **Storage:** D1 `ahmcs-mail` (id in `scripts/deploy-kv.mjs`) and private R2 bucket `ahmcs-mail-attachments`. Bindings `DB` and `MAIL_ATTACHMENTS` on the `ahmcs-website` Worker.
+- **Storage:** D1 `ahmcs-mail-apac` (Asia Pacific primary; id in `scripts/deploy-kv.mjs`) and private R2 bucket `ahmcs-mail-attachments`. Bindings `DB` and `MAIL_ATTACHMENTS` on the `ahmcs-website` Worker.
 - **Login:** the mailbox password is a fixed Worker secret (`MAIL_PASSWORD`, write-only in Cloudflare, never shown in the admin). The Worker copies it, encrypted (AES-GCM, key in the secret `MAIL_CREDENTIALS_KEY`), into D1 the first time it is seen, and again whenever the secret changes. Clients never enter it. To change it, redeploy with `MAIL_PASSWORD=... npm run deploy:kv`. Do not re-run the deploy with `MAIL_KEY_INIT=1`: it would replace the key and orphan the stored login. If the connection ever fails, owners see a "Fix connection" button.
 - **Access:** every owner gets the mailbox automatically. Editors see Webmail only if an owner grants them access in Mail settings.
 - **Deploy:** `npm run build:production && npm run build:worker && npm run deploy:kv`. The Worker is now bundled by esbuild (`scripts/build-worker.mjs`); the mail routes in `worker/mail/routes` are copied from the kit's reference routes and indexed by `scripts/gen-mail-routes.mjs`.
@@ -200,4 +200,9 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - **Client accounts:** they read and send from the mailbox and keep their own signatures, but cannot add mailboxes or change access. The server enforces this, not just the screens.
 - **Baguio:** the Baguio branch now links to https://www.facebook.com/AHABaguio.
 - **DMARC:** the `_dmarc` record on the domain was already a CNAME to Purelymail but was proxied by Cloudflare, so it did not resolve as a text record. It is now DNS only.
+
+## 22. Admin speed
+- The mail database moved from North America to an Asia Pacific primary (`ahmcs-mail-apac`). Every database round trip from the Philippines was slow, and a mail screen makes several. The old database `ahmcs-mail` is unused and can be deleted once you are happy.
+- Per request database work is now remembered per Worker instance (mailbox login check, user sync), and owners get mailbox access only the first time they appear, so a developer can revoke it.
+- The webmail screens load as a separate file, so the other admin pages download about 20 percent less.
 

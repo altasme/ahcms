@@ -9,7 +9,8 @@ import path from "node:path";
 const ACC = "7ff766f9140a96dfb1c6fc2fa9d65d8a";
 const NAME = "ahmcs-website";
 const KV_ID = "e952b5c46c134a3caa36635c964974e8";
-const D1_ID = "0e894897-b91e-4fd2-9e6d-d36ecfb92a83";
+// Asia Pacific primary, close to the people using the admin (the first database, in North America, was slow from the Philippines).
+const D1_ID = "f2a66d6c-2956-4c5e-9c3a-a4dd5f70a1aa";
 const R2_BUCKET = "ahmcs-mail-attachments";
 const API = `https://api.cloudflare.com/client/v4/accounts/${ACC}`;
 const JSON_H = { "content-type": "application/json" };

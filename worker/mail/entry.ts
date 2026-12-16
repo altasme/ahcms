@@ -11,16 +11,21 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 
 // The mailbox login is a fixed Worker secret (MAIL_PASSWORD). It is copied, encrypted, into D1 the first time it is seen
 // (and again if the secret changes), so nobody has to enter it and it is never shown anywhere.
+// Each D1 round trip is slow from far away, so once-per-isolate work is remembered here.
+let seeded = false;
+const knownUsers = new Set<string>();
+
 async function seedCredential(env: MailEnvFull): Promise<void> {
   const pw = env.MAIL_PASSWORD;
-  if (!pw || !env.DB || !env.MAIL_CREDENTIALS_KEY) return;
+  if (seeded || !pw || !env.DB || !env.MAIL_CREDENTIALS_KEY) return;
   const fp = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)))).slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
   const row = await env.DB.prepare(`SELECT external_ref FROM mail_account_credentials WHERE account_id = ?`).bind(ACCOUNT_ID).first<{ external_ref: string | null }>();
-  if (row && row.external_ref === fp) return;
+  if (row && row.external_ref === fp) { seeded = true; return; }
   const acct = await env.DB.prepare(`SELECT email_address FROM mail_accounts WHERE id = ?`).bind(ACCOUNT_ID).first<{ email_address: string }>();
   if (!acct) return;
   await (await accountCredentialStatement(env, { accountId: ACCOUNT_ID, username: acct.email_address, password: pw, smtpHost: "smtp.purelymail.com", smtpPort: 465, smtpSecurity: "tls", imapHost: "imap.purelymail.com", imapPort: 993, issuedBy: "worker-secret", externalRef: fp })).run();
   await env.DB.prepare(`DELETE FROM mail_sync_state WHERE account_id = ?`).bind(ACCOUNT_ID).run();
+  seeded = true;
 }
 
 export interface AdminSessionUser { username: string; role: string }
@@ -31,12 +36,17 @@ async function ensureUser(env: MailEnvFull, u: AdminSessionUser): Promise<AdminM
   // they read and send from the mailbox, but cannot add mailboxes or change who has access.
   const role = u.role === "developer" ? "owner" : "staff";
   const user: AdminMailUser = { id: u.username, role, email: `${u.username}@admin.local`, full_name: u.username };
+  const key = `${u.username}:${role}:${u.role}`;
+  if (knownUsers.has(key)) return user;
   const db = env.DB!;
   const now = new Date().toISOString();
+  // Owners and developers get the mailbox the first time they appear only, so access can still be revoked later.
+  const had = await db.prepare(`SELECT id FROM users WHERE id = ?`).bind(user.id).first();
   await db.batch([
     db.prepare(`INSERT INTO users (id, email, full_name, role, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET role = excluded.role`).bind(user.id, user.email, user.full_name, role, now),
-    ...(u.role === "developer" || u.role === "owner" ? [db.prepare(`INSERT OR IGNORE INTO mail_account_access (account_id, user_id, can_send, granted_by, created_at) VALUES (?, ?, 1, ?, ?)`).bind(ACCOUNT_ID, user.id, user.id, now)] : []),
+    ...(!had && (u.role === "developer" || u.role === "owner") ? [db.prepare(`INSERT OR IGNORE INTO mail_account_access (account_id, user_id, can_send, granted_by, created_at) VALUES (?, ?, 1, ?, ?)`).bind(ACCOUNT_ID, user.id, user.id, now)] : []),
   ]);
+  knownUsers.add(key);
   return user;
 }
 
