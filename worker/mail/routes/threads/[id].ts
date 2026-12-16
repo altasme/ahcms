@@ -17,6 +17,6 @@ export const onRequestGet = mailHandler<"id">(async ({ ctx, db, access }) => {
     .first<{ id: string; account_id: string; subject: string; message_count: number }>();
   if (!thread || !access.has(thread.account_id)) return errorResponse(404, "Conversation not found.");
   const includeFolders = context === "trash" ? null : context === "junk" ? ["inbox", "sent", "archive", "junk"] : ["inbox", "sent", "archive"];
-  const messages = await loadMessageDetails(db, [thread.account_id], { threadId: id, folders: includeFolders }, remote);
+  const messages = await loadMessageDetails(db, [thread.account_id], { threadId: id, folders: includeFolders }, remote, "/api/admin/mail/attachments");
   return jsonResponse(200, { id: thread.id, accountId: thread.account_id, subject: thread.subject, messages });
 });

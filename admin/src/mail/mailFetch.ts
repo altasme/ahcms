@@ -1,4 +1,4 @@
-// Fetch helper for the webmail screens, same shape the ported ClientKeeper components expect.
+// Fetch helper for the webmail screens, same shape the webmail components expect.
 export class ApiError extends Error {
   status: number;
   body: Record<string, unknown> | null;

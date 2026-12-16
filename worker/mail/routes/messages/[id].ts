@@ -8,7 +8,7 @@ import { mailHandler } from "../../adapter";
 export const onRequestGet = mailHandler<"id">(async ({ ctx, db, access }) => {
   const id = normalizeParam(ctx.params.id);
   const remote = new URL(ctx.request.url).searchParams.get("remoteImages") === "1";
-  const [detail] = await loadMessageDetails(db, [...access.keys()], { messageIds: [id] }, remote);
+  const [detail] = await loadMessageDetails(db, [...access.keys()], { messageIds: [id] }, remote, "/api/admin/mail/attachments");
   if (!detail) return errorResponse(404, "Message not found.");
   return jsonResponse(200, detail);
 });

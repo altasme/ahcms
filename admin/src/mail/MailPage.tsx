@@ -242,9 +242,9 @@ export default function MailPage() {
   useEffect(() => {
     const ids = identities?.map((i) => i.id) ?? [];
     const unread = ids.reduce((s, id) => s + (counts?.accounts[id]?.inbox?.unread ?? 0), 0);
-    document.title = settings?.unreadBadge && unread ? `(${unread}) Mail · ClientKeeper` : "Mail · ClientKeeper";
+    document.title = settings?.unreadBadge && unread ? `(${unread}) Webmail · AHMCS Admin` : "Webmail · AHMCS Admin";
     return () => {
-      document.title = "ClientKeeper";
+      document.title = "AHMCS Admin";
     };
   }, [counts, identities, settings?.unreadBadge]);
 
