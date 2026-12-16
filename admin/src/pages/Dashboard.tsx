@@ -117,8 +117,8 @@ export function Dashboard({ user }: { user: User }) {
         <Stat to="/contact" icon={<Phone size={18} />} value={channels} label="Ways to reach you" sub="Phones, emails and social links" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className="space-y-6 lg:col-span-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+        <div className="min-w-0 space-y-6 lg:col-span-3">
           {/* Quick actions */}
           <section>
             <h2 className="mb-3 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[.14em] text-ink-soft"><MousePointerClick size={15} />Quick actions</h2>
@@ -168,7 +168,7 @@ export function Dashboard({ user }: { user: User }) {
           </Card>
         </div>
 
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-6 lg:col-span-2">
           {/* Health */}
           <Card title="Website health" text="A quick check that nothing is missing.">
             <div className="flex items-center gap-5">

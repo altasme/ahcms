@@ -40,7 +40,7 @@ function Highlight({ text, term }: { text: string; term: string }): ReactNode {
 export default function MailMessageList(p: Props) {
   const allSelected = p.threads.length > 0 && p.threads.every((t) => p.selected.has(t.threadId));
   const selCount = p.selected.size;
-  const btn = "rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink/70 hover:bg-paper-alt hover:text-ink";
+  const btn = "min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold text-ink/70 hover:bg-paper-alt hover:text-ink";
   const pad = p.density === "compact" ? "py-1.5" : "py-3";
 
   return (

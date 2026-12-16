@@ -206,3 +206,8 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - Per request database work is now remembered per Worker instance (mailbox login check, user sync), and owners get mailbox access only the first time they appear, so a developer can revoke it.
 - The webmail screens load as a separate file, so the other admin pages download about 20 percent less.
 
+## 23. Admin on phones
+- Checked at 320, 360, 390 and 768 px wide on every admin page and the webmail: no sideways scroll, and buttons and links are at least 40 px tall on touch screens (the on/off switches add an invisible larger tap area).
+- On phones the top bar shows a short "Live" or "Unpublished" status, tabs wrap instead of scrolling out of view, and the dashboard no longer scrolls sideways.
+- On the Webmail screen the top bar shows the Webmail title only (there is nothing to publish there), and the folder list opens from a "Folders" button.
+

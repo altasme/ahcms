@@ -394,10 +394,10 @@ export default function MailPage() {
     );
 
   return (
-    <div className="flex h-[calc(100dvh-57px)] flex-col overflow-hidden bg-paper-alt">
+    <div className="flex h-[calc(100dvh-60px)] flex-col overflow-hidden bg-paper-alt">
       <header className="flex shrink-0 items-center gap-2 border-b border-ink/10 bg-white px-3 py-2">
-        <button type="button" onClick={() => setDrawer(true)} aria-label="Open mail folders" className="rounded-lg border border-ink/15 p-2 text-ink/70 md:hidden">☰</button>
-        <h1 className="shrink-0 font-display text-xl font-extrabold uppercase tracking-wide text-mat">Webmail</h1>
+        <button type="button" onClick={() => setDrawer(true)} aria-label="Open mail folders" className="min-h-[40px] shrink-0 rounded-lg border border-ink/15 px-3 text-xs font-semibold text-mat md:hidden">Folders</button>
+        <h1 className="sr-only">Webmail</h1>
         {identities.length > 0 && <MailSearchBar value={filters} onChange={(f) => setView({ ...Object.fromEntries(FILTER_KEYS.map((k) => [k, null])), ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === true ? "1" : v ? String(v) : null])), thread: null })} />}
         {conn?.canManage && (!conn.connected || conn.sync?.last_error) && <button type="button" onClick={() => setConnOpen(true)} className="ml-auto shrink-0 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-mat hover:bg-black/5">{conn.connected ? "Fix connection" : "Connect mailbox"}</button>}
       </header>

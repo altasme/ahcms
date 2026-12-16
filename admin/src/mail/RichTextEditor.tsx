@@ -112,16 +112,16 @@ export default function RichTextEditor({ value, onChange, placeholder, toolbar =
               btn.run();
               handleInput();
             }}
-            className="rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5"
+            className="min-h-[36px] min-w-[36px] rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5"
           >
             {btn.label}
           </button>
         ))}
-        <button type="button" title="Insert link" onMouseDown={(e) => e.preventDefault()} onClick={handleLink} className="rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5">
+        <button type="button" title="Insert link" onMouseDown={(e) => e.preventDefault()} onClick={handleLink} className="min-h-[36px] min-w-[36px] rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5">
           Link
         </button>
         {toolbar === "document" && (
-          <button type="button" title="Insert table" onMouseDown={(e) => e.preventDefault()} onClick={handleTable} className="rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5">
+          <button type="button" title="Insert table" onMouseDown={(e) => e.preventDefault()} onClick={handleTable} className="min-h-[36px] min-w-[36px] rounded px-2 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5">
             Table
           </button>
         )}

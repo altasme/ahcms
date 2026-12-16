@@ -110,7 +110,7 @@ export function ObjList({ path, label, help, addLabel = "Add", make, summary, ch
           return (
             <div key={i} className="overflow-hidden rounded-xl border border-[#D5DDE6] bg-[#FAFBFC]">
               <div className="flex items-center gap-2 px-3 py-2">
-                <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={isOpen} onClick={() => toggle(i)}>
+                <button type="button" className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={isOpen} onClick={() => toggle(i)}>
                   {isOpen ? <ChevronDown size={16} className="shrink-0 text-ink-soft" /> : <ChevronRight size={16} className="shrink-0 text-ink-soft" />}
                   {t !== undefined && (t ? <img src={t} alt="" className="h-9 w-12 shrink-0 rounded object-cover" /> : <span className="grid h-9 w-12 shrink-0 place-items-center rounded bg-[#E6EBF1] text-ink-soft"><ImageIcon size={16} /></span>)}
                   <span className="truncate text-sm font-semibold text-mat">{summary(item, i) || <span className="text-ink-soft">Untitled</span>}</span>

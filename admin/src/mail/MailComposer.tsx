@@ -347,7 +347,7 @@ export default function MailComposer({ draft, identities, policy, format, autosa
         <button type="button" aria-label={view === "max" ? "Exit full screen" : "Full screen"} onClick={() => setView(view === "max" ? "normal" : "max")} className="hidden rounded px-1.5 text-white/70 hover:bg-white/10 md:inline">
           {view === "max" ? "⤡" : "⤢"}
         </button>
-        <button type="button" aria-label="Save and close" onClick={close} className="rounded px-1.5 text-lg leading-none text-white/80 hover:bg-white/10">
+        <button type="button" aria-label="Save and close" onClick={close} className="min-h-[40px] min-w-[40px] rounded px-1.5 text-xl leading-none text-white/80 hover:bg-white/10">
           &times;
         </button>
       </header>
@@ -394,8 +394,8 @@ export default function MailComposer({ draft, identities, policy, format, autosa
                 ))}
               </select>
               <div className="flex shrink-0 gap-2 text-xs font-semibold text-mat">
-                {!showCc && <button type="button" onClick={() => setShowCc(true)}>Cc</button>}
-                {!showBcc && <button type="button" onClick={() => setShowBcc(true)}>Bcc</button>}
+                {!showCc && <button type="button" className="min-h-[40px] px-2" onClick={() => setShowCc(true)}>Cc</button>}
+                {!showBcc && <button type="button" className="min-h-[40px] px-2" onClick={() => setShowBcc(true)}>Bcc</button>}
               </div>
             </div>
             <RecipientInput label="To" value={fields.to} onChange={(to) => update({ to })} autoFocus={draft.composeMode === "new" || draft.composeMode === "forward"} />

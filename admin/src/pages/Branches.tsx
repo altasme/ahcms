@@ -15,7 +15,7 @@ export function BranchesPage() {
             <>
               <Text path={[...p, "name"]} label="Branch name" placeholder="Cebu" />
               <Text path={[...p, "url"]} label="Facebook page link" type="url" placeholder="https://www.facebook.com/..." />
-              {item.url && <a href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-tape"><ExternalLink size={14} />Test this link</a>}
+              {item.url && <a href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-tape"><ExternalLink size={14} />Test this link</a>}
             </>
           )}
         </ObjList>

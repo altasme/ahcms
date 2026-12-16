@@ -31,3 +31,10 @@ a { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .toast-in { animation: toast-in .2s ease-out; }
+
+/* Touch-friendly sizes on phones and tablets */
+@media (pointer: coarse), (max-width: 640px) {
+  .btn-sm { min-height: 40px; min-width: 40px; }
+  button[role="switch"] { position: relative; }
+  button[role="switch"]::after { content: ""; position: absolute; inset: -10px -6px; }
+}

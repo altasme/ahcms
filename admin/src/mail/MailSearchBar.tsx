@@ -27,7 +27,7 @@ export default function MailSearchBar({ value, onChange }: { value: ListFilters;
         {hasAny && (
           <button type="button" onClick={() => onChange({})} className="shrink-0 text-xs font-semibold text-mat">Clear</button>
         )}
-        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`shrink-0 rounded-full px-2 py-1 text-xs font-semibold ${active ? "bg-mat text-white" : "text-ink/70 hover:bg-ink/5"}`}>
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${active ? "bg-mat text-white" : "text-ink/70 hover:bg-ink/5"}`}>
           Filters
         </button>
       </form>

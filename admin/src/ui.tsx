@@ -89,7 +89,7 @@ export function PageHeader({ title, text, actions }: { title: string; text?: str
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange: (t: T) => void }) {
   return (
-    <div role="tablist" className="mb-5 flex gap-1 overflow-x-auto rounded-xl border border-[#DDE3EA] bg-white p-1">
+    <div role="tablist" className="mb-5 flex flex-wrap gap-1 rounded-xl border border-[#DDE3EA] bg-white p-1">
       {tabs.map((t) => (
         <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}
           className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition ${value === t.id ? "bg-mat text-white shadow" : "text-ink-soft hover:bg-[#F3F5F8] hover:text-mat"}`}>

@@ -80,15 +80,15 @@ export function Shell({ user, onSignOut, children }: { user: User; onSignOut: ()
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-[#DDE3EA] bg-white/95 px-4 py-2.5 backdrop-blur sm:px-6">
           <button className="btn btn-quiet !px-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
           <div className="min-w-0 flex-1">
-            {bleed ? null : !ready ? <span className="flex items-center gap-2 text-sm text-ink-soft"><Spinner />Loading your website...</span>
-              : dirty ? <span className="chip bg-amber-100 text-amber-900"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" />Unpublished changes</span>
-              : <span className="chip bg-emerald-100 text-emerald-900"><Check size={13} />{meta?.version ? `Live · v${meta.version}` : "Live · original content"}</span>}
+            {bleed ? <span className="font-display text-2xl font-extrabold uppercase tracking-wide text-mat">Webmail</span> : !ready ? <span className="flex items-center gap-2 text-sm text-ink-soft"><Spinner /><span className="hidden sm:inline">Loading your website...</span></span>
+              : dirty ? <span className="chip whitespace-nowrap bg-amber-100 text-amber-900"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" />Unpublished<span className="hidden sm:inline">&nbsp;changes</span></span>
+              : <span className="chip whitespace-nowrap bg-emerald-100 text-emerald-900"><Check size={13} />{meta?.version ? `Live · v${meta.version}` : <>Live<span className="hidden sm:inline">&nbsp;· original content</span></>}</span>}
           </div>
-          <a className="btn btn-quiet btn-sm hidden sm:inline-flex" href="/" target="_blank" rel="noopener noreferrer"><ExternalLink size={15} />View site</a>
-          {dirty && <button className="btn btn-ghost btn-sm" onClick={discard} disabled={publishing}><Undo2 size={15} /><span className="hidden sm:inline">Discard</span></button>}
-          <button className="btn btn-primary" onClick={save} disabled={!dirty || publishing || !ready} title={dirty ? "Save and publish all changes" : "Nothing to publish"}>
+          {!bleed && <a className="btn btn-quiet btn-sm hidden sm:inline-flex" href="/" target="_blank" rel="noopener noreferrer"><ExternalLink size={15} />View site</a>}
+          {!bleed && dirty && <button className="btn btn-ghost btn-sm" onClick={discard} disabled={publishing}><Undo2 size={15} /><span className="hidden sm:inline">Discard</span></button>}
+          {!bleed && <button className="btn btn-primary" onClick={save} disabled={!dirty || publishing || !ready} title={dirty ? "Save and publish all changes" : "Nothing to publish"}>
             {publishing ? <><Spinner />Publishing...</> : <><Rocket size={16} />Save &amp; publish</>}
-          </button>
+          </button>}
         </header>
         <main className={bleed ? "min-h-0 flex-1 overflow-hidden" : "flex-1 overflow-y-auto"}>{bleed ? children : <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">{children}</div>}</main>
       </div>

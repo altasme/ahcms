@@ -80,7 +80,7 @@ export default function MailSidebar(p: Props) {
       <div>
         <div className="flex items-center justify-between px-3 pb-1 pt-2">
           <span className="text-[11px] font-semibold uppercase tracking-wide text-ink/60">Labels</span>
-          <button type="button" onClick={p.onManageLabels} className="text-xs font-semibold text-mat hover:underline">Manage</button>
+          <button type="button" onClick={p.onManageLabels} className="-my-2 min-h-[40px] px-2 text-xs font-semibold text-mat hover:underline">Manage</button>
         </div>
         {p.labels.length === 0 && <p className="px-3 text-xs text-ink/60">No labels yet.</p>}
         <ul className="space-y-0.5">

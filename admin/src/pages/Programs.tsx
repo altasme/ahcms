@@ -99,7 +99,7 @@ export function ProgramEditor() {
 
   return (
     <>
-      <Link to="/programs" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-mat"><ArrowLeft size={15} />All programs</Link>
+      <Link to="/programs" className="mb-3 inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-ink-soft hover:text-mat"><ArrowLeft size={15} />All programs</Link>
       <PageHeader title={p.title || "New program"} text={p.published ? "This program is live on the website." : "This program is hidden. Turn on Show on website when it is ready."}
         actions={p.published ? <a className="btn btn-ghost btn-sm" href={`/programs/${p.slug}`} target="_blank" rel="noopener noreferrer"><ExternalLink size={15} />View page</a> : undefined} />
       <div className="space-y-6">
