@@ -106,7 +106,7 @@ function MessageItem({
     setRetrying(true);
     try {
       const r = await mailApi.retrySend(m.id);
-      props.onToast(r.status === "sent" ? "Accepted by the mail server." : r.status === "retry_scheduled" ? "Still failing; another retry is scheduled." : `Send failed: ${r.error ?? "unknown error"}`, r.status === "sent" ? "success" : "error");
+      props.onToast(r.status === "sent" ? "Mail sent successfully." : r.status === "retry_scheduled" ? "Still failing; another retry is scheduled." : `Send failed: ${r.error ?? "unknown error"}`, r.status === "sent" ? "success" : "error");
       reload();
       props.onChanged();
     } catch (err) {
@@ -181,7 +181,7 @@ function MessageItem({
           )}
         </div>
       )}
-      {m.direction === "outbound" && m.sendJob?.status === "sent" && <p className="mt-2 text-[11px] text-ink/60">Accepted by the mail server (delivery to the recipient's inbox isn't confirmed by SMTP).</p>}
+      {m.direction === "outbound" && m.sendJob?.status === "sent" && <p className="mt-2 text-[11px] text-ink/60">Sent successfully.</p>}
 
       {m.remoteImagesBlocked > 0 && !m.remoteImagesShown && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-paper-alt px-3 py-2 text-xs text-ink/70">

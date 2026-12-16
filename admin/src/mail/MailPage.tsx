@@ -306,7 +306,7 @@ export default function MailPage() {
     setComposer(null);
     const s = result?.sent;
     if (s) {
-      if (s.status === "sent") push("Message accepted by the mail server.", "success");
+      if (s.status === "sent") push("Mail sent successfully.", "success");
       else if (s.status === "retry_scheduled") push(`Couldn't send yet (${s.error ?? "temporary problem"}). It will retry automatically.`, "info");
       else if (s.status === "failed") push(`Send failed: ${s.error ?? "unknown error"}. Open it in Sent to retry.`, "error", { label: "View", run: () => setView({ folder: "sent", label: null, thread: s.threadId }) });
       else push("Message queued.", "info");
