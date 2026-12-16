@@ -399,10 +399,13 @@ export default function MailPage() {
         <button type="button" onClick={() => setDrawer(true)} aria-label="Open mail folders" className="rounded-lg border border-ink/15 p-2 text-ink/70 md:hidden">☰</button>
         <h1 className="shrink-0 font-display text-xl font-extrabold uppercase tracking-wide text-mat">Webmail</h1>
         {identities.length > 0 && <MailSearchBar value={filters} onChange={(f) => setView({ ...Object.fromEntries(FILTER_KEYS.map((k) => [k, null])), ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === true ? "1" : v ? String(v) : null])), thread: null })} />}
-        {conn && (!conn.connected || conn.sync?.last_error) && <button type="button" onClick={() => setConnOpen(true)} className="ml-auto shrink-0 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-mat hover:bg-black/5">{conn.connected ? "Fix connection" : "Connect mailbox"}</button>}
+        {conn?.canManage && (!conn.connected || conn.sync?.last_error) && <button type="button" onClick={() => setConnOpen(true)} className="ml-auto shrink-0 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-mat hover:bg-black/5">{conn.connected ? "Fix connection" : "Connect mailbox"}</button>}
       </header>
 
-      {conn && !conn.connected && (
+      {conn && !conn.connected && !conn.canManage && (
+        <div role="status" className="shrink-0 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">Webmail is being set up. Please contact your website developer to finish connecting the mailbox.</div>
+      )}
+      {conn?.canManage && !conn.connected && (
         <div role="status" className="flex shrink-0 flex-wrap items-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
           <span className="flex-1"><b>Connect {conn.address}</b> to start receiving and sending mail here.</span>
           <button type="button" onClick={() => setConnOpen(true)} className="rounded-lg bg-mat px-4 py-1.5 text-xs font-semibold text-white">Connect now</button>

@@ -269,13 +269,13 @@ export const CONTACT = {
   alternativeEmail: "ahmcstc@gmail.com",
   inquiryRecipients: ["adsayao@ahmcstc.com", "ahmcstc@gmail.com"], // prefilled mailto goes to both
   facebookUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
-  // Branches and their Facebook pages, client supplied. Central Luzon and Baguio arrived with the same link: confirm Baguio.
+  // Branches and their Facebook pages, client supplied.
   branches: [
     { name: "Cavite", url: "https://www.facebook.com/share/1Ebrzzsyg1/" },
     { name: "Central Luzon", url: "https://www.facebook.com/share/1AEecx8dbD/" },
     { name: "Northern Luzon", url: "https://www.facebook.com/share/1CzFhVqBv1/" },
     { name: "Cebu", url: "https://www.facebook.com/share/1D7GPUVNGF/" },
-    { name: "Baguio", url: "https://www.facebook.com/share/1AEecx8dbD/" },
+    { name: "Baguio", url: "https://www.facebook.com/AHABaguio" },
   ] as { name: string; url: string }[],
   messengerUrl: "https://m.me/AHMCSErvices" as null | string,
   scheduleUrl: "https://www.facebook.com/AHMCSErvices" as null | string,

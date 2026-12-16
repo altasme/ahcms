@@ -20,7 +20,7 @@ async function request<T>(method: string, path: string, body?: unknown, init?: R
   return data as T;
 }
 
-export type User = { username: string; role: "owner" | "editor"; mustChange?: boolean };
+export type User = { username: string; role: "owner" | "editor" | "developer"; mustChange?: boolean };
 export type Published = { patch: Record<string, any> | null; version: number; updatedAt: string | null; updatedBy: string | null };
 export type HistoryEntry = { id: string; at: string; by: string; note: string; version: number };
 export type AuditEntry = { at: string; by: string; action: string; detail: string };

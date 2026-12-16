@@ -3,7 +3,7 @@ import { apiFetch, ApiError } from "./mailFetch";
 import Modal from "./MailModal";
 
 export interface Connection {
-  address: string; connected: boolean; username: string | null; updatedAt: string | null; keyReady: boolean;
+  canManage: boolean; address: string; connected: boolean; username: string | null; updatedAt: string | null; keyReady: boolean;
   sync: { last_attempt: string | null; last_success: string | null; last_error: string | null } | null;
 }
 export const loadConnection = () => apiFetch<Connection>("/api/admin/mail/connection");

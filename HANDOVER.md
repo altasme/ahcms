@@ -194,3 +194,10 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - **Deploy:** `npm run build:production && npm run build:worker && npm run deploy:kv`. The Worker is now bundled by esbuild (`scripts/build-worker.mjs`); the mail routes in `worker/mail/routes` are copied from the kit's reference routes and indexed by `scripts/gen-mail-routes.mjs`.
 - **DNS:** Purelymail reports DMARC as failing for the domain. Add the DMARC record Purelymail suggests so sent mail is trusted.
 
+## 21. Developer account and mailbox controls
+- **Roles:** owner (client) and editor are unchanged. A new `developer` role (Altaventures) can do everything an owner can, and is the only role that can add mailboxes, change who has mail access, see Mail settings "Mailboxes & access" and "Security", and change the mailbox connection. Developer accounts do not appear in the Team list for client accounts.
+- **Account:** username `altaventures`, created from the Worker secrets `DEVELOPER_USER` and `DEVELOPER_BOOTSTRAP_PASSWORD` on deploy, and it must change its password at first sign in.
+- **Client accounts:** they read and send from the mailbox and keep their own signatures, but cannot add mailboxes or change access. The server enforces this, not just the screens.
+- **Baguio:** the Baguio branch now links to https://www.facebook.com/AHABaguio.
+- **DMARC:** the `_dmarc` record on the domain was already a CNAME to Purelymail but was proxied by Cloudflare, so it did not resolve as a text record. It is now DNS only.
+

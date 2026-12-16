@@ -40,6 +40,8 @@ async function hashPassword(password, saltB64) {
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: fromB64(saltB64), iterations: 100000 }, key, 256);
   return toB64(new Uint8Array(bits));
 }
+const isOwner = (role) => role === "owner" || role === "developer";
+
 async function makeUser(username, password, role) {
   const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
   return { username, role, salt, hash: await hashPassword(password, salt), createdAt: new Date().toISOString() };
@@ -51,6 +53,13 @@ async function loadUsers(env) {
   if (!users || !users.length) {
     if (!env.ADMIN_BOOTSTRAP_PASSWORD) return [];
     users = [await makeUser(env.ADMIN_USER || "admin", env.ADMIN_BOOTSTRAP_PASSWORD, "owner")];
+    await putJson(env, "users", users);
+  }
+  // The developer account (Altaventures) is created from secrets, must change its password at first sign in,
+  // and is invisible to client accounts. Developers can do everything an owner can, plus manage mailboxes.
+  const devName = String(env.DEVELOPER_USER || "").trim().toLowerCase();
+  if (devName && env.DEVELOPER_BOOTSTRAP_PASSWORD && !users.some((u) => u.username === devName)) {
+    users = [...users, { ...(await makeUser(devName, env.DEVELOPER_BOOTSTRAP_PASSWORD, "developer")), mustChange: true }];
     await putJson(env, "users", users);
   }
   return users;
@@ -224,39 +233,41 @@ async function handleApi(req, env, url, ctx) {
   // team and password
   if (path === "/api/admin/users" && method === "GET") {
     const users = await loadUsers(env);
-    return json({ users: users.map((u) => ({ username: u.username, role: u.role, createdAt: u.createdAt, mustChange: !!u.mustChange })) });
+    return json({ users: users.filter((u) => me.role === "developer" || u.role !== "developer").map((u) => ({ username: u.username, role: u.role, createdAt: u.createdAt, mustChange: !!u.mustChange })) });
   }
   if (path === "/api/admin/users" && method === "POST") {
-    if (me.role !== "owner") return json({ error: "Only the owner can add team members." }, 403);
+    if (!isOwner(me.role)) return json({ error: "Only the owner can add team members." }, 403);
     let body; try { body = await req.json(); } catch { return json({ error: "Bad request." }, 400); }
     const username = String(body.username || "").trim().toLowerCase();
     if (!/^[a-z0-9._-]{3,32}$/.test(username)) return json({ error: "Username: 3 to 32 letters, numbers, dots, hyphens." }, 422);
     if (String(body.password || "").length < 10) return json({ error: "Password must be at least 10 characters." }, 422);
     const users = await loadUsers(env);
     if (users.some((u) => u.username === username)) return json({ error: "That username is taken." }, 409);
-    users.push({ ...(await makeUser(username, body.password, body.role === "owner" ? "owner" : "editor")), mustChange: true });
+    const newRole = body.role === "developer" && me.role === "developer" ? "developer" : body.role === "owner" ? "owner" : "editor";
+    users.push({ ...(await makeUser(username, body.password, newRole)), mustChange: true });
     await putJson(env, "users", users);
     await audit(env, me.username, "Added team member", username);
     return json({ ok: true });
   }
   if (path.startsWith("/api/admin/users/") && path.endsWith("/reset") && method === "POST") {
-    if (me.role !== "owner") return json({ error: "Only the owner can reset passwords." }, 403);
+    if (!isOwner(me.role)) return json({ error: "Only the owner can reset passwords." }, 403);
     let body; try { body = await req.json(); } catch { return json({ error: "Bad request." }, 400); }
     if (String(body.password || "").length < 10) return json({ error: "Temporary password must be at least 10 characters." }, 422);
     const name = decodeURIComponent(path.slice("/api/admin/users/".length, -"/reset".length));
     const users = await loadUsers(env);
     const u = users.find((x) => x.username === name);
-    if (!u) return json({ error: "No such user." }, 404);
+    if (!u || (u.role === "developer" && me.role !== "developer")) return json({ error: "No such user." }, 404);
     const fresh = await makeUser(u.username, body.password, u.role);
     await putJson(env, "users", users.map((x) => (x.username === name ? { ...fresh, createdAt: u.createdAt, mustChange: true } : x)));
     await audit(env, me.username, "Reset password", name);
     return json({ ok: true });
   }
   if (path.startsWith("/api/admin/users/") && method === "DELETE") {
-    if (me.role !== "owner") return json({ error: "Only the owner can remove team members." }, 403);
+    if (!isOwner(me.role)) return json({ error: "Only the owner can remove team members." }, 403);
     const name = decodeURIComponent(path.slice("/api/admin/users/".length));
     if (name === me.username) return json({ error: "You cannot remove yourself." }, 409);
     const users = await loadUsers(env);
+    if (users.some((u) => u.username === name && u.role === "developer") && me.role !== "developer") return json({ error: "No such user." }, 404);
     await putJson(env, "users", users.filter((u) => u.username !== name));
     await audit(env, me.username, "Removed team member", name);
     return json({ ok: true });

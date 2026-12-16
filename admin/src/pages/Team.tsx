@@ -56,19 +56,19 @@ export function TeamPage({ user }: { user: User }) {
                 <li key={u.username} className="flex items-center gap-3 py-3">
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-mat text-sm font-bold uppercase text-white">{u.username[0]}</span>
                   <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-mat">{u.username}{u.username === user.username && <span className="ml-2 text-xs font-normal text-ink-soft">(you)</span>}</p><p className="text-xs capitalize text-ink-soft">{u.role} · added {fmtDate(u.createdAt)}{u.mustChange && <span className="chip ml-2 bg-amber-100 normal-case text-amber-900">Pending first sign in</span>}</p></div>
-                  {user.role === "owner" && <button className="btn btn-ghost btn-sm" onClick={() => setReset({ name: u.username, password: "" })}><RotateCcw size={14} />Reset password</button>}
-                  {user.role === "owner" && u.username !== user.username && <button className="btn btn-danger btn-sm" onClick={() => remove(u.username)}><Trash2 size={14} />Remove</button>}
+                  {(user.role === "owner" || user.role === "developer") && <button className="btn btn-ghost btn-sm" onClick={() => setReset({ name: u.username, password: "" })}><RotateCcw size={14} />Reset password</button>}
+                  {(user.role === "owner" || user.role === "developer") && u.username !== user.username && <button className="btn btn-danger btn-sm" onClick={() => remove(u.username)}><Trash2 size={14} />Remove</button>}
                 </li>
               ))}
             </ul>
           )}
         </Card>
-        {user.role === "owner" && (
+        {(user.role === "owner" || user.role === "developer") && (
           <Card title="Add a team member" actions={<UserPlus size={18} className="text-ink-soft" />}>
             <form onSubmit={add} className="grid gap-4 sm:grid-cols-3">
               <div><label className="label" htmlFor="nu">Username</label><input id="nu" className="input" value={nu.username} onChange={(e) => setNu({ ...nu, username: e.target.value })} required /></div>
               <div><label className="label" htmlFor="np">Temporary password</label><input id="np" type="password" autoComplete="new-password" className="input" value={nu.password} onChange={(e) => setNu({ ...nu, password: e.target.value })} minLength={10} required /><p className="help">They must replace it the first time they sign in.</p></div>
-              <div><label className="label" htmlFor="nr">Role</label><select id="nr" className="input" value={nu.role} onChange={(e) => setNu({ ...nu, role: e.target.value })}><option value="editor">Editor</option><option value="owner">Owner</option></select></div>
+              <div><label className="label" htmlFor="nr">Role</label><select id="nr" className="input" value={nu.role} onChange={(e) => setNu({ ...nu, role: e.target.value })}><option value="editor">Editor</option><option value="owner">Owner</option>{user.role === "developer" && <option value="developer">Developer</option>}</select></div>
               <div className="sm:col-span-3"><button className="btn btn-primary" disabled={busy === "add"}>{busy === "add" ? <Spinner /> : null}Add member</button></div>
             </form>
           </Card>

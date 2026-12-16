@@ -27,13 +27,15 @@ export interface AdminSessionUser { username: string; role: string }
 
 // Mirrors the admin KV user into D1 (the webmail kit expects a users table) and gives owners the mailbox.
 async function ensureUser(env: MailEnvFull, u: AdminSessionUser): Promise<AdminMailUser> {
-  const role = u.role === "owner" ? "owner" : "staff";
+  // Developers manage mailboxes and access (the kit's "owner"). Client accounts are ordinary mail users ("staff"):
+  // they read and send from the mailbox, but cannot add mailboxes or change who has access.
+  const role = u.role === "developer" ? "owner" : "staff";
   const user: AdminMailUser = { id: u.username, role, email: `${u.username}@admin.local`, full_name: u.username };
   const db = env.DB!;
   const now = new Date().toISOString();
   await db.batch([
     db.prepare(`INSERT INTO users (id, email, full_name, role, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET role = excluded.role`).bind(user.id, user.email, user.full_name, role, now),
-    ...(role === "owner" ? [db.prepare(`INSERT OR IGNORE INTO mail_account_access (account_id, user_id, can_send, granted_by, created_at) VALUES (?, ?, 1, ?, ?)`).bind(ACCOUNT_ID, user.id, user.id, now)] : []),
+    ...(u.role === "developer" || u.role === "owner" ? [db.prepare(`INSERT OR IGNORE INTO mail_account_access (account_id, user_id, can_send, granted_by, created_at) VALUES (?, ?, 1, ?, ?)`).bind(ACCOUNT_ID, user.id, user.id, now)] : []),
   ]);
   return user;
 }
@@ -46,15 +48,15 @@ export async function handleMailApi(req: Request, env: MailEnvFull, url: URL, se
 
   // Mailbox connection (owner only): the login is verified, then stored encrypted. It is never returned.
   if (sub === "/connection") {
-    if (session.role !== "owner") return json(403, { error: "Only the owner can manage the mailbox connection." });
     const acct = await env.DB.prepare(`SELECT email_address FROM mail_accounts WHERE id = ?`).bind(ACCOUNT_ID).first<{ email_address: string }>();
     if (!acct) return json(404, { error: "No mailbox is set up." });
     if (req.method === "GET") {
       const d = await describeAccountCredential(env, ACCOUNT_ID);
       const st = await env.DB.prepare(`SELECT last_attempt, last_success, last_error FROM mail_sync_state WHERE account_id = ?`).bind(ACCOUNT_ID).first();
-      return json(200, { address: acct.email_address, connected: !!d, username: d?.username ?? null, updatedAt: d?.updatedAt ?? null, keyReady: !!env.MAIL_CREDENTIALS_KEY, sync: st ?? null });
+      return json(200, { canManage: session.role === "developer", address: acct.email_address, connected: !!d, username: d?.username ?? null, updatedAt: d?.updatedAt ?? null, keyReady: !!env.MAIL_CREDENTIALS_KEY, sync: st ?? null });
     }
     if (req.method === "POST") {
+      if (session.role !== "developer") return json(403, { error: "Only the developers can change the mailbox connection." });
       if (!env.MAIL_CREDENTIALS_KEY) return json(503, { error: "The encryption key is not set on the server." });
       let body: { password?: unknown }; try { body = await req.json(); } catch { return json(400, { error: "Bad request." }); }
       const password = typeof body.password === "string" ? body.password : "";
