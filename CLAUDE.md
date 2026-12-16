@@ -15,7 +15,7 @@
 **v1.6 · 2026-12-15**: Heartsaver CPR published as a fourth program (inquiry type `heartsaver` added to the schema enum, anticipated by star C8), client course descriptions for BLS, ACLS and PALS, mission and vision supplied (star C2), second number with Viber and WhatsApp.
 **v1.7 · 2026-12-16**: Admin panel (`/admin`) built at Altaventures direction, pulling the content-editing part of Phase 2B forward. Sections 0.1, 1, 5, 16.3, 16.4 and 17 no longer forbid `worker/` and `admin/`; the inquiry endpoint (`adapters/live.ts`, Turnstile, Resend, `/api/inquiry`) is still out of scope. The inquiry type in `schema.ts` is now validated against the live program list so programs added in the admin are valid. Edits publish as a content patch applied at runtime (see HANDOVER.md section 17), not through D1 or WorkOS.
 
-**v1.8 · 2026-12-16**: Main domain is `ahmcstrainingcenter.com` (client domain on the same Cloudflare account). `SEO.siteUrl` updated; `www` and `ahmcs.altasme.com` 301 to it. The "agreed subdomain" wording in sections 1 and 7.1 is superseded.
+**v1.8 · 2026-12-16**: Main domain is `ahmcstrainingcenter.com` (client domain on the same Cloudflare account). `SEO.siteUrl` updated; `www` 301s to it and `ahmcs.altasme.com` is detached. The "agreed subdomain" wording in sections 1 and 7.1 is superseded.
 
 ---
 

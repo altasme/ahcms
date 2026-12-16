@@ -10,7 +10,7 @@
 | What it is | A fast, prerendered, 9-page public website that turns healthcare professionals and institutions into training inquiries |
 | Courses | BLS, ACLS, PALS, Heartsaver CPR (NRP built but hidden until authorization is confirmed) |
 | Conversion paths | Inquiry form (prefilled email to both AHMCS inboxes, or Messenger), Call, Message on Facebook |
-| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcstrainingcenter.com` (www and the old subdomain forward to it), HTTPS, no server code, no database, no secrets |
+| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcstrainingcenter.com` (www forwards to it), HTTPS, no server code, no database, no secrets |
 | Quality checks | Lighthouse (local, mobile): accessibility 100, best practices 100, SEO 100, performance 95 to 100. axe-core (WCAG 2.2 AA rules): 0 violations on all 10 routes at 1440px and 390px |
 | Content owner | `src/content/site.ts` is the single file to edit for all copy, courses, photos, contact details, legal text and SEO |
 
@@ -30,7 +30,7 @@
 - `npm run check:launch` verifies the launch gates; `npm run deploy:production` runs it first.
 - Environment: production `VITE_FORMS_MODE=handoff`; preview builds use `VITE_FORMS_MODE=preview`. No secrets exist.
 - **Current deployment (deviation, see section 9):** production is served by Worker `ahmcs-website` from a Workers KV namespace (`ahmcs-website-assets`) because the standard assets upload was rejected from the build environment. **Recommended at handover:** from a normal machine run `wrangler login` then `npm run deploy:production`, or connect Workers Builds to the repo (build command `npm run build:production`, deploy command `npx wrangler deploy --name ahmcs-website`). Then delete the KV namespace.
-- Custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com` are attached to the Worker; `ahmcs.altasme.com` stays attached only to forward to the main domain. Changes reach the domain a few minutes after upload.
+- Custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com` are attached to the Worker; `ahmcs.altasme.com` was detached from the Worker at the client's request. Changes reach the domain a few minutes after upload.
 
 ## 3. Where to edit content
 - Copy, programs, gallery, contact details, legal text, SEO: `src/content/site.ts`.
@@ -57,7 +57,7 @@
 | ADMIN_ENABLED | absent | true | /admin | Auth app and admin emails |
 | INQUIRY_STORE | absent | d1 | Stored inquiries | Retention decision, privacy update |
 | ANNOUNCEMENTS_ENABLED | false | true | Announcements and upcoming courses | VISTA build |
-| SEO.siteUrl | ahmcstrainingcenter.com (done) | n/a | Canonicals, sitemap, 301 from www and the old subdomain | n/a |
+| SEO.siteUrl | ahmcstrainingcenter.com (done) | n/a | Canonicals, sitemap, 301 from www | n/a |
 
 ## 6. Launch-integrity status
 - [x] Logo received; red token matched to it (#C00000)
@@ -181,7 +181,7 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 
 ## 19. Main domain
 - The public address is now `https://ahmcstrainingcenter.com`. `SEO.siteUrl` was changed, so canonicals, the sitemap, `robots.txt`, structured data and the share image links all use it.
-- `www.ahmcstrainingcenter.com` and `ahmcs.altasme.com` answer with a 301 to the same path on the main domain (`CANONICAL_REDIRECT_HOSTS` in `worker/index.js`). The `workers.dev` address is not redirected.
+- `www.ahmcstrainingcenter.com` answers with a 301 to the same path on the main domain (`CANONICAL_REDIRECT_HOSTS` in `worker/index.js`). `ahmcs.altasme.com` was removed, so old links to it no longer work. The `workers.dev` address is not redirected.
 - The inquiry email addresses (`@ahmcstc.com` and Gmail) are untouched, and no DNS or mail records on the new zone were changed.
 - After the move, re-scrape the home page in Facebook's Sharing Debugger and add the new domain in Google Search Console.
 

@@ -4,7 +4,7 @@
 
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "application/javascript; charset=utf-8", json: "application/json", png: "image/png", webp: "image/webp", xml: "application/xml", txt: "text/plain; charset=utf-8", svg: "image/svg+xml", ico: "image/x-icon", woff2: "font/woff2" };
 const CANONICAL_HOST = "ahmcstrainingcenter.com";
-const CANONICAL_REDIRECT_HOSTS = new Set(["www.ahmcstrainingcenter.com", "ahmcs.altasme.com"]);
+const CANONICAL_REDIRECT_HOSTS = new Set(["www.ahmcstrainingcenter.com"]);
 const SEC = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY", "Permissions-Policy": "camera=(), microphone=(), geolocation=()" };
 const enc = new TextEncoder();
 const SESSION_HOURS = 12;
@@ -358,7 +358,7 @@ async function handlePublic(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    // One public address: the www form and the old Altaventures subdomain forward to the main domain, path for path.
+    // One public address: the www form forwards to the main domain, path for path.
     if (CANONICAL_REDIRECT_HOSTS.has(url.hostname)) return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
     try {
       if (url.pathname.startsWith("/api/admin/")) return await handleApi(req, env, url);
