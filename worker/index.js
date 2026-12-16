@@ -1,6 +1,7 @@
 // AHMCS website Worker: serves the prerendered site from KV, injects published content edits,
-// and runs the admin API under /api/admin/*. Plain ES module, no build step.
-// Bindings: SITE_KV (KV namespace). Secrets: SESSION_SECRET, ADMIN_USER, ADMIN_BOOTSTRAP_PASSWORD.
+// and runs the admin API under /api/admin/*. Bundled with esbuild (npm run build:worker) because the webmail needs the kit.
+// Bindings: SITE_KV (KV), DB (D1), MAIL_ATTACHMENTS (R2). Secrets: SESSION_SECRET, ADMIN_USER, ADMIN_BOOTSTRAP_PASSWORD, MAIL_CREDENTIALS_KEY.
+import { handleMailApi, runMailCron } from "./mail/entry.ts";
 
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "application/javascript; charset=utf-8", json: "application/json", png: "image/png", webp: "image/webp", xml: "application/xml", txt: "text/plain; charset=utf-8", svg: "image/svg+xml", ico: "image/x-icon", woff2: "font/woff2" };
 const CANONICAL_HOST = "ahmcstrainingcenter.com";
@@ -122,7 +123,7 @@ function validatePatch(patch) {
 }
 
 // ---------- admin API ----------
-async function handleApi(req, env, url) {
+async function handleApi(req, env, url, ctx) {
   const path = url.pathname;
   const method = req.method;
   const mutating = method !== "GET" && method !== "HEAD";
@@ -156,6 +157,9 @@ async function handleApi(req, env, url) {
   if (!me) return json({ error: "Please sign in." }, 401);
   // A temporary password must be replaced before anything else is allowed.
   if (me.mustChange && path !== "/api/admin/password") return json({ error: "Set a new password to continue.", mustChange: true }, 403);
+
+  // webmail (all of /api/admin/mail/*), after sign in and the first-login password change
+  if (path.startsWith("/api/admin/mail/")) return handleMailApi(req, env, url, { username: me.username, role: me.role }, (p) => ctx.waitUntil(p));
 
   // content
   if (path === "/api/admin/content" && method === "GET") {
@@ -356,12 +360,15 @@ async function handlePublic(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(runMailCron(env));
+  },
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // One public address: the www form forwards to the main domain, path for path.
     if (CANONICAL_REDIRECT_HOSTS.has(url.hostname)) return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
     try {
-      if (url.pathname.startsWith("/api/admin/")) return await handleApi(req, env, url);
+      if (url.pathname.startsWith("/api/admin/")) return await handleApi(req, env, url, ctx);
       return await handlePublic(req, env, url);
     } catch (err) {
       console.error("worker error", err && err.message);

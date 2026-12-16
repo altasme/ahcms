@@ -13,6 +13,7 @@ import { BranchesPage } from "./pages/Branches";
 import { MediaPage } from "./pages/MediaPage";
 import { HistoryPage } from "./pages/History";
 import { TeamPage } from "./pages/Team";
+import MailPage from "./mail/MailPage";
 import { SetPassword } from "./pages/SetPassword";
 import { Spinner, Modal } from "./ui";
 
@@ -40,6 +41,7 @@ export function App() {
             <Route path="programs/:id" element={<ProgramEditor />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="branches" element={<BranchesPage />} />
+            <Route path="mail" element={<MailPage />} />
             <Route path="media" element={<MediaPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="team" element={<TeamPage user={user} />} />

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Globe, GraduationCap, Phone, MapPin, Images, History, Users, LogOut, ExternalLink, Menu, X, Rocket, Undo2, AlertTriangle, Check } from "lucide-react";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
+import { Mail, LayoutDashboard, Globe, GraduationCap, Phone, MapPin, Images, History, Users, LogOut, ExternalLink, Menu, X, Rocket, Undo2, AlertTriangle, Check } from "lucide-react";
 import { useStore } from "./store";
 import { Modal, Spinner, useToast } from "./ui";
 import type { User } from "./api";
@@ -13,6 +13,7 @@ const NAV = [
     { to: "/contact", label: "Contact details", icon: Phone },
     { to: "/branches", label: "Branches", icon: MapPin },
   ] },
+  { group: "Communication", items: [{ to: "/mail", label: "Webmail", icon: Mail }] },
   { group: "Library", items: [{ to: "/media", label: "Media library", icon: Images }] },
   { group: "System", items: [
     { to: "/history", label: "History", icon: History },
@@ -27,6 +28,7 @@ export function Shell({ user, onSignOut, children }: { user: User; onSignOut: ()
   const { dirty, publishing, publish, discard, issues, undo, ready, meta } = useStore();
   const toast = useToast();
   const nav = useNavigate();
+  const bleed = useLocation().pathname.startsWith("/mail");
   const [showIssues, setShowIssues] = useState(false);
 
   const save = async () => {
@@ -88,7 +90,7 @@ export function Shell({ user, onSignOut, children }: { user: User; onSignOut: ()
             {publishing ? <><Spinner />Publishing...</> : <><Rocket size={16} />Save &amp; publish</>}
           </button>
         </header>
-        <main className="flex-1 overflow-y-auto"><div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">{children}</div></main>
+        <main className={bleed ? "min-h-0 flex-1 overflow-hidden" : "flex-1 overflow-y-auto"}>{bleed ? children : <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">{children}</div>}</main>
       </div>
       <Modal open={showIssues} onClose={() => setShowIssues(false)} title="A few things to fix first"
         footer={<button className="btn btn-navy" onClick={() => setShowIssues(false)}>Got it</button>}>

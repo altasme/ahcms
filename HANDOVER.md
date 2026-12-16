@@ -185,3 +185,12 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - The inquiry email addresses (`@ahmcstc.com` and Gmail) are untouched, and no DNS or mail records on the new zone were changed.
 - After the move, re-scrape the home page in Facebook's Sharing Debugger and add the new domain in Google Search Console.
 
+## 20. Webmail (admin, /admin/mail)
+- **What it is:** a full webmail inside the admin: folders (Inbox, Starred, Sent, Drafts, Archive, Junk, Trash), threading, search, labels, bulk actions, attachments, signatures, rich composer with autosave, reply, reply all, forward, and tracked sending with retries. Built on the public `@altasme/webmail-kit` (pinned commit in `package.json`), the same kit ClientKeeper runs.
+- **Mailbox:** `adsayao@ahmcstrainingcenter.com`, hosted at Purelymail. New mail is read by a read-only IMAP poll of the Inbox (nothing is marked read or changed on the server) every minute by a Worker cron, and the Refresh button pulls on demand. Sending goes out over `smtp.purelymail.com`. Mail sent from other apps and folders other than the Inbox are not pulled in.
+- **Storage:** D1 `ahmcs-mail` (id in `scripts/deploy-kv.mjs`) and private R2 bucket `ahmcs-mail-attachments`. Bindings `DB` and `MAIL_ATTACHMENTS` on the `ahmcs-website` Worker.
+- **Login:** the owner enters the mailbox password once under Webmail, Connect mailbox. It is checked with the mail server, then stored encrypted (AES-GCM, key in the Worker secret `MAIL_CREDENTIALS_KEY`) and never shown again. Do not re-run the deploy with `MAIL_KEY_INIT=1`: it would replace the key and orphan the stored login.
+- **Access:** every owner gets the mailbox automatically. Editors see Webmail only if an owner grants them access in Mail settings.
+- **Deploy:** `npm run build:production && npm run build:worker && npm run deploy:kv`. The Worker is now bundled by esbuild (`scripts/build-worker.mjs`); the mail routes in `worker/mail/routes` are copied from the kit's reference routes and indexed by `scripts/gen-mail-routes.mjs`.
+- **DNS:** Purelymail reports DMARC as failing for the domain. Add the DMARC record Purelymail suggests so sent mail is trusted.
+

@@ -17,6 +17,8 @@
 
 **v1.8 · 2026-12-16**: Main domain is `ahmcstrainingcenter.com` (client domain on the same Cloudflare account). `SEO.siteUrl` updated; `www` 301s to it and `ahmcs.altasme.com` is detached. The "agreed subdomain" wording in sections 1 and 7.1 is superseded.
 
+**v1.9 · 2026-12-16**: Webmail added to the admin (`/admin/mail`) at Altaventures direction, built on `@altasme/webmail-kit`. Mail for `adsayao@ahmcstrainingcenter.com` (Purelymail) is read over IMAP and sent over SMTP by the Worker, stored in D1 `ahmcs-mail` and R2 `ahmcs-mail-attachments`. This is separate from the website inquiry form, which is unchanged (still handoff, no endpoint, no Resend).
+
 ---
 
 ## 0. Prime directives
