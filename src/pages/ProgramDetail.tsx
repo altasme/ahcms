@@ -55,7 +55,7 @@ export default function ProgramDetail() {
         </div>
       </section>
       <section className="section bg-gray-light">
-        <div className="wrap"><h2>{PROGRAM_PAGE.learn}</h2><div className="mt-6"><LearningAreas items={p.learningAreas} /></div></div>
+        <div className="wrap"><h2 data-reveal="up">{PROGRAM_PAGE.learn}</h2><p data-reveal="up" className="mt-4 max-w-2xl text-ink-soft">{PROGRAM_PAGE.learnIntro}</p><div className="mt-8"><LearningAreas items={p.learningAreas} details={p.learningDetails} /></div></div>
       </section>
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">

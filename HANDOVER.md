@@ -126,3 +126,6 @@ Source: `AHMCS_Training_Center_Profile.pptx` plus the client's course descriptio
 ## 14. Regional Facebook pages
 Cavite, Central Luzon, Northern Luzon, Cebu and Baguio pages are listed in `CONTACT.regionalPages` (`site.ts`) and shown as "Find your regional page" on Contact, with a footer link. The Central Luzon and Baguio links the client sent are identical, so confirm the Baguio link.
 
+## 15. "What you will learn" write-ups
+Each program page now lists its learning areas as numbered rows with a one-line write-up (`learningDetails` in `site.ts`, optional per program). The write-ups describe the content of the AHA course in general terms (for example BLS compression rate and depth, ACLS rhythm recognition, the PALS assessment triangle). They are not claims about durations, fees, pass rates or AHMCS-specific facts. Needs client approval at the review call (star G9), in particular the Heartsaver CPR items (adult, child and infant CPR, AED, choking), which should match the version of the course AHMCS actually teaches.
+

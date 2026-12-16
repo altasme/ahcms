@@ -50,6 +50,7 @@ export type Program = {
   heroIntro: string;
   overview: string[];
   learningAreas: string[];
+  learningDetails?: { title: string; text: string }[];   // optional write-up per area, shown on the program page
   facts: {
     intendedParticipants: string | null;
     prerequisites: string | null;
@@ -78,6 +79,14 @@ export const PROGRAMS: Program[] = [
     heroIntro: "The first minutes of a cardiac arrest matter. In BLS you practice the skills that keep blood moving until advanced help arrives.",
     overview: ["The American Heart Association's Basic Life Support course trains participants to promptly recognize several life-threatening emergencies, give high-quality chest compressions, deliver appropriate ventilations, and provide early use of an AED.", "You will not just watch. You perform each skill yourself, with an instructor guiding you."],
     learningAreas: ["CPR", "AED use", "Emergency response", "Practical skills development"],
+    learningDetails: [
+      { title: "High-quality CPR", text: "Practice chest compressions at 100 to 120 per minute and at least 5 cm deep for adults, with full chest recoil and few interruptions." },
+      { title: "The chain of survival", text: "Recognize cardiac arrest quickly, call for help, and start CPR without delay." },
+      { title: "AED use", text: "Use an automated external defibrillator on adults, children, and infants, and fit its steps into your CPR." },
+      { title: "Rescue breaths", text: "Give breaths with a barrier device and a bag-mask, on your own and as a two-person team." },
+      { title: "Choking relief", text: "Recognize and relieve choking in adults, children, and infants." },
+      { title: "Team response", text: "Work as part of a resuscitation team, with clear roles and coaching on CPR quality." },
+    ],
     facts: { ...nullFacts },
     image: img("p02", 2048, 1536, "Participants practicing chest compressions on adult manikins during a BLS course"),
     icon: "heart-pulse", inquiryType: "bls",
@@ -93,6 +102,15 @@ export const PROGRAMS: Program[] = [
     heroIntro: "ACLS builds on your BLS skills so you can lead or support the response when a cardiovascular emergency gets serious.",
     overview: ["The ACLS course builds on the foundation of lifesaving BLS skills, with emphasis on high-quality CPR. ACLS students should be able to demonstrate proficiency in providing BLS care, including prioritizing chest compressions and integrating use of an AED, recognize and manage respiratory arrest, and recognize and manage cardiac arrest until termination of resuscitation or transfer of care, including post-cardiac arrest care.", "The focus is the team: who does what, and how you communicate it while a resuscitation is happening."],
     learningAreas: ["Advanced cardiovascular emergency response", "Resuscitation", "Teamwork and communication"],
+    learningDetails: [
+      { title: "BLS first", text: "Show high-quality BLS, with chest compressions prioritized and the AED integrated into care." },
+      { title: "Rhythm recognition", text: "Read cardiac rhythms and decide how to treat them, including shockable and non-shockable arrest rhythms." },
+      { title: "Cardiac arrest care", text: "Work through the cardiac arrest algorithm, including defibrillation and medication steps, until circulation returns or care is transferred." },
+      { title: "Unstable slow and fast rhythms", text: "Recognize and manage bradycardia and tachycardia in a patient who is becoming unstable." },
+      { title: "Acute coronary syndromes and stroke", text: "Recognize these emergencies early and start the right first steps of care." },
+      { title: "Airway and post-cardiac arrest care", text: "Support the airway and breathing, manage respiratory arrest, and care for the patient after circulation returns." },
+      { title: "Team leadership", text: "Lead or take part in a resuscitation team with defined roles and closed-loop communication." },
+    ],
     facts: { ...nullFacts },
     image: img("p16", 1440, 1080, "Instructor demonstrating a monitor and defibrillator beside a resuscitation algorithm poster"),
     icon: "activity", inquiryType: "acls",
@@ -108,6 +126,15 @@ export const PROGRAMS: Program[] = [
     heroIntro: "Children are not small adults. PALS gives you a systematic way to spot trouble early and act on it.",
     overview: ["PALS teaches a systematic approach to assessing seriously ill or injured children. You will practice recognizing and managing respiratory emergencies, shock, arrhythmias, and cardiopulmonary arrest.", "You train as a team, so each member knows their role when it counts."],
     learningAreas: ["Pediatric assessment", "Respiratory emergencies", "Shock", "Arrhythmias", "Cardiopulmonary arrest", "Post-cardiac arrest care", "Team dynamics and communication"],
+    learningDetails: [
+      { title: "Pediatric assessment", text: "Use a structured approach to evaluate, identify, and intervene, starting with the pediatric assessment triangle: appearance, work of breathing, and circulation." },
+      { title: "Respiratory emergencies", text: "Recognize respiratory distress and respiratory failure, and manage the airway and oxygen delivery." },
+      { title: "Shock", text: "Recognize shock in infants and children and begin treatment suited to its type." },
+      { title: "Arrhythmias", text: "Recognize and treat unstable slow and fast heart rhythms in children." },
+      { title: "Cardiopulmonary arrest", text: "Perform high-quality CPR for infants and children and follow the pediatric cardiac arrest algorithm." },
+      { title: "Post-cardiac arrest care", text: "Stabilize and monitor a child after circulation returns." },
+      { title: "Team dynamics", text: "Work as a resuscitation team with clear roles and communication." },
+    ],
     facts: { ...nullFacts, intendedParticipants: "Healthcare providers who respond to emergencies in infants and children, and personnel in emergency response, emergency medicine, intensive care, and critical care units." },
     image: img("p13", 1080, 1440, "Participants practicing infant resuscitation skills on manikins at a training table"),
     icon: "baby", inquiryType: "pals",
@@ -123,6 +150,13 @@ export const PROGRAMS: Program[] = [
     heroIntro: "Anyone can be the first to act in an emergency. Heartsaver CPR gets you ready, whatever your job and wherever you are.",
     overview: ["The Heartsaver CPR course is for anyone with little or no medical training who needs a course completion card for their job, regulatory (for example, OSHS), or other requirements, or anyone who wants to be prepared for an emergency in any setting.", "You will not just watch. You practice each skill yourself, with an instructor guiding you."],
     learningAreas: ["CPR", "Emergency preparedness", "Practical skills development"],
+    learningDetails: [
+      { title: "CPR for every age", text: "Learn the steps of CPR for adults, children, and infants, and practice them on manikins." },
+      { title: "Using an AED", text: "Learn when and how to use an automated external defibrillator and follow its prompts." },
+      { title: "Choking relief", text: "Learn what to do when an adult, child, or infant is choking." },
+      { title: "Emergency preparedness", text: "Know when and how to call for help, and what to do until it arrives." },
+      { title: "Hands-on practice", text: "Practice each skill yourself, with an instructor guiding you." },
+    ],
     facts: { ...nullFacts, intendedParticipants: "Anyone with little or no medical training, in any workplace or setting." },
     image: img("p20", 1672, 941, "Participants practicing chest compressions on manikins during a training session in a hall"),
     icon: "heart-pulse", inquiryType: "heartsaver",
@@ -367,6 +401,7 @@ export const PROGRAM_PAGE = {
   explore: "Explore",
   overview: "Overview",
   learn: "What you will learn",
+  learnIntro: "Each part of the course is practiced, not just explained. Course content follows American Heart Association materials.",
   details: "Course details",
   factLabels: {
     intendedParticipants: "Intended participants", prerequisites: "Prerequisites", format: "Format",
