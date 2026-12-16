@@ -80,7 +80,7 @@ export function Shell({ user, onSignOut, children }: { user: User; onSignOut: ()
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-[#DDE3EA] bg-white/95 px-4 py-2.5 backdrop-blur sm:px-6">
           <button className="btn btn-quiet !px-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
           <div className="min-w-0 flex-1">
-            {!ready ? <span className="flex items-center gap-2 text-sm text-ink-soft"><Spinner />Loading your website...</span>
+            {bleed ? null : !ready ? <span className="flex items-center gap-2 text-sm text-ink-soft"><Spinner />Loading your website...</span>
               : dirty ? <span className="chip bg-amber-100 text-amber-900"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" />Unpublished changes</span>
               : <span className="chip bg-emerald-100 text-emerald-900"><Check size={13} />{meta?.version ? `Live · v${meta.version}` : "Live · original content"}</span>}
           </div>
