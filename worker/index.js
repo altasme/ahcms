@@ -377,7 +377,8 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // One public address: the www form forwards to the main domain, path for path.
-    if (CANONICAL_REDIRECT_HOSTS.has(url.hostname)) return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
+    // Share images are served directly on www as well, so link previews work from either address.
+    if (CANONICAL_REDIRECT_HOSTS.has(url.hostname) && !url.pathname.startsWith("/og/")) return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
     try {
       if (url.pathname.startsWith("/api/admin/")) return await handleApi(req, env, url, ctx);
       return await handlePublic(req, env, url);

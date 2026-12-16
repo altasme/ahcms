@@ -224,3 +224,5 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - Upgrade opens a pop-up with the Altaventures WhatsApp and Viber number +63 921 283 6683, a WhatsApp button with the chosen upgrade already written in the message, a Viber button and Copy number.
 - To change a price, the renewal date, the plan lines or the contact number, edit the `ACCOUNT` constant at the top of `admin/src/pages/Account.tsx`, then rebuild and deploy (section 2). The page is visible to every admin user.
 - Checked in Chromium at 1440, 390 and 320 px: no sideways scroll, no console errors, pop-up and WhatsApp link work. Viber opening depends on the Viber app being installed on the device.
+- Share image: `/og/default.png` is served directly on both `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com` (every other path on www still 301s to the main domain). Pages declare the apex image URL in their share tags.
+
