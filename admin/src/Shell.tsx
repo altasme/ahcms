@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
-import { Mail, LayoutDashboard, Globe, GraduationCap, Phone, MapPin, Images, History, Users, LogOut, ExternalLink, Menu, X, Rocket, Undo2, AlertTriangle, Check } from "lucide-react";
+import { Mail, LayoutDashboard, Globe, GraduationCap, Phone, MapPin, Images, History, Users, BadgeCheck, LogOut, ExternalLink, Menu, X, Rocket, Undo2, AlertTriangle, Check } from "lucide-react";
 import { useStore } from "./store";
 import { Modal, Spinner, useToast } from "./ui";
 import type { User } from "./api";
@@ -18,6 +18,7 @@ const NAV = [
   { group: "System", items: [
     { to: "/history", label: "History", icon: History },
     { to: "/team", label: "Team & account", icon: Users },
+    { to: "/account", label: "Account", icon: BadgeCheck },
   ] },
 ];
 

@@ -1,7 +1,7 @@
 # HANDOVER: AHMCS Training Center, Phase 1 (Front-End Website)
 
 **Built by:** Altaventures Business Development Services
-**Handover date:** 2026-12-14 · **Spec version built:** v1.3 (CLAUDE.md)
+**Handover date:** 2026-12-16 · **Spec version built:** v1.10 (CLAUDE.md)
 **Live URL:** https://ahmcstrainingcenter.com (also https://ahmcs-website.vanamaranto1.workers.dev) · **Repo:** altasme/ahcms, branch `claude/trusting-archimedes-ipg29z`
 
 ## 0. At a glance
@@ -10,7 +10,8 @@
 | What it is | A fast, prerendered, 9-page public website that turns healthcare professionals and institutions into training inquiries |
 | Courses | BLS, ACLS, PALS, Heartsaver CPR (NRP built but hidden until authorization is confirmed) |
 | Conversion paths | Inquiry form (prefilled email to both AHMCS inboxes, or Messenger), Call, Message on Facebook |
-| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcstrainingcenter.com` (www forwards to it), HTTPS, no server code, no database, no secrets |
+| Hosting | Cloudflare Worker `ahmcs-website`, custom domain `ahmcstrainingcenter.com` (www forwards to it), HTTPS. The public pages are static; the Worker also runs the admin and webmail (D1 database, R2 bucket, Worker secrets) |
+| Admin | `/admin`: edit website, programs, contact details, branches and photos, one-click publish, history and undo, team accounts, Account (plan and upgrades), Webmail for `adsayao@ahmcstrainingcenter.com` |
 | Quality checks | Lighthouse (local, mobile): accessibility 100, best practices 100, SEO 100, performance 95 to 100. axe-core (WCAG 2.2 AA rules): 0 violations on all 10 routes at 1440px and 390px |
 | Content owner | `src/content/site.ts` is the single file to edit for all copy, courses, photos, contact details, legal text and SEO |
 
@@ -28,7 +29,8 @@
 ## 2. Run and deploy
 - Install `npm install` · Dev `npm run dev` · Production build `npm run build:production` (runs the content guard, prerender, then sitemap, robots and head polish).
 - `npm run check:launch` verifies the launch gates; `npm run deploy:production` runs it first.
-- Environment: production `VITE_FORMS_MODE=handoff`; preview builds use `VITE_FORMS_MODE=preview`. No secrets exist.
+- Environment: production `VITE_FORMS_MODE=handoff`; preview builds use `VITE_FORMS_MODE=preview`. The public build holds no secrets; the Worker secrets are listed in section 8.
+- Deploy the live site and admin: `npm run build:production && npm run build:worker && npm run deploy:kv` (needs the Cloudflare credential; see section 17 and section 20). Never set `MAIL_KEY_INIT=1` again.
 - **Current deployment (deviation, see section 9):** production is served by Worker `ahmcs-website` from a Workers KV namespace (`ahmcs-website-assets`) because the standard assets upload was rejected from the build environment. **Recommended at handover:** from a normal machine run `wrangler login` then `npm run deploy:production`, or connect Workers Builds to the repo (build command `npm run build:production`, deploy command `npx wrangler deploy --name ahmcs-website`). Then delete the KV namespace.
 - Custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com` are attached to the Worker; `ahmcs.altasme.com` was detached from the Worker at the client's request. Changes reach the domain a few minutes after upload.
 
@@ -54,7 +56,7 @@
 | VITE_FORMS_MODE | handoff | live | Automatic sending (Phase 2A) | `worker/inquiry.ts`, `adapters/live.ts`, Turnstile, Resend, inbox decision |
 | INQUIRY_ENABLED | absent | true | /api/inquiry | Phase 2A built and tested |
 | CONTENT_SOURCE | static | store | Admin-managed content | content store seeded from `site.ts` |
-| ADMIN_ENABLED | absent | true | /admin | Auth app and admin emails |
+| ADMIN_ENABLED | absent | n/a | /admin | **Built (v1.7)**, see sections 17 to 23 |
 | INQUIRY_STORE | absent | d1 | Stored inquiries | Retention decision, privacy update |
 | ANNOUNCEMENTS_ENABLED | false | true | Announcements and upcoming courses | VISTA build |
 | SEO.siteUrl | ahmcstrainingcenter.com (done) | n/a | Canonicals, sitemap, 301 from www | n/a |
@@ -83,6 +85,10 @@
 ## 8. Accounts and infrastructure (pointers, never secrets)
 - Cloudflare account owner: Altaventures. Worker `ahmcs-website` (production), custom domains `ahmcstrainingcenter.com` and `www.ahmcstrainingcenter.com`, KV namespace `ahmcs-website-assets`.
 - Repo: altasme/ahcms. Images are served from the Worker (no Cloudinary account was supplied).
+- Worker bindings: KV `SITE_KV`; D1 `ahmcs-mail-apac` (Asia Pacific, binding `DB`); R2 `ahmcs-mail-attachments` (binding `MAIL_ATTACHMENTS`); cron every minute for mail sync and send retries. The old D1 `ahmcs-mail` (North America) is unused and safe to delete.
+- Worker secrets (values are never in the repo or docs): `SESSION_SECRET`, `ADMIN_USER`, `ADMIN_BOOTSTRAP_PASSWORD`, `DEVELOPER_USER`, `DEVELOPER_BOOTSTRAP_PASSWORD`, `MAIL_CREDENTIALS_KEY`, `MAIL_PASSWORD`.
+- Admin logins: client `admin` (owner) and Altaventures `altaventures` (developer). Both are forced to choose their own password at first sign in. Developers alone manage the mailbox connection.
+- Mail host: Purelymail, mailbox `adsayao@ahmcstrainingcenter.com`. Keep the Purelymail account and its API key with Altaventures.
 - "Website by ALTAVENTURES" in the footer links to https://www.altasme.com.
 
 ## 9. Known limitations and conflicts noted
@@ -93,7 +99,7 @@
 - Spec conflict: visual system. CLAUDE.md section 6 (palette, type, eyebrow and card patterns) is superseded by the redesign (v1.3). Content, routes, form behavior and launch-integrity rules are unchanged. The old utility bar above the navigation was removed at Altaventures' direction.
 - Spec conflict: CTA labels "Contact Our Team", "Learn More About AHMCS" and "Message on Facebook" became "Talk to Our Team", "Meet AHMCS" and "Message Us on Facebook" in the copy rewrite.
 - A Facebook recommendation screenshot ("World Class Trainings, Experienced Instructors...") was supplied. It is not used: testimonials need written permission and the wording contains banned claims.
-- Not yet done: real-device handoff tests, screen-reader pass (VoiceOver or NVDA), Facebook Sharing Debugger and Rich Results checks, Cloudflare Web Analytics enablement check, Impeccable independent finish review and DESIGN.md.
+- Not yet done: a real test send from Webmail (SMTP), real-device handoff tests, screen-reader pass (VoiceOver or NVDA), Facebook Sharing Debugger and Rich Results checks, Cloudflare Web Analytics enablement check, Impeccable independent finish review and DESIGN.md.
 - Justified banned-word hits: none in site copy; "AHMCS Training Center" is the business name.
 
 ## 10. Recommended next steps (plain language for AHMCS)
@@ -101,8 +107,9 @@
 2. Send us the names you are happy to publish (institutions you have trained, instructor profiles with consent). Your track record figures are already on the site; named institutions would add the next layer of proof.
 3. Confirm the NRP authorization when you have it, and we will switch the NRP page on in minutes.
 4. Course details (duration, requirements, fees) appear on each course page as soon as you send them.
-5. Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send. This is the remaining CORE item.
-6. VISTA: your own domain, and an admin panel to post schedules and update courses yourselves.
+5. Sign in at https://ahmcstrainingcenter.com/admin, choose your own password, and try one edit and Save & publish.
+6. Automatic inquiry sending (Phase 2A): visitors get an instant confirmation and nothing depends on them pressing Send. This is the remaining CORE item, and it is listed under Account upgrades as Automated Email Notifications.
+7. News & Announcement Management (post schedules yourselves) and an extra inbox are available as upgrades from the Account page in the admin.
 
 ## 11. Visual system and motion
 - Fonts: Big Shoulders Display (H1, course letters, numerals, closing statement) and Public Sans (everything else), self-hosted. Palette: mat navy #0E2744, floor #ECEFF2, tape red #C00000, ink #0B1B2B. 2px corners, no gradients except photo overlays.
@@ -211,3 +218,9 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - On phones the top bar shows a short "Live" or "Unpublished" status, tabs wrap instead of scrolling out of view, and the dashboard no longer scrolls sideways.
 - On the Webmail screen the top bar shows the Webmail title only (there is nothing to publish there), and the folder list opens from a "Folders" button.
 
+## 24. Account page (admin)
+- `/admin/account`, listed under "Team & account" in the sidebar. It shows the domain, the webmail address, the next renewal date with a days-left chip, and the annual renewal: Website, Domain & Hosting P1,800 plus Email Services P1,500, a total of P3,300 per year, due December 16, 2027.
+- Account upgrades, each with an Upgrade button: Additional Email Inbox (P300/Year per inbox), Automated Email Notifications (starts at P1500/Year), Automated SMS Integration (P2000 per domain, starts at P0.50 per SMS), News & Announcement Management (P3000 one-time), Custom System Development (subject to quote).
+- Upgrade opens a pop-up with the Altaventures WhatsApp and Viber number +63 921 283 6683, a WhatsApp button with the chosen upgrade already written in the message, a Viber button and Copy number.
+- To change a price, the renewal date, the plan lines or the contact number, edit the `ACCOUNT` constant at the top of `admin/src/pages/Account.tsx`, then rebuild and deploy (section 2). The page is visible to every admin user.
+- Checked in Chromium at 1440, 390 and 320 px: no sideways scroll, no console errors, pop-up and WhatsApp link work. Viber opening depends on the Viber app being installed on the device.

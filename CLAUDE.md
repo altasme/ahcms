@@ -19,6 +19,8 @@
 
 **v1.9 · 2026-12-16**: Webmail added to the admin (`/admin/mail`) at Altaventures direction, built on `@altasme/webmail-kit`. Mail for `adsayao@ahmcstrainingcenter.com` (Purelymail) is read over IMAP and sent over SMTP by the Worker, stored in D1 `ahmcs-mail` and R2 `ahmcs-mail-attachments`. This is separate from the website inquiry form, which is unchanged (still handoff, no endpoint, no Resend).
 
+**v1.10 · 2026-12-16**: Account page added to the admin (`/admin/account`): plan details, renewal, and upgrade options with an Altaventures contact pop-up. HANDOVER.md refreshed for commercial handover (sections 0 to 24).
+
 ---
 
 ## 0. Prime directives

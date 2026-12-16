@@ -13,6 +13,7 @@ import { BranchesPage } from "./pages/Branches";
 import { MediaPage } from "./pages/MediaPage";
 import { HistoryPage } from "./pages/History";
 import { TeamPage } from "./pages/Team";
+import { AccountPage } from "./pages/Account";
 const MailPage = lazy(() => import("./mail/MailPage"));
 import { SetPassword } from "./pages/SetPassword";
 import { Spinner, Modal } from "./ui";
@@ -44,6 +45,7 @@ export function App() {
             <Route path="mail" element={<Suspense fallback={<div className="grid h-64 place-items-center"><Spinner className="h-7 w-7" /></div>}><MailPage /></Suspense>} />
             <Route path="media" element={<MediaPage />} />
             <Route path="history" element={<HistoryPage />} />
+            <Route path="account" element={<AccountPage />} />
             <Route path="team" element={<TeamPage user={user} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
