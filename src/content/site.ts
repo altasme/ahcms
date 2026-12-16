@@ -224,6 +224,11 @@ export const GALLERY: GalleryItem[] = [
   g("p14", 1080, 1440, "Instructors and participants working at manikin stations in front of a Basic Life Support banner", "bls"),
   g("p16", 1440, 1080, "Instructor demonstrating a monitor and defibrillator beside a resuscitation algorithm poster", "acls"),
   g("p13", 1080, 1440, "Participants practicing infant resuscitation skills on manikins at a training table", "pals"),
+  g("p20", 1672, 941, "Participants practicing chest compressions on manikins during a training session in a hall", "bls"),
+  g("p21", 1672, 941, "Two instructors demonstrating airway skills beside Basic Life Support and Advanced Cardiovascular Life Support banners", "bls"),
+  g("p22", 1672, 941, "Participants and instructors holding course papers in a group photo", "institutional"),
+  g("p23", 1672, 941, "Participants and instructors standing together after a training session", "institutional"),
+  g("p24", 1672, 941, "A large group of participants seated in a hall at an institutional training session", "institutional"),
 ];
 
 export const MEDIA = {
@@ -253,8 +258,8 @@ export const CONTACT = {
   alternativeEmail: "ahmcstc@gmail.com",
   inquiryRecipients: ["adsayao@ahmcstc.com", "ahmcstc@gmail.com"], // prefilled mailto goes to both
   facebookUrl: "https://www.facebook.com/AHMCSErvices" as null | string,
-  // Regional Facebook pages, client supplied. Central Luzon and Baguio arrived with the same link: confirm Baguio.
-  regionalPages: [
+  // Branches and their Facebook pages, client supplied. Central Luzon and Baguio arrived with the same link: confirm Baguio.
+  branches: [
     { name: "Cavite", url: "https://www.facebook.com/share/1Ebrzzsyg1/" },
     { name: "Central Luzon", url: "https://www.facebook.com/share/1AEecx8dbD/" },
     { name: "Northern Luzon", url: "https://www.facebook.com/share/1CzFhVqBv1/" },
@@ -429,6 +434,12 @@ export const GALLERY_PAGE = {
     institutional: "Institutional Training", facilities: "Training Facilities",
   } as Record<GalleryCategory, string>,
   none: "Curious what a session is like? Ask our team.",
+  statPhotos: "Photos from our sessions", statSince: "Training since",
+  countLabel: "photos",
+  viewPhoto: "View photo",
+  moreTitle: "There is more on Facebook.",
+  moreText: "We post new photos and upcoming course dates on our Facebook page.",
+  moreButton: "Follow Us on Facebook",
   open: "Open photo", previous: "Previous photo", next: "Next photo", close: "Close", of: "of", dialog: "Photo viewer",
 };
 
@@ -439,9 +450,11 @@ export const CONTACT_PAGE = {
   directTitle: "Prefer to talk? Reach us directly",
   messengerNote: "When you message us, tell us the course, your preferred date, and the number of participants.",
   altEmail: "Alternative email",
-  regionalTitle: "Find your regional page",
-  regionalText: "AHMCS Training Center has a Facebook page for each region. Message the one nearest you.",
-  regionalLink: "Open Facebook page",
+  branchesTitle: "Find your nearest branch.",
+  branchesText: "AHMCS Training Center has branches in Cavite, Central Luzon, Northern Luzon, Baguio, and Cebu. Message the branch closest to you.",
+  branchLink: "Visit page",
+  branchPrefix: "AHMCS Training Center",
+  branchesNav: "Our branches",
   altNumber: "Second number",
   viberWhatsapp: "Viber / WhatsApp",
   officeLabel: "Office",

@@ -7,6 +7,7 @@ import { PageHero } from "../components/sections/PageHero";
 import { InquiryForm } from "../components/forms/InquiryForm";
 import { Button } from "../components/ui/Button";
 import { Icon } from "../components/ui/Icon";
+import { BranchesSection } from "../components/sections/BranchesSection";
 import { MonitorPanel } from "../components/motion/MonitorPanel";
 
 function Direct() {
@@ -58,24 +59,7 @@ export function Component() {
           </div>
         </div>
       </section>
-      {CONTACT.regionalPages.length > 0 && (
-        <section className="section bg-floor" aria-labelledby="regions-h">
-          <div className="wrap">
-            <h2 id="regions-h" data-reveal="up">{CONTACT_PAGE.regionalTitle}</h2>
-            <p data-reveal="up" className="mt-4 max-w-2xl text-ink-soft">{CONTACT_PAGE.regionalText}</p>
-            <ul data-reveal-stagger className="ruled mt-8 grid border-y-2 border-mat sm:grid-cols-2 lg:grid-cols-5 sm:divide-x-2 sm:divide-line">
-              {CONTACT.regionalPages.map((r) => (
-                <li key={r.name} data-reveal="up" className="border-b border-line last:border-b-0 sm:border-b-0">
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="lift group flex min-h-[96px] flex-col justify-center gap-1 px-1 py-5 no-underline sm:px-6">
-                    <span className="display text-3xl text-mat">{r.name}</span>
-                    <span className="link-arrow text-[15px] text-mat">{CONTACT_PAGE.regionalLink}<span className="sr-only"> {r.name}</span><Icon name="arrow" size={18} /></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <BranchesSection />
       <span hidden data-forms-mode={FORMS_MODE} />
     </>
   );

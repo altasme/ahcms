@@ -123,9 +123,12 @@ Source: `AHMCS_Training_Center_Profile.pptx` plus the client's course descriptio
 - Second number **0933 081 2970**, also on Viber and WhatsApp (links in the footer, Contact page and home contact strip). Viber and WhatsApp clicks count as `messenger_click`.
 - Deck material deliberately not used: the welcome message (names a person, instructor consent star C3), core values, "state-of-the-art", "partnerships" and "gold standard" claims, and the first-aid course (not in the client's list). Ask before adding any of them.
 
-## 14. Regional Facebook pages
-Cavite, Central Luzon, Northern Luzon, Cebu and Baguio pages are listed in `CONTACT.regionalPages` (`site.ts`) and shown as "Find your regional page" on Contact, with a footer link. The Central Luzon and Baguio links the client sent are identical, so confirm the Baguio link.
+## 14. Branches
+The Cavite, Central Luzon, Northern Luzon, Cebu and Baguio branches are listed in `CONTACT.branches` (`site.ts`) and shown as "Find your nearest branch" on Contact, with a footer link. Each opens that branch's Facebook page. The Central Luzon and Baguio links the client sent are identical, so confirm the Baguio link.
 
 ## 15. "What you will learn" write-ups
 Each program page now lists its learning areas as numbered rows with a one-line write-up (`learningDetails` in `site.ts`, optional per program). The write-ups describe the content of the AHA course in general terms (for example BLS compression rate and depth, ACLS rhythm recognition, the PALS assessment triangle). They are not claims about durations, fees, pass rates or AHMCS-specific facts. Needs client approval at the review call (star G9), in particular the Heartsaver CPR items (adult, child and infant CPR, AED, choking), which should match the version of the course AHMCS actually teaches.
+
+## 16. Gallery page
+The gallery now opens with a two-row photo filmstrip, a photo count and the founding year, then a filterable masonry grid (filter chips show counts, tiles show course label and position on hover, lightbox unchanged) and a Facebook follow strip. Five 16:9 session photos from the hero slideshow were added to the gallery (22 photos in total). Photos are in `GALLERY` in `site.ts`.
 
