@@ -13,18 +13,21 @@ import { BranchesPage } from "./pages/Branches";
 import { MediaPage } from "./pages/MediaPage";
 import { HistoryPage } from "./pages/History";
 import { TeamPage } from "./pages/Team";
+import { SetPassword } from "./pages/SetPassword";
 import { Spinner, Modal } from "./ui";
 
 export function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [expired, setExpired] = useState(false);
+  const [temp, setTemp] = useState("");
   useEffect(() => {
     setUnauthorizedHandler(() => setExpired(true));
     api.me().then((r) => setUser(r.user ?? null)).catch(() => setUser(null));
   }, []);
 
   if (user === undefined) return <div className="grid h-full place-items-center bg-mat text-white"><Spinner className="h-8 w-8" /></div>;
-  if (!user) return <Login onDone={setUser} />;
+  if (!user) return <Login onDone={(u, pw) => { setTemp(pw); setUser(u); }} />;
+  if (user.mustChange) return <SetPassword user={user} initialCurrent={temp} onDone={() => { setTemp(""); setUser({ ...user, mustChange: false }); }} onSignOut={async () => { await api.logout().catch(() => {}); setTemp(""); setUser(null); }} />;
 
   return (
     <StoreProvider>

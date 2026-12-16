@@ -70,7 +70,7 @@ async function getSession(req, env) {
   if (!data.exp || data.exp < Date.now()) return null;
   const users = await loadUsers(env);
   const user = users.find((u) => u.username === data.u);
-  return user ? { username: user.username, role: user.role } : null;
+  return user ? { username: user.username, role: user.role, mustChange: !!user.mustChange } : null;
 }
 const sessionCookie = (value, maxAge) => `ahmcs_sid=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 
@@ -145,13 +145,15 @@ async function handleApi(req, env, url) {
     }
     await env.SITE_KV.delete(rlKey);
     await audit(env, user.username, "Signed in");
-    return json({ ok: true, user: { username: user.username, role: user.role } }, 200, { "Set-Cookie": sessionCookie(await makeSession(env, user), SESSION_HOURS * 3600) });
+    return json({ ok: true, user: { username: user.username, role: user.role, mustChange: !!user.mustChange } }, 200, { "Set-Cookie": sessionCookie(await makeSession(env, user), SESSION_HOURS * 3600) });
   }
 
   const me = await getSession(req, env);
   if (path === "/api/admin/me") return json({ user: me });
   if (path === "/api/admin/logout" && method === "POST") return json({ ok: true }, 200, { "Set-Cookie": sessionCookie("", 0) });
   if (!me) return json({ error: "Please sign in." }, 401);
+  // A temporary password must be replaced before anything else is allowed.
+  if (me.mustChange && path !== "/api/admin/password") return json({ error: "Set a new password to continue.", mustChange: true }, 403);
 
   // content
   if (path === "/api/admin/content" && method === "GET") {
@@ -216,7 +218,7 @@ async function handleApi(req, env, url) {
   // team and password
   if (path === "/api/admin/users" && method === "GET") {
     const users = await loadUsers(env);
-    return json({ users: users.map((u) => ({ username: u.username, role: u.role, createdAt: u.createdAt })) });
+    return json({ users: users.map((u) => ({ username: u.username, role: u.role, createdAt: u.createdAt, mustChange: !!u.mustChange })) });
   }
   if (path === "/api/admin/users" && method === "POST") {
     if (me.role !== "owner") return json({ error: "Only the owner can add team members." }, 403);
@@ -226,9 +228,22 @@ async function handleApi(req, env, url) {
     if (String(body.password || "").length < 10) return json({ error: "Password must be at least 10 characters." }, 422);
     const users = await loadUsers(env);
     if (users.some((u) => u.username === username)) return json({ error: "That username is taken." }, 409);
-    users.push(await makeUser(username, body.password, body.role === "owner" ? "owner" : "editor"));
+    users.push({ ...(await makeUser(username, body.password, body.role === "owner" ? "owner" : "editor")), mustChange: true });
     await putJson(env, "users", users);
     await audit(env, me.username, "Added team member", username);
+    return json({ ok: true });
+  }
+  if (path.startsWith("/api/admin/users/") && path.endsWith("/reset") && method === "POST") {
+    if (me.role !== "owner") return json({ error: "Only the owner can reset passwords." }, 403);
+    let body; try { body = await req.json(); } catch { return json({ error: "Bad request." }, 400); }
+    if (String(body.password || "").length < 10) return json({ error: "Temporary password must be at least 10 characters." }, 422);
+    const name = decodeURIComponent(path.slice("/api/admin/users/".length, -"/reset".length));
+    const users = await loadUsers(env);
+    const u = users.find((x) => x.username === name);
+    if (!u) return json({ error: "No such user." }, 404);
+    const fresh = await makeUser(u.username, body.password, u.role);
+    await putJson(env, "users", users.map((x) => (x.username === name ? { ...fresh, createdAt: u.createdAt, mustChange: true } : x)));
+    await audit(env, me.username, "Reset password", name);
     return json({ ok: true });
   }
   if (path.startsWith("/api/admin/users/") && method === "DELETE") {
@@ -246,9 +261,11 @@ async function handleApi(req, env, url) {
     const users = await loadUsers(env);
     const u = users.find((x) => x.username === me.username);
     if (!safeEqual(await hashPassword(String(body.current || ""), u.salt), u.hash)) return json({ error: "Current password is incorrect." }, 403);
+    if (String(body.next) === String(body.current)) return json({ error: "Choose a password different from the current one." }, 422);
+    if (String(body.next).toLowerCase().includes(u.username)) return json({ error: "The password should not contain your username." }, 422);
     const fresh = await makeUser(u.username, body.next, u.role);
     await putJson(env, "users", users.map((x) => (x.username === u.username ? { ...fresh, createdAt: u.createdAt } : x)));
-    await audit(env, me.username, "Changed password");
+    await audit(env, me.username, me.mustChange ? "Set a new password at first sign in" : "Changed password");
     return json({ ok: true });
   }
   return json({ error: "Not found." }, 404);

@@ -3,14 +3,14 @@ import { Lock, User as UserIcon } from "lucide-react";
 import { api, ApiError, type User } from "../api";
 import { Spinner } from "../ui";
 
-export function Login({ onDone, inline }: { onDone: (u: User) => void; inline?: boolean }) {
+export function Login({ onDone, inline }: { onDone: (u: User, password: string) => void; inline?: boolean }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setError("");
-    try { onDone((await api.login(username.trim().toLowerCase(), password)).user); }
+    try { onDone((await api.login(username.trim().toLowerCase(), password)).user, password); }
     catch (err) { setError(err instanceof ApiError ? err.message : "Could not sign in. Check your connection."); setBusy(false); }
   };
   const form = (

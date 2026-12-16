@@ -173,3 +173,9 @@ Built on request from Altaventures. This pulls the content-editing part of Phase
 - `inquiryType` in `src/forms/schema.ts` is validated against the live program list instead of a fixed enum.
 - `Program.id` and `InquiryTypeId` are plain strings so new programs can be added.
 
+## 18. First sign in: forced password change
+- An account flagged as using a temporary password is locked to a "Set your new password" screen. The server refuses every other admin request until the password is changed, so it cannot be skipped.
+- New team members are flagged automatically. The owner can also press **Reset password** next to any member on Team & account, which sets a new temporary password and flags the account again. A "Pending first sign in" tag shows until they have changed it.
+- Rules for the new password: at least 10 characters, different from the temporary one, and not containing the username.
+- The `admin` account was flagged on 2026-12-16, so its next sign in with the temporary password goes through this screen.
+

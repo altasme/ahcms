@@ -20,7 +20,7 @@ async function request<T>(method: string, path: string, body?: unknown, init?: R
   return data as T;
 }
 
-export type User = { username: string; role: "owner" | "editor" };
+export type User = { username: string; role: "owner" | "editor"; mustChange?: boolean };
 export type Published = { patch: Record<string, any> | null; version: number; updatedAt: string | null; updatedBy: string | null };
 export type HistoryEntry = { id: string; at: string; by: string; note: string; version: number };
 export type AuditEntry = { at: string; by: string; action: string; detail: string };
@@ -40,6 +40,7 @@ export const api = {
   deleteMedia: (id: string) => request<{ ok: true }>("DELETE", `/api/admin/media/${encodeURIComponent(id)}`),
   users: () => request<{ users: (User & { createdAt: string })[] }>("GET", "/api/admin/users"),
   addUser: (u: { username: string; password: string; role: string }) => request<{ ok: true }>("POST", "/api/admin/users", u),
+  resetPassword: (name: string, password: string) => request<{ ok: true }>("POST", `/api/admin/users/${encodeURIComponent(name)}/reset`, { password }),
   removeUser: (name: string) => request<{ ok: true }>("DELETE", `/api/admin/users/${encodeURIComponent(name)}`),
   changePassword: (current: string, next: string) => request<{ ok: true }>("POST", "/api/admin/password", { current, next }),
 };
