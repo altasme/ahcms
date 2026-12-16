@@ -6,7 +6,8 @@
 import { useEffect, useState } from "react";
 import { ApiError } from "./mailFetch";
 import { mailApi, type AttachmentInfo, type Label, type MessageAction, type MessageDetail } from "./mailApi";
-import { copyText, displayAddr, formatBytes, formatFullDate, initials, SEND_STATUS_LABEL } from "./mailUtils";
+import { Avatar } from "./Avatar";
+import { copyText, displayAddr, formatBytes, formatFullDate, SEND_STATUS_LABEL } from "./mailUtils";
 import MailAttachmentPreview, { PREVIEWABLE } from "./MailAttachmentPreview";
 import MailHtmlBody from "./MailHtmlBody";
 
@@ -119,7 +120,7 @@ function MessageItem({
   if (!expanded) {
     return (
       <button type="button" onClick={onToggle} className="flex w-full min-w-0 items-center gap-3 border-b border-ink/10 px-4 py-3 text-left hover:bg-paper-alt">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mat/10 text-xs font-bold text-mat">{initials(m.from)}</span>
+        <Avatar addr={m.from} size={32} />
         <span className={`w-32 shrink-0 truncate text-sm ${m.isRead ? "text-ink/70" : "font-bold text-ink"}`}>{m.from.name || m.from.email}</span>
         <span className="min-w-0 flex-1 truncate text-sm text-ink/60">{m.snippet}</span>
         <span className="shrink-0 text-xs text-ink/60">{formatFullDate(m.date)}</span>
@@ -130,7 +131,7 @@ function MessageItem({
   return (
     <article className="border-b border-ink/10 px-4 py-4">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mat text-sm font-bold text-white">{initials(m.from)}</span>
+        <Avatar addr={m.from} size={40} />
         <div className="min-w-0 flex-1">
           <button type="button" onClick={onToggle} className="block w-full min-w-0 text-left">
             <p className="truncate text-sm">
