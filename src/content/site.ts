@@ -229,6 +229,17 @@ export const GALLERY: GalleryItem[] = [
   g("p22", 1672, 941, "Participants and instructors holding course papers in a group photo", "institutional"),
   g("p23", 1672, 941, "Participants and instructors standing together after a training session", "institutional"),
   g("p24", 1672, 941, "A large group of participants seated in a hall at an institutional training session", "institutional"),
+  g("p26", 2048, 1536, "Participants practicing CPR on manikins on floor mats in a bright training hall", "bls"),
+  g("p25", 1080, 1440, "Participants practicing with AED trainers and manikins on the floor", "bls"),
+  g("p31", 2048, 1536, "A large group of participants holding course papers in a group photo after a training session", "institutional"),
+  g("p27", 2048, 1536, "Participants seated in a circle around manikins during an instructor-led session", "bls"),
+  g("p29", 2048, 1536, "Participants and an instructor practicing resuscitation on a manikin with monitor leads", "acls"),
+  g("p28", 1536, 2048, "Healthcare workers practicing on infant manikins at a table", "pals"),
+  g("p30", 1440, 1080, "Participants practicing bag-mask ventilation on a manikin while an instructor looks on", "bls"),
+  g("p35", 2048, 1536, "Participants and instructors at a manikin station with an intravenous line setup", "acls"),
+  g("p33", 1432, 640, "An instructor presenting beside a patient monitor during an EMS Week training event", "institutional"),
+  g("p34", 2048, 1536, "Instructors demonstrating airway management on adult and infant manikins", "acls"),
+  g("p32", 1080, 1440, "Basic Life Support and Advanced Cardiovascular Life Support course banners at a training venue", "facilities"),
 ];
 
 export const MEDIA = {
